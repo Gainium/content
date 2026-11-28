@@ -30,6 +30,16 @@ router.get('/ranking', (req: Request, res: Response) => {
   res.json({ data: rankStrategies(contentLoader.getStrategies()) })
 })
 
+// GET /strategies/recipes — every recipe file, page or not (spec 305 §6): what
+// the strategy library worker tests. Registered before /:slug.
+router.get('/recipes', async (req: Request, res: Response) => {
+  try {
+    res.json({ data: await contentLoader.getRecipes() })
+  } catch (error) {
+    res.status(500).json({ error: (error as Error).message })
+  }
+})
+
 // GET /strategies
 router.get('/', (req: Request, res: Response) => {
   res.json({ data: contentLoader.getStrategies().map(toListItem) })

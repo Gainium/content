@@ -470,6 +470,45 @@ export class ContentLoader {
     return this.snapshot.strategies.get(slug)
   }
 
+  private recipesMemo: {
+    at: number
+    dir: string
+    data: Record<string, unknown>[]
+  } | null = null
+
+  /**
+   * Every `docs/strategies/*.recipe.json`, page or not (spec 305 §6): the
+   * strategy library worker tests a recipe that has no write-up yet. Read
+   * from disk (memoised for a minute) rather than the snapshot, so a recipe
+   * is served on the minute's pull without a cache-shape change. A file that
+   * does not parse to an object is logged and left out.
+   */
+  async getRecipes(): Promise<Record<string, unknown>[]> {
+    const dir = path.join(this.docsDir, 'strategies')
+    const memo = this.recipesMemo
+    if (memo && memo.dir === dir && Date.now() - memo.at < 60_000)
+      return memo.data
+    let files: string[] = []
+    try {
+      files = (await fs.readdir(dir)).filter((f) => f.endsWith('.recipe.json'))
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
+    }
+    const data: Record<string, unknown>[] = []
+    for (const f of files.sort()) {
+      try {
+        const r = JSON.parse(await fs.readFile(path.join(dir, f), 'utf-8'))
+        if (typeof r !== 'object' || r === null || Array.isArray(r))
+          throw new Error('not a JSON object')
+        data.push(r)
+      } catch (error) {
+        logger.error(`Skipping ${f}: ${(error as Error).message}`)
+      }
+    }
+    this.recipesMemo = { at: Date.now(), dir, data }
+    return data
+  }
+
   getIndicatorManifest(): IndicatorManifest {
     const manifest: IndicatorManifest = { native: [], other: [] }
     this.snapshot.indicators.forEach(({ metadata }) => {

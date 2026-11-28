@@ -75,12 +75,17 @@ export function checkRecipe(recipe: any, slug: string): string[] {
     errs.push('recipe.discussion must be a community.gainium.io/t/ thread URL')
   if (typeof recipe.tuned !== 'boolean' || !isDate(recipe.rulesFixedAt))
     errs.push('recipe.tuned and recipe.rulesFixedAt are required')
-  else if (
+  else if (recipe.tuned && recipe.tunedOn !== undefined) {
+    // spec 062 §6.2: the judged period is whatever lies outside the tuned window
+    const t = recipe.tunedOn
+    if (!t || !isDate(t.from) || !isDate(t.to) || t.from > t.to)
+      errs.push('recipe.tunedOn must be { from, to } dates, from before to')
+  } else if (
     recipe.tuned &&
     !(isDate(recipe.oosFrom) && recipe.oosFrom >= recipe.rulesFixedAt)
   )
     errs.push(
-      '061.oos-after-tuning: a tuned recipe needs oosFrom on or after rulesFixedAt',
+      '061.oos-after-tuning: a tuned recipe needs oosFrom on or after rulesFixedAt, or a tunedOn window (062 §6.2)',
     )
   return errs
 }
@@ -286,5 +291,19 @@ export async function checkStrategiesDir(
   for (const [file, r] of related)
     if (!slugs.has(r))
       errs.push(`${file}: related "${r}" is not a strategy page`)
+  // A recipe with no page is still tested by the library worker and served by
+  // /strategies/recipes (spec 305 §6): it must hold to the same recipe rules.
+  for (const name of (await fs.readdir(dir)).sort()) {
+    const m = /^(.+)\.recipe\.json$/.exec(name)
+    if (!m || slugs.has(m[1])) continue
+    let recipe: unknown
+    try {
+      recipe = JSON.parse(await fs.readFile(path.join(dir, name), 'utf-8'))
+    } catch (error) {
+      errs.push(`${name}: ${(error as Error).message}`)
+      continue
+    }
+    errs.push(...checkRecipe(recipe, m[1]).map((e) => `${name}: ${e}`))
+  }
   return errs
 }

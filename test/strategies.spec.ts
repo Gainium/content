@@ -1,6 +1,7 @@
 import { describe, it, before, after } from 'mocha'
 import { expect } from 'chai'
 import fs from 'fs'
+import os from 'os'
 import path from 'path'
 import { AddressInfo } from 'net'
 import { Server } from 'http'
@@ -65,6 +66,21 @@ describe('strategy content API (spec 061 §5)', () => {
     expect(beta.tags).to.deep.equal(['grid'])
     expect(json.data.find((d: any) => d.slug === 'gamma').hasResults).to.equal(
       false,
+    )
+  })
+
+  it('GET /strategies/recipes serves every recipe file, page or not (spec 305 §6)', async () => {
+    const { status, json } = await get('/strategies/recipes')
+    expect(status).to.equal(200)
+    // epsilon has a recipe and no page; delta has a page and no recipe
+    expect(json.data.map((r: any) => r.strategy)).to.deep.equal([
+      'alpha',
+      'beta',
+      'epsilon',
+      'gamma',
+    ])
+    expect(json.data.find((r: any) => r.strategy === 'epsilon').rules).to.be.an(
+      'array',
     )
   })
 
@@ -230,5 +246,34 @@ describe('strategy checks (spec 061 invariants)', () => {
   it('the fixture directory: a page without a recipe fails CI', async () => {
     const errs = await checkStrategiesDir(DIR, NOW)
     expect(errs).to.deep.equal(['delta.md: delta.recipe.json is required'])
+  })
+
+  it('a recipe without a page is checked too (spec 305 §6)', async () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'strat-'))
+    const good = readJson('epsilon.recipe.json')
+    fs.writeFileSync(
+      path.join(tmp, 'epsilon.recipe.json'),
+      JSON.stringify(good),
+    )
+    fs.writeFileSync(
+      path.join(tmp, 'zeta.recipe.json'),
+      JSON.stringify({ ...good, strategy: 'zeta', rules: [] }),
+    )
+    fs.writeFileSync(
+      path.join(tmp, 'eta.recipe.json'),
+      JSON.stringify({
+        ...good,
+        strategy: 'eta',
+        tuned: true,
+        tunedOn: { from: '2023-10-01', to: '2026-10-29' },
+      }),
+    )
+    try {
+      expect(await checkStrategiesDir(tmp, NOW)).to.deep.equal([
+        'zeta.recipe.json: recipe.rules must be a non-empty list',
+      ])
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true })
+    }
   })
 })
