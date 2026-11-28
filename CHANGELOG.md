@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-11-28
+
+### Added
+
+- GET /strategies/recipes serves every strategy recipe, with or without a write-up, so the strategy library can test new recipes
+
+### Changed
+
+- check:strategies also checks recipes that have no page, and accepts a tunedOn window for tuned recipes
+
 ## [1.4.0] - 2026-11-16
 
 ### Added
