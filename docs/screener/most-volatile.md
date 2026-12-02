@@ -1,13 +1,15 @@
 ---
 title: 'Most Volatile Crypto: Coins With the Widest 7-Day Swings'
 slug: most-volatile
-description: 'Coins trading $10M or more in 24 hours, ranked by 7-day volatility, highest first. Free, filterable list of high volatility coins for grid and DCA bots.'
+description: 'Coins with 7-day volatility of 15% or more, still moving today and trading $10M a day. Free, filterable list of volatile coins for grid and DCA bots.'
 h1: Most volatile crypto
 question: Which coins are the most volatile?
 updated: '2026-12-02'
 related: [scalping, breakouts, unusual-moves]
 view:
   filters:
+    - {column: volatility7d, op: gte, value: 15}
+    - {column: volatility1d, op: gte, value: 3}
     - {column: volume24h, op: gte, value: 10000000}
   sort: {column: volatility7d, desc: true}
   columns: [symbol, price, change24h, change7d, volume24h, volatility1d, volatility7d, sparkline7d]
@@ -24,7 +26,7 @@ faq:
     a: 'A stablecoin that loses its peg moves far more than it normally does, so its volatility jumps. A row like that is a warning about the stablecoin, not a trading range.'
 ---
 
-This list ranks every coin that trades at least $10M in 24 hours by its 7-day volatility, highest first. The top row is the coin whose hourly price moved the most over the last week. Traders use it to find coins with enough movement for a grid bot or a short-timeframe DCA bot, and to see which coins to size carefully.
+This list shows coins with 7-day volatility of 15% or more that moved at least 3% in the last 24 hours and trade at least $10M a day, ranked by 7-day volatility, highest first. The top row is the coin whose hourly price moved the most over the last week. Traders use it to find coins with enough movement for a grid bot or a short-timeframe DCA bot, and to see which coins to size carefully.
 
 ## What the list is for
 
@@ -47,6 +49,10 @@ Because the windows add up different numbers of hours, the values are not on the
 Volatility counts every hourly move, up or down. A coin that zigzags all week scores high even if it ends flat.
 
 ## How the filters were chosen
+
+**7-day volatility of 15% or more.** This is what makes a coin volatile for this list. The top 50 coins mostly sit between 7% and 10% in a normal week, and stablecoins near zero. At 15%, a coin is moving two to three times as much as a typical large cap. That is enough swing for a grid to fill levels in both directions. On a normal day about 40 coins with real volume clear it.
+
+**1-day volatility of 3% or more.** This drops coins whose movement is over. A coin that swung hard early in the week and went flat keeps a high 7-day value for days. At 3% over 24 hours, the coin is still moving today.
 
 **24h volume of $10M or more.** Thin coins swing because a few orders move them. A coin trading $300K a day can jump 15% on one market order and fall back the next hour. That scores as high volatility, but a bot cannot trade it at the quoted prices. At $10M a day, the swings need real money behind them.
 
@@ -73,13 +79,13 @@ The numbers below are made up to show the method.
 
 **Example 2: a trend.** Say a row shows 7d volatility of 24%, 7d change of +45% and a sparkline that climbs most of the week. The volatility matches example 1, but almost all of it went one way. A grid set across last week's range would have sold its coins early and then sat above its top.
 
-**Example 3: a coin that has gone quiet.** Say a row shows 7d volatility of 20% and 1d volatility of 2%. The movement was earlier in the week. A bot set for last week's swings would wait a long time for fills.
+**Example 3: a coin that is going quiet.** Say a row shows 7d volatility of 20% and 1d volatility of 3.5%, just above the floor. Most of the movement was earlier in the week. A bot set for last week's swings may wait a long time for fills, and the coin may drop off the list at the next update.
 
 ## When the list misleads
 
 **One big candle.** Volatility squares each hourly change, so one large hour counts for a lot. A coin that jumped 30% in one hour and barely moved after can rank above a coin that swung steadily all week. Check the sparkline. A single spike with a flat line around it is not a range.
 
-**Stablecoin depegs.** Stablecoins normally sit at the bottom of this list. A stablecoin that loses its peg can rise to the top in a day. That row describes a broken peg, not a trading opportunity.
+**Stablecoin depegs.** Stablecoins normally never pass the volatility filters. A stablecoin that loses its peg can rise to the top in a day. That row describes a broken peg, not a trading opportunity.
 
 **New listings.** A coin listed a few days ago swings hard while the market finds a price, then often settles.
 
@@ -93,8 +99,8 @@ The numbers below are made up to show the method.
 
 Open **Filters** above the table to change any threshold. The panel covers every filterable field, shown as a column or not, and min and max inputs accept values such as $10M or 5%. **Reset** returns to this preset. The URL keeps your version, so you can bookmark or share it.
 
-- **Set a volatility range.** A minimum and maximum on volatility 7d, such as 10% to 30%, drops both quiet coins and the most extreme ones. Volatility 1d and 3d take ranges the same way.
-- **Add a minimum on volatility 1d** to drop coins that have calmed down.
+- **Set a volatility range.** Lower the 7d minimum to 10% for a longer list, or add a maximum, such as 30%, to drop the most extreme coins. Volatility 1d and 3d take ranges the same way.
+- **Raise the volatility 1d minimum** to 5% to keep only coins moving hard today.
 - **Raise the 24h volume floor** to $50M or $100M if you trade larger orders.
 - **Add a maximum on market cap rank**, such as 200, to drop small coins and new listings.
 - **Pick exchanges.** The exchanges filter separates spot, perpetual and inverse markets per venue. Keep only the venue your bot trades on.
