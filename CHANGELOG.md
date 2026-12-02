@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0] - 2026-12-02
+
+### Added
+
+- Help article for Signal Bots: running a TradingView strategy from one alert, guards, signal log and troubleshooting; cross-links from related articles
+
+### Changed
+
+- Signal Bots and Bot Credit System articles: Signal Bot pricing (10 credits per max open deal), per-bot alert secret and regeneration, pairs added from the signal with quote, allow and block filters
+
 ## [1.5.0] - 2026-11-28
 
 ### Added
