@@ -7,7 +7,7 @@ description: >-
   Gainium closes the open deal at market, waits for the position to be flat,
   changes the direction and restarts the same bot with the same settings.
 createdAt: '2026-10-12T00:00:00.000Z'
-updatedAt: '2026-10-12T00:00:00.000Z'
+updatedAt: '2026-12-02T00:00:00.000Z'
 publishedAt: '2026-10-12T00:00:00.000Z'
 locale: en
 categories:
@@ -30,6 +30,8 @@ tldr: >-
 ---
 
 Reverse switches a **futures** DCA or Combo bot from Long to Short, or from Short to Long, **on the same bot**. You don't need to stop, clone and recreate it, and you don't lose your order sizes or leverage.
+
+To have a bot switch direction automatically whenever a TradingView strategy does, use a [Signal Bot](https://gainium.io/help/signal-bots).
 
 ## Before you start
 

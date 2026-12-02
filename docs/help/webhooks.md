@@ -6,7 +6,7 @@ description: >-
   Learn how to send webhooks to your trading bots and use them as entry trigger
   signal for trading.
 createdAt: '2022-11-22T13:46:17.530Z'
-updatedAt: '2026-10-13T08:00:00.000Z'
+updatedAt: '2026-12-02T00:00:00.000Z'
 publishedAt: '2022-11-22T13:46:20.790Z'
 locale: en
 categories:
@@ -28,6 +28,8 @@ tldr: >-
 ---
 
 This article will guide you through using webhooks to operate Gainium bots, including a special focus on concatenating webhook actions on the same alert by sending an array in the webhook payload.
+
+> **Running a TradingView strategy?** A [Signal Bot](https://gainium.io/help/signal-bots) follows a strategy from one alert, long and short, without a payload per order or edits to the Pine code. Signal Bots are in beta on Gainium Cloud.
 
 ## **What are Webhooks?**
 
@@ -214,7 +216,7 @@ The actions are dispatched **in the order you list them**, and they do not all h
 
 ### **Reversing a Position (Long → Short and Back)**
 
-Gainium bots are **one-directional**: a bot is either long or short, because the direction is built into its logic and its statistics. So there is no single "reverse" action.
+Gainium DCA, Grid and Combo bots are **one-directional**: a bot is either long or short, because the direction is built into its logic and its statistics. So there is no single "reverse" action for them. A [Signal Bot](https://gainium.io/help/signal-bots) is the exception: it reverses from one alert and waits for the close before it opens the other side.
 
 You can still run a strategy that flips, using **two bots and one concatenated alert**. Create a long bot and a short bot on the same pair, then make your reversal signal close one side and open the other in the same payload:
 
@@ -261,7 +263,7 @@ A misspelled action now comes back as an error, but a correctly-named action can
 1. **Is the action enabled on the bot?** Check the webhook info box — if the action isn't listed there, the setting that enables it is off. This is by far the most common cause, and `closeDeal` is by far the most common victim.
 2. **Is the action spelled exactly as in the reference table?** Names are case-sensitive and there are no aliases. `closeAllDeals`, `openDeal`, `exitLong` and similar invented names are not valid actions and are rejected with HTTP 400. To close every deal on a bot, use `closeDeal` **without** a `symbol`.
 
-   `enterLong`, `enterShort`, `exitLong` and `exitShort` deserve a special mention: the app listed them in the webhook info box for futures bots for a while, but the platform never acted on them. They have been removed. Direction is a bot setting, so `startDeal` opens in the direction the bot is configured for and `closeDeal` exits it — if you built an alert around one of the four, switch it to those.
+   `enterLong`, `enterShort`, `exitLong` and `exitShort` deserve a special mention: the app listed them in the webhook info box for futures bots for a while, but DCA, Grid and Combo bots never acted on them, and they are refused there. Direction is a bot setting, so `startDeal` opens in the direction the bot is configured for and `closeDeal` exits it. The four actions are accepted only by a [Signal Bot](https://gainium.io/help/signal-bots), which trades both directions.
 3. **Is the `uuid` the bot's UUID from the webhook info box?** Not the bot id from the address bar.
 4. **Is the bot running?** A stopped bot ignores deal actions. Use `startBot` first, or start it from the dashboard.
 5. **Does the `symbol` belong to the bot?** A `startDeal` for a pair that isn't in the bot's settings — or one that fails the bot's volume filter — is rejected.

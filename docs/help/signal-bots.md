@@ -1,0 +1,337 @@
+---
+id: 1062
+name: Signal Bots - Run a TradingView strategy from one alert
+slug: signal-bots
+description: >-
+  A Signal Bot follows a TradingView strategy from one alert built only from
+  TradingView placeholders. It opens, adds, reduces, reverses and closes as the
+  strategy does, and logs every signal with what it did and why.
+createdAt: '2026-12-02T00:00:00.000Z'
+updatedAt: '2026-12-02T00:00:00.000Z'
+publishedAt: '2026-12-02T00:00:00.000Z'
+locale: en
+categories:
+  - trading-bots
+  - walkthrough-guides
+difficulty: intermediate
+tags:
+  - signals
+  - trading
+  - bot
+tldr: >-
+  A Signal Bot trades only on signals. Paste one generated message into one
+  TradingView alert on your strategy and the bot follows the strategy's
+  position on every pair of the bot: open, add, reduce, reverse and close. It
+  needs no edits to the Pine code, so it works with protected and invite-only
+  strategies. Every signal that reaches the bot is in its signal log with the
+  outcome and the reason, and "Send test signal" checks your setup without
+  trading. On Gainium Cloud, Signal Bots are in beta and enabled on request.
+---
+
+A **Signal Bot** is a bot that acts only on signals. It never opens a deal by itself. You give it one webhook alert from a TradingView strategy, and it keeps your exchange position in line with the strategy: when the strategy goes long, the bot opens a long; when the strategy adds, reduces, reverses or goes flat, the bot does the same.
+
+One Signal Bot trades long and short, on one pair or several, with one deal per pair at a time.
+
+> **Beta.** On Gainium Cloud, Signal Bots are in beta and are enabled for accounts on request. Ask for access on the [community forum](https://community.gainium.io/) or through support. If you don't see **Signal Bots** in the menu or in the new-bot wizard, it isn't enabled for your account yet. Self-hosted installations have it available.
+
+## Who it is for
+
+- **You run a protected or invite-only strategy.** You can add an alert to it, but you can't edit its code. A Signal Bot reads the strategy's own position from TradingView's placeholders, so no line of Pine has to change.
+- **You have your own strategy and don't want to write a payload for every order.** The usual [webhook](https://gainium.io/help/webhooks) setup needs a separate message per action and a long and a short bot. A Signal Bot needs one message.
+- **You are moving from 3Commas, Altrady or OKX signal bots.** See [Coming from 3Commas or Altrady](#coming-from-3commas-or-altrady).
+
+If your alerts come from an *indicator* rather than a strategy, a Signal Bot still works, with [manual actions](#manual-actions-for-indicators-and-scripts).
+
+## How it follows the strategy
+
+Each alert carries the strategy's position before and after the order: flat, long or short, and the position size. Gainium treats the alert as the position the strategy now wants on that pair, compares it with what the bot holds, and acts on the difference.
+
+| The strategy is now | The bot holds on the pair | What the bot does |
+| --- | --- | --- |
+| flat | a deal | Closes it. |
+| flat | nothing | Nothing. |
+| long, was flat | nothing | Opens a long deal. |
+| long, was short | a short deal | Closes the short, waits until it is closed, then opens a long. |
+| long, was short | nothing | Opens a long deal. The short was already closed. |
+| long, was long, size went down | a long deal | Reduces the deal by the same share the strategy sold. Selling 99.9% or more closes it. |
+| long, was long, size went up | a long deal | Adds to the deal by the same share the strategy bought. |
+| long, was long | nothing | Nothing, and the log says why. With **Open when strategy already in a position** on, it opens a long deal. |
+| long | a short deal | Closes the short, then opens a long. |
+| short … | … | The same, mirrored. |
+
+The strategy's sizes are used only as **ratios**. If the strategy holds 2 contracts and sells 1, the bot reduces its deal by 50%. How big a new deal is always comes from the bot's **Order size**, not from the strategy.
+
+If the strategy goes short and **Allow short** is off, the bot closes any long it holds on that pair and opens nothing.
+
+## Create a Signal Bot
+
+Open **Signal Bots** in the menu and click **+**, or pick **Signal** in the new-bot wizard. The form has four sections.
+
+<!-- SCREENSHOT: signal-bot-form — the new Signal Bot form at /signal/new, all four sections (Main, Entry, Exit, Signal behaviour) visible, a futures account selected so Leverage and Margin type show -->
+
+### Main
+
+- **Name**: shown in the bot list. Leave it empty to name the bot after its pairs.
+- **Exchange**: the exchange account the bot trades on. It can't be changed after the bot is created.
+- **Pairs**: the pairs this bot trades. A signal for any other pair is refused and logged. TradingView tickers such as `BINANCE:BTCUSDT.P` are matched to the pair. One deal per pair at a time.
+- **Max open deals**: how many pairs can hold a deal at the same time. Empty means one deal for every pair. A signal that would open a deal above the limit is not executed.
+
+### Entry
+
+- **Order size** and its unit: quote or base currency, USD, or a percent of your free or total balance. This is the size of each new deal.
+- **Entry order type**: **Market** fills right away. **Limit** places a limit order at the current price, which may not fill if the price moves away. See [Order execution](https://gainium.io/help/order-execution).
+- **Leverage** and **Margin type** (futures only). Margin type **Default** keeps what is set on the exchange.
+- **Profit currency**: quote or base.
+
+### Exit
+
+- **Take profit** (optional): the bot closes the deal at this profit, even if the strategy is still in the position.
+- **Stop loss** (optional): the bot closes the deal at this loss, below the entry for a long and above it for a short.
+
+Without them, deals close only on a signal. See [Bot exits and strategy exits](#bot-exits-and-strategy-exits) for what happens when the bot exits first.
+
+### Signal behaviour
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Allow short** | On for futures, off for spot | Lets signals open short deals. Off: the bot never opens a short. |
+| **Reverse on opposite enter** | On | Manual actions only. An enter for the other side closes the open deal, waits until it is closed, then opens the new side. Off: such a signal is refused. Strategy alerts always follow the strategy. |
+| **Open when strategy already in a position** | Off | Strategy alerts only. When an alert shows the strategy already in a position the bot doesn't hold, open a deal to catch up. Off: do nothing and wait for the strategy's next entry. |
+| **Size from signal** | Off | Manual actions only. A new deal uses the `size` in the message instead of the order size. |
+| **Max signal age** | 120 seconds | Signals whose timestamp is older than this are refused, so a delayed alert can't trade at an old price. 0 means no limit. |
+
+Click **Create**, then **Start** the bot from its page. A stopped bot refuses every signal and logs it.
+
+A Signal Bot uses the same credits as one DCA bot with the same settings.
+
+## Set up the TradingView alert
+
+The bot page shows an **Alert message** card with the **Webhook URL** and two tabs: **TradingView strategy** and **Manual actions**.
+
+<!-- SCREENSHOT: signal-alert-panel — bot page /signal/<id>, the Alert message card on the "TradingView strategy" tab: webhook URL with copy button, the strategy alert message, "Send test signal" button -->
+
+The message on the **TradingView strategy** tab looks like this, with your bot's uuid filled in:
+
+```json
+{
+  "uuid": "<your Signal Bot uuid>",
+  "action": "strategy",
+  "exchange": "{{exchange}}",
+  "symbol": "{{ticker}}",
+  "price": "{{close}}",
+  "signal_id": "{{strategy.order.id}}-{{timenow}}",
+  "timestamp": "{{timenow}}",
+  "strategy": {
+    "order_action": "{{strategy.order.action}}",
+    "prev_market_position": "{{strategy.prev_market_position}}",
+    "market_position": "{{strategy.market_position}}",
+    "prev_market_position_size": "{{strategy.prev_market_position_size}}",
+    "market_position_size": "{{strategy.market_position_size}}",
+    "order_contracts": "{{strategy.order.contracts}}"
+  }
+}
+```
+
+Copy it from the bot page rather than from here. The uuid is the only thing that tells Gainium which bot the alert is for.
+
+1. In TradingView, open the chart of one of the bot's pairs and add the strategy to it.
+2. Open the strategy's menu (the three dots next to its name) and choose **Add alert on…**. The alert must be on the **strategy**, not on an indicator.
+3. Set the condition to the strategy with **Order fills only**. With alert() function calls, TradingView sends the message written in the script's code instead of yours, and Gainium refuses it.
+4. Replace the whole **Message** with the message you copied. If it contains `{{strategy.order.alert_message}}`, remove that.
+5. On the **Notifications** tab, turn on **Webhook URL** and paste the bot's webhook URL: `https://api.gainium.io/trade_signal`.
+6. Name the alert and click **Create**.
+
+<!-- SCREENSHOT: tv-strategy-alert — TradingView "Create alert" dialog on a strategy: condition = the strategy, "Order fills only", message box holding the Signal Bot message (uuid blurred) -->
+
+<!-- SCREENSHOT: tv-alert-webhook — TradingView alert dialog, Notifications tab, "Webhook URL" checked with https://api.gainium.io/trade_signal -->
+
+You need one alert per pair: an alert runs on the chart's symbol. Every alert uses the same message; `{{ticker}}` fills in the pair.
+
+Sending webhooks needs a paid TradingView plan.
+
+## Manual actions (for indicators and scripts)
+
+The **Manual actions** tab gives one message per action. Use one alert per action, each with its own message and the same webhook URL. TradingView fills in `{{ticker}}`; from a script, send the pair instead (`"symbol": "BTCUSDT"`).
+
+```json
+{ "uuid": "<your Signal Bot uuid>", "action": "enterLong", "symbol": "{{ticker}}", "signal_id": "{{timenow}}" }
+```
+
+| Action | What it does |
+| --- | --- |
+| `enterLong` | Opens a long deal on the pair. If a long is open, adds to it: by `size`, or by one more order of the order size. If a short is open, closes it first and then opens the long (when **Reverse on opposite enter** is on). |
+| `exitLong` | Closes the long deal. With `size`, reduces it by that percent instead. Does nothing if no long is open. |
+| `enterShort` | The same as `enterLong` for the short side. Needs **Allow short**. |
+| `exitShort` | The same as `exitLong` for the short side. |
+
+The optional `size` field is a number:
+
+- On an **enter** that opens a new deal: the deal size, in the unit of the bot's order size. Used only when **Size from signal** is on.
+- On an **enter** for a side that is already open: the amount to add, in the unit of the bot's order size.
+- On an **exit**: the percent of the position to reduce. Leave it out, or send 100 or more, to close.
+
+If the bot sizes deals as a percent of your balance, an enter on an open deal needs `size`. Without it the signal fails with "send size with the signal".
+
+`signal_id` is optional for manual actions. Keep it: it stops a resent alert from trading twice.
+
+## Guards
+
+Every signal goes through these checks before anything is traded. A signal that fails one is refused, logged with the reason, and you get a notice.
+
+- **The uuid is the only credential.** The alert never contains exchange keys. The uuids of the bot's internal long and short legs are refused: use the Signal Bot's uuid from its page.
+- **Duplicates.** `signal_id` is required for strategy alerts. A second signal with the same `signal_id` for the same pair within 24 hours is logged as **Duplicate** and trades nothing, even if the first one failed. TradingView sometimes resends a webhook; this stops it from trading twice.
+- **Max signal age.** If `timestamp` is older than the bot's **Max signal age** when the signal reaches Gainium, it is refused. The reason names the lag and the limit.
+- **Pairs.** The pair must be one of the bot's pairs. Exchange prefixes (`BINANCE:`) and perpetual suffixes (`.P`, `PERP`) are removed before matching. Pairs are never added automatically.
+- **Exchange.** If `exchange` doesn't match the bot's exchange, the signal still runs and a warning is logged. This lets you use a chart from another exchange.
+- **Max open deals and one deal per pair.** A signal that would open a deal above **Max open deals** is not executed. A pair never holds two deals on the same side.
+- **Order per pair.** Signals for the same pair run one after another, in the order they arrive. Signals for different pairs run in parallel.
+- **Running bot.** A stopped bot refuses signals. `startBot` and `stopBot` are not accepted by a Signal Bot: start and stop it from the dashboard or the API.
+
+### Reversals
+
+A reversal closes the old deal, waits up to 60 seconds for the close to be confirmed, then opens the new side. The bot never holds a long and a short on the same pair on a one-way account. Gainium answers TradingView as soon as the close is sent, so TradingView's short webhook timeout is not a problem; the open finishes in the background and lands in the signal log.
+
+### Bot exits and strategy exits
+
+If you set a take profit or stop loss, whichever exit comes first wins:
+
+- The bot's TP or SL closes the deal while the strategy is still in the position. When the strategy later exits, the bot has nothing to close: the signal is logged as **No action**.
+- If the strategy then adds to or reduces a position the bot no longer holds, the bot does nothing until the strategy's next entry. Turn on **Open when strategy already in a position** if you want the bot to open a deal to catch up instead.
+- When the strategy exits first, the bot closes the deal and its TP and SL are cancelled with it.
+
+Closing a deal by hand works the same way as a bot exit.
+
+## Test before you trade
+
+**Send test signal** is under each message on the bot page. It sends that message to the real webhook URL with sample values and `"test": true`. Gainium runs every guard and plans what it would do with the bot's current deals, but trades nothing.
+
+- The result shows under the button and in the signal log with the outcome **Test**.
+- A test that would be refused says "Would be refused:" and the reason.
+- A test doesn't use up a `signal_id` and doesn't send notices.
+
+The strategy test pretends the strategy went long from flat. With several pairs, pick the pair in **Test pair**.
+
+To test the whole chain with fills, create the bot on a [paper trading](https://gainium.io/help/paper-trading-forward-testing) account and point a real TradingView alert at it. The **Alert message** card shows whether the bot trades on **Paper trading** or **Live trading**.
+
+You can add `"test": true` to any Signal Bot message yourself, for example from a script.
+
+## Review signals
+
+The bot page has two tabs: **Deals** and **Signal log**.
+
+<!-- SCREENSHOT: signal-log — bot page /signal/<id>, Signal log tab with a mix of outcomes (Executed, No action, Refused, Test), the outcome filter, pair filter and "Problems only" switch visible -->
+
+Every signal that reaches a known Signal Bot is in the log, including refusals, duplicates, malformed messages and signals sent while the bot was stopped. Each row shows the time, pair, action, the plan (the steps Gainium planned, in order), the outcome, the lag and the reason. The log keeps 30 days.
+
+| Outcome | Meaning |
+| --- | --- |
+| **Executed** | Done. Every step went through and was confirmed. |
+| **Partial** | Some steps didn't go through. For example, a reversal closed the short but the long was not opened. |
+| **No action** | Nothing to do. For example, the strategy went flat and the bot held nothing. |
+| **Duplicate** | This `signal_id` was already handled for this pair. |
+| **Refused** | Not accepted. The reason says which check it failed. |
+| **Failed** | Accepted, but an order failed. The reason carries the exchange's message when there is one. |
+| **Test** | Planned only, nothing traded. |
+
+An opened deal counts as **Executed** only once it shows up on the bot within 30 seconds. Otherwise the row ends **Failed** or **Partial** with the reason.
+
+Click a row to open its details:
+
+<!-- SCREENSHOT: signal-log-drawer — a Signal log row opened: Received, Signal time, Lag, Signal id, Reason, plan steps, linked deals, and "Received message" with the copy button -->
+
+- **Received message**: the message exactly as Gainium received it, with a copy button. Check here whether TradingView filled in every placeholder.
+- **Lag**: the time from the signal's own `timestamp` to when Gainium received it. It is highlighted when it is over **Max signal age**.
+- **Deals**: links to the deals this signal opened, changed or closed.
+
+Filters: outcome, pair, and **Problems only** (refused, failed and partly executed signals).
+
+### Status and notifications
+
+- **Last signal** in the bot list and in the bot header shows the newest signal and its outcome, for example "2m ago · Executed".
+- A red count on the **Signal log** tab, and in the list, shows refused, failed and partial signals since you last opened the log. Opening the log clears it.
+- A refused, failed or partial signal also sends a bot message, and a Telegram or e-mail alert if you have them on. See [Bot notifications and Telegram control](https://gainium.io/help/bot-notifications-and-telegram-control).
+
+<!-- SCREENSHOT: signal-bot-list — /signal list page with the Last signal column and one bot showing an unread-problems badge -->
+
+## Troubleshooting
+
+### The signal log is empty
+
+Gainium never received the alert. Everything that reaches a Signal Bot is logged, so the problem is before Gainium:
+
+1. Open the alert's **Log** in TradingView. If it didn't fire, the strategy hasn't placed an order since the alert was created.
+2. Check that **Webhook URL** is on in the alert's Notifications tab and is exactly `https://api.gainium.io/trade_signal`.
+3. Check the message's `uuid`. It must be the Signal Bot's uuid from its page. A mistyped uuid can't be matched to any bot, so it appears in no log.
+4. Check your TradingView plan allows webhooks.
+
+### Refused: what the reason means
+
+| Reason starts with | Cause | Fix |
+| --- | --- | --- |
+| `Pair "…" is not in this bot's pairs` | The alert is on a chart whose pair the bot doesn't trade. | Add the pair to the bot, or move the alert. |
+| `Strategy field "market_position" is empty or was not filled` | `{{strategy.…}}` placeholders were sent as text. The alert is on an indicator, not on the strategy. | Recreate the alert from the strategy's own menu. |
+| `Field "symbol" is empty`, `Field "timestamp" was not filled`, `Field "signal_id" … was not filled` | A placeholder was sent as text or the field was edited. | Copy the message again from the bot page. |
+| `Strategy signal has no "strategy" block` | The message isn't the Signal Bot strategy message (often a script's alert() message). | Use **Order fills only** and paste the generated message. |
+| `… lag … is over this bot's limit` | The alert reached Gainium later than **Max signal age**. | Check TradingView's alert log for delays. Raise the limit only if a late fill is acceptable for your strategy. |
+| The bot is stopped or restarting | The bot wasn't running. | Start the bot. |
+| `This bot does not trade the short side (Allow short is off)` | A short entry on a bot without shorts. | Turn on **Allow short**, or ignore it on a long-only bot. |
+| `"Reverse on opposite signal" is off` | A manual enter for the other side while a deal is open. | Send the exit first, or turn reversing on. |
+| `Field "size" must be a positive number` | `size` is empty, 0 or text. | Send a number or leave `size` out. |
+| An action on a leg uuid, or `startBot` / `stopBot` | The message isn't using the Signal Bot's uuid or a Signal Bot action. | Copy the message from the bot page. |
+
+### Failed or Partial
+
+The signal was accepted but an order didn't go through. The reason carries the exchange's message, for example not enough balance, an order below the exchange minimum, or **Max open deals** reached. Fix the cause; the strategy's next alert brings the bot back in line.
+
+### No action when you expected a trade
+
+Read the reason. The most common one is "Strategy is already long but the bot holds no long deal on this pair": the bot's own TP or SL, or you, closed the deal while the strategy stayed in. See [Bot exits and strategy exits](#bot-exits-and-strategy-exits).
+
+## FAQ
+
+### Does it work on spot and futures?
+
+Yes. On spot, **Allow short** is off by default, so the bot follows only the long side and closes a long when the strategy turns short. On futures both sides are on by default, with the leverage and margin type from the form.
+
+### Do I need hedge mode on my futures account?
+
+No. A Signal Bot works on one-way and hedge-mode accounts. On a one-way account a reversal closes the old side and waits for the close before it opens the new one, so the two sides never net against each other. Unlike [hedge bots](https://gainium.io/help/hedge-bots), it never holds a long and a short on the same pair at once.
+
+### Can it use safety orders or a DCA ladder?
+
+Not in this version. A Signal Bot opens one order per entry and adds only when the strategy adds. For a DCA ladder started by webhook, use a DCA bot with [webhooks](https://gainium.io/help/webhooks). For one position per pair that grows with every signal, see [Single position per pair](https://gainium.io/help/single-position-per-pair).
+
+### How is this different from reversing a bot or the two-bot webhook setup?
+
+[Reverse futures bot direction](https://gainium.io/help/reverse-futures-bot-direction) flips a bot's direction once, by hand. The two-bot setup in [Webhooks](https://gainium.io/help/webhooks#reversing-a-position-long--short-and-back) needs a long and a short bot and a payload written into the strategy for every order. A Signal Bot does both sides from one alert and waits for the close before it opens.
+
+### Can a Signal Bot be backtested?
+
+No. It has no entry logic of its own. Backtest the strategy in TradingView, then run the bot on a paper account.
+
+### Coming from 3Commas or Altrady
+
+You don't need to translate your old messages field by field: replace them with the one message from the bot page. If you send signals from your own script, this table maps the common fields.
+
+| 3Commas Signal Bot | Altrady | Gainium Signal Bot |
+| --- | --- | --- |
+| `secret` + `bot_uuid` | `api_key` + `api_secret` | `uuid` of the Signal Bot. No keys or secrets in the message. |
+| `enter_long` / `exit_long` | `open` / `close` | `enterLong` / `exitLong` |
+| `enter_short` / `exit_short` | `open` / `close` on the short side | `enterShort` / `exitShort` (needs **Allow short**) |
+| Swing trade (an opposite entry reverses) | `reverse` | `enterShort` while a long is open, with **Reverse on opposite enter** on. Or a strategy alert. |
+| Multiple entries | `increase` | `enterLong` again while the long is open, optional `size` |
+| Partial close | `reduce` (percent of the position) | `exitLong` with `size` = percent |
+| `tv_instrument` | `symbol` | `symbol` (`{{ticker}}` works) |
+| `timestamp` + `max_lag` | — | `timestamp` + the bot's **Max signal age** |
+| — | `signal_id` | `signal_id` |
+| Amount in the message | Amount in the message | `size`. For new deals only with **Size from signal** on. |
+| Comment codes from `{{strategy.order.comment}}` | — | Not needed: `action: strategy` reads the strategy's position |
+
+Take profit and stop loss come from the bot's settings, not from the message.
+
+### Related
+
+- [Webhooks](https://gainium.io/help/webhooks) for DCA, Grid and Combo bots
+- [Order execution](https://gainium.io/help/order-execution)
+- [Paper trading](https://gainium.io/help/paper-trading-forward-testing)
+- [Hedge bots](https://gainium.io/help/hedge-bots)

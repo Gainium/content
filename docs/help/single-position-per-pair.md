@@ -7,7 +7,7 @@ description: >-
   open position instead of opening more deals, and the take profit follows the
   new average.
 createdAt: '2026-10-08T00:00:00.000Z'
-updatedAt: '2026-10-12T00:00:00.000Z'
+updatedAt: '2026-12-02T00:00:00.000Z'
 publishedAt: '2026-10-08T00:00:00.000Z'
 locale: en
 categories:
@@ -26,6 +26,8 @@ tldr: >-
 ---
 
 A DCA bot normally opens a new deal for every start signal, so one pair can end up with several deals that each have their own average and take profit. With **Single position per pair**, the bot keeps one open deal per pair and every new start signal adds to it. You can think of it as DCA driven by your start conditions: indicators, webhooks, a timer or ASAP with spacing decide when to buy more.
+
+A [Signal Bot](https://gainium.io/help/signal-bots) also keeps one deal per pair, but adds only when a TradingView strategy adds and follows the strategy's exits.
 
 ## Turn it on
 

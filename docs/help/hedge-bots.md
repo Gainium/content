@@ -8,7 +8,7 @@ description: >-
   take profit and stop loss, Quick Setup presets, hedge mode on futures, spot
   hedges, P&L, backtesting and the risks to know first.
 createdAt: '2026-10-23T00:00:00.000Z'
-updatedAt: '2026-10-23T00:00:00.000Z'
+updatedAt: '2026-12-02T00:00:00.000Z'
 publishedAt: '2026-10-23T00:00:00.000Z'
 locale: en
 categories:
@@ -44,6 +44,8 @@ On Gainium a hedge bot comes in two types:
 - **Hedge Combo**: a long [Combo bot](https://gainium.io/help/understanding-combo-bot) plus a short Combo bot. Each leg averages in with DCA levels and trades a minigrid inside each deal.
 
 This guide explains how they work, how to set one up, and what to watch out for.
+
+To follow a TradingView strategy that switches between long and short, without holding both at once, use a [Signal Bot](https://gainium.io/help/signal-bots) instead.
 
 ## What is a crypto hedge bot?
 

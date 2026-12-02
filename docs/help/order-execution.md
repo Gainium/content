@@ -7,7 +7,7 @@ description: >-
   order, which ones each setting offers, what each option does, and how to
   move a large position on a pair with a thin order book.
 createdAt: '2026-11-15T00:00:00.000Z'
-updatedAt: '2026-11-15T12:00:00.000Z'
+updatedAt: '2026-12-02T00:00:00.000Z'
 publishedAt: '2026-11-15T00:00:00.000Z'
 locale: en
 categories:
@@ -26,6 +26,8 @@ tldr: >-
 ---
 
 The execution setting decides how an order is placed once the bot decides to trade. It sits at the end of the Strategy (base order), DCA, Take Profit and Stop Loss sections, just before More Settings, and works the same way in each.
+
+A [Signal Bot](https://gainium.io/help/signal-bots) has its own, simpler choice: **Entry order type**, Market or Limit.
 
 Under the options, a summary panel says exactly what your choice will do. Read it before you save: the same option behaves differently depending on what triggers the order.
 

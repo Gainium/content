@@ -6,7 +6,7 @@ description: >-
   In this article we explain the power of paper trading and how to use paper
   trading features in Gainium.
 createdAt: '2022-11-22T11:12:15.615Z'
-updatedAt: '2026-02-24T07:44:20.578Z'
+updatedAt: '2026-12-02T00:00:00.000Z'
 publishedAt: '2022-11-22T11:14:28.061Z'
 locale: en
 categories:
@@ -114,6 +114,8 @@ Once you have switched to paper mode, go to your exchanges and add a new paper t
 
 The Add Exchange dialog opens with the Paper Trading tab selected: pick the exchange to simulate and set the starting balance for each market, then confirm.
 ![Add New Exchange dialog in Paper Trading mode with per-market funding](https://content.gainium.io/images/content/help/paper-trading-forward-testing__add1.webp)
+
+To test a TradingView strategy end to end, create a [Signal Bot](https://gainium.io/help/signal-bots) on a paper exchange and point the real alert at it.
 
 Think of paper trading mode as another account. You can add and remove exchanges; all other functionality remains the same. There's no limit on how many paper exchanges you can create.
 
