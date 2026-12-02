@@ -25,6 +25,7 @@
     "check:indicators": "tsx scripts/check-indicators.ts",
     "check:strategies": "tsx scripts/check-strategies.ts",
     "check:style": "tsx scripts/check-style.ts",
+    "check:screener": "tsx scripts/check-screener.ts",
     "lint": "tsc --noEmit && eslint .",
     "lint:fix": "eslint . --fix",
     "prepare": "husky"

@@ -8,6 +8,7 @@ import blogRouter from './routes/blog'
 import searchRouter from './routes/search'
 import indicatorsRouter from './routes/indicators'
 import strategiesRouter from './routes/strategies'
+import screenerRouter from './routes/screener'
 import logger from './utils/logger'
 
 const PORT = process.env.PORT || 7570
@@ -40,6 +41,7 @@ export function createServer(): Application {
         indicatorManifest: '/indicators/manifest',
         strategies: '/strategies',
         strategyRanking: '/strategies/ranking',
+        screener: '/screener',
         images: '/images/content/{help,blog}/<filename>',
       },
     })
@@ -62,6 +64,7 @@ export function createServer(): Application {
   app.use('/search', searchRouter)
   app.use('/indicators', indicatorsRouter)
   app.use('/strategies', strategiesRouter)
+  app.use('/screener', screenerRouter)
 
   // 404 handler
   app.use((req: Request, res: Response) => {

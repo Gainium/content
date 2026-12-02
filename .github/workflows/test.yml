@@ -32,6 +32,9 @@ jobs:
       - name: Check strategy pages, recipes and results (spec 061)
         run: npm run check:strategies
 
+      - name: Check screener preset pages (spec 321 §10.2)
+        run: npm run check:screener
+
       - name: Check article style (docs/STYLE.md)
         run: npm run check:style
 

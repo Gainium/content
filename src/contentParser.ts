@@ -8,11 +8,14 @@ import {
   ParsedBlogPost,
   ParsedHelpDoc,
   ParsedIndicator,
+  ParsedScreener,
   ParsedStrategy,
+  ScreenerFrontmatter,
   StrategyFrontmatter,
 } from './types'
 import { validateIndicatorFrontmatter } from './indicators/validateIndicator'
 import { validateStrategyFrontmatter } from './strategies/validateStrategy'
+import { validateScreenerFrontmatter } from './screener/validateScreener'
 
 /**
  * The one parse + validate path for content files. The API server
@@ -195,6 +198,34 @@ export function parseStrategySource(
       errors.length === 0
         ? {
             metadata: parsed.data as unknown as StrategyFrontmatter,
+            content: parsed.content,
+            rawContent: parsed.rawContent,
+          }
+        : undefined,
+    errors,
+    warnings: parsed.warnings,
+  }
+}
+
+/**
+ * A screener preset page (main-app spec 321 §10.2). Its frontmatter `view`
+ * is what the site's table shows; a page whose view or fields fail
+ * validation is never served.
+ */
+export function parseScreenerSource(
+  rawContent: string,
+): ParseResult<ParsedScreener> {
+  const parsed = parseMarkdown(rawContent)
+  const errors = validateScreenerFrontmatter(parsed.data)
+  // gray-matter reads an unquoted YYYY-MM-DD as a Date
+  if (parsed.data.updated instanceof Date)
+    parsed.data.updated = parsed.data.updated.toISOString().slice(0, 10)
+  if (parsed.data.related === undefined) parsed.data.related = []
+  return {
+    doc:
+      errors.length === 0
+        ? {
+            metadata: parsed.data as unknown as ScreenerFrontmatter,
             content: parsed.content,
             rawContent: parsed.rawContent,
           }

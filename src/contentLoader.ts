@@ -5,6 +5,7 @@ import {
   ParsedBlogPost,
   ParsedIndicator,
   ParsedStrategy,
+  ParsedScreener,
   IndicatorManifest,
   CacheData,
   GitMetadata,
@@ -14,6 +15,7 @@ import {
   parseBlogPostSource,
   parseHelpDocSource,
   parseIndicatorSource,
+  parseScreenerSource,
   parseStrategySource,
   readMarkdownDir,
 } from './contentParser'
@@ -24,7 +26,7 @@ import logger from './utils/logger'
 const DOCS_DIR = path.join(process.cwd(), 'docs')
 // Bump when the cached shape or the parse rules change, so an old cache is
 // never served.
-const CACHE_VERSION = 5
+const CACHE_VERSION = 6
 const TEMP_DIR = path.join(process.cwd(), 'temp')
 const CACHE_FILE = path.join(TEMP_DIR, 'content-cache.json')
 
@@ -50,6 +52,8 @@ interface ContentSnapshot {
   indicators: Map<string, ParsedIndicator>
   /** Pages with a recipe only (spec 061 §5). */
   strategies: Map<string, ParsedStrategy>
+  /** Screener preset pages (main-app spec 321 §10.2), by slug. */
+  screener: Map<string, ParsedScreener>
 }
 
 const bySlug = (a: { metadata: { slug: string } }, b: typeof a) =>
@@ -87,6 +91,7 @@ function buildSnapshot(
   blogPosts: ParsedBlogPost[],
   indicatorPages: ParsedIndicator[],
   strategyPages: ParsedStrategy[] = [],
+  screenerPages: ParsedScreener[] = [],
 ): ContentSnapshot {
   const indicators = new Map(
     [...indicatorPages].sort(bySlug).map((doc) => [doc.metadata.slug, doc]),
@@ -124,7 +129,37 @@ function buildSnapshot(
     strategies: new Map(
       [...strategyPages].sort(bySlug).map((doc) => [doc.metadata.slug, doc]),
     ),
+    screener: screenerCollection(screenerPages),
   }
+}
+
+/**
+ * Screener pages by slug. A `related` slug with no page is dropped (and
+ * logged), so the site never links a preset that 404s.
+ */
+function screenerCollection(
+  pages: ParsedScreener[],
+): Map<string, ParsedScreener> {
+  const slugs = new Set(pages.map((doc) => doc.metadata.slug))
+  return new Map(
+    [...pages].sort(bySlug).map((doc) => {
+      const related = doc.metadata.related ?? []
+      const kept = related.filter(
+        (slug) => slugs.has(slug) && slug !== doc.metadata.slug,
+      )
+      if (kept.length !== related.length) {
+        logger.warn(
+          `Screener page "${doc.metadata.slug}": related ${related
+            .filter((slug) => !kept.includes(slug))
+            .join(', ')} not served (no such page)`,
+        )
+      }
+      return [
+        doc.metadata.slug,
+        { ...doc, metadata: { ...doc.metadata, related: kept } },
+      ]
+    }),
+  )
 }
 
 const countIndex = (index: Map<string, string[]>) =>
@@ -194,6 +229,7 @@ export class ContentLoader {
           cacheData.blogPosts,
           cacheData.indicators ?? [],
           cacheData.strategies ?? [],
+          cacheData.screener ?? [],
         )
         this.currentCommit = cacheData.metadata
         return true
@@ -218,7 +254,7 @@ export class ContentLoader {
     await this.saveToCache()
 
     logger.info(
-      `Loaded ${this.snapshot.help.docs.size} help docs, ${this.snapshot.blog.docs.size} blog posts, ${this.snapshot.indicators.size} indicator pages and ${this.snapshot.strategies.size} strategies`,
+      `Loaded ${this.snapshot.help.docs.size} help docs, ${this.snapshot.blog.docs.size} blog posts, ${this.snapshot.indicators.size} indicator pages, ${this.snapshot.strategies.size} strategies and ${this.snapshot.screener.size} screener pages`,
     )
   }
 
@@ -238,6 +274,7 @@ export class ContentLoader {
     await this.attachEdgeData(indicators)
     const strategies = await this.loadDir('strategies', parseStrategySource)
     await this.attachStrategyData(strategies)
+    const screener = await this.loadDir('screener', parseScreenerSource)
 
     const helpSlugs = new Set(helpDocs.map((doc) => doc.metadata.slug))
     indicators.forEach(({ metadata }) => {
@@ -254,6 +291,7 @@ export class ContentLoader {
       blogPosts,
       indicators,
       strategies.filter((doc) => doc.recipe),
+      screener,
     )
   }
 
@@ -377,7 +415,7 @@ export class ContentLoader {
 
   private async saveToCache(): Promise<void> {
     try {
-      const { help, blog, indicators, strategies } = this.snapshot
+      const { help, blog, indicators, strategies, screener } = this.snapshot
       const cacheData: CacheData = {
         version: CACHE_VERSION,
         metadata: this.currentCommit!,
@@ -385,6 +423,7 @@ export class ContentLoader {
         blogPosts: Array.from(blog.docs.values()),
         indicators: Array.from(indicators.values()),
         strategies: Array.from(strategies.values()),
+        screener: Array.from(screener.values()),
         timestamp: Date.now(),
       }
 
@@ -468,6 +507,15 @@ export class ContentLoader {
 
   getStrategyBySlug(slug: string): ParsedStrategy | undefined {
     return this.snapshot.strategies.get(slug)
+  }
+
+  /** Screener preset pages (main-app spec 321 §10.2), by slug. */
+  getScreenerPages(): ParsedScreener[] {
+    return Array.from(this.snapshot.screener.values())
+  }
+
+  getScreenerPageBySlug(slug: string): ParsedScreener | undefined {
+    return this.snapshot.screener.get(slug)
   }
 
   private recipesMemo: {

@@ -195,6 +195,90 @@ export interface StrategyListItem {
   updatedAt: string
 }
 
+/**
+ * Screener preset pages (main-app spec 321 §10.2). Column ids are the site's
+ * screener table columns; they are the contract between an article's `view`
+ * and the table that applies it.
+ */
+export const SCREENER_COLUMNS = [
+  'symbol',
+  'name',
+  'price',
+  'change1h',
+  'change24h',
+  'absChange24h',
+  'change7d',
+  'change30d',
+  'change1y',
+  'volume24h',
+  'volumeChange24h',
+  'volatility1d',
+  'volatility3d',
+  'volatility7d',
+  'marketCap',
+  'marketCapRank',
+  'athDistance',
+  'liquidityScore',
+  'exchanges',
+  'categories',
+  'perpVenues',
+  'sparkline7d',
+] as const
+
+export type ScreenerColumn = (typeof SCREENER_COLUMNS)[number]
+
+export const SCREENER_OPS = ['gte', 'lte', 'between', 'in', 'eq'] as const
+
+export type ScreenerOp = (typeof SCREENER_OPS)[number]
+
+export interface ScreenerFilter {
+  column: ScreenerColumn
+  op: ScreenerOp
+  /** gte/lte: number; between: [min, max]; in: string[]; eq: string | number. */
+  value: number | string | [number, number] | string[]
+}
+
+/** A saved view of the screener table: what the preset page shows. */
+export interface ScreenerView {
+  filters: ScreenerFilter[]
+  sort: { column: ScreenerColumn; desc: boolean }
+  columns?: ScreenerColumn[]
+}
+
+/** Frontmatter of `docs/screener/<slug>.md`. */
+export interface ScreenerFrontmatter {
+  title: string
+  slug: string
+  description: string
+  h1: string
+  /** The question the list answers, shown above the table. */
+  question: string
+  /** YYYY-MM-DD. */
+  updated: string
+  /** Other screener slugs. Always a list in the API, possibly empty. */
+  related: string[]
+  view: ScreenerView
+  faq: Array<{ q: string; a: string }>
+}
+
+export interface ParsedScreener {
+  metadata: ScreenerFrontmatter
+  content: string
+  rawContent: string
+}
+
+/** One item of `GET /screener`. */
+export interface ScreenerListItem {
+  slug: string
+  title: string
+  description: string
+  h1: string
+  question: string
+  updated: string
+  related: string[]
+  view: ScreenerView
+}
+
 export interface ContentMetadata {
   helpDocs: HelpDocFrontmatter[]
   blogPosts: BlogPostFrontmatter[]
@@ -243,6 +327,7 @@ export interface CacheData {
   blogPosts: ParsedBlogPost[]
   indicators?: ParsedIndicator[]
   strategies?: ParsedStrategy[]
+  screener?: ParsedScreener[]
   timestamp: number
 }
 
