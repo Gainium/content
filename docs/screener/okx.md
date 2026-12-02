@@ -11,7 +11,7 @@ view:
     - {column: exchanges, op: in, value: [okx, okxLinear, okxInverse]}
     - {column: volume24h, op: gte, value: 10000000}
   sort: {column: volatility7d, desc: true}
-  columns: [symbol, name, price, change24h, change7d, volume24h, volatility7d, sparkline7d]
+  columns: [symbol, price, change24h, change7d, volume24h, volatility7d, sparkline7d]
 faq:
   - q: Which coins are on the OKX screener?
     a: 'Every coin with at least one OKX market that Gainium trades (spot, USDT-margined swaps or coin-margined swaps) and at least $10M traded in 24 hours across all venues, sorted by 7-day volatility. The table shows every coin that passes, not a fixed top few.'

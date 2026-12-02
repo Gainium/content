@@ -10,7 +10,7 @@ view:
   filters:
     - {column: volume24h, op: gte, value: 1000000}
   sort: {column: change24h, desc: true}
-  columns: [symbol, name, price, change24h, change7d, volume24h, volumeChange24h, sparkline7d]
+  columns: [symbol, price, change24h, change7d, volume24h, volumeChange24h, sparkline7d]
 faq:
   - q: How are the top gainers chosen?
     a: 'Every coin with at least $1M traded in 24 hours is ranked by its 24-hour price change, highest first. The table shows every coin that passes the volume floor, so the coins below the top rows are there too, down to the ones that fell.'

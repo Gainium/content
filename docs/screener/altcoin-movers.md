@@ -11,7 +11,7 @@ view:
     - {column: marketCapRank, op: between, value: [21, 300]}
     - {column: volume24h, op: gte, value: 5000000}
   sort: {column: change7d, desc: true}
-  columns: [symbol, name, price, change24h, change7d, volume24h, marketCapRank, sparkline7d]
+  columns: [symbol, price, change24h, change7d, volume24h, marketCapRank, sparkline7d]
 faq:
   - q: Which coins count as altcoins here?
     a: 'Coins ranked 21 to 300 by market cap. The top 20 are left out, so Bitcoin, Ether and the largest coins do not crowd the list, and coins below rank 300 are left out as too thin.'

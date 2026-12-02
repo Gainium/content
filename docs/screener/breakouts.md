@@ -12,7 +12,7 @@ view:
     - {column: volumeChange24h, op: gte, value: 50}
     - {column: volume24h, op: gte, value: 5000000}
   sort: {column: change24h, desc: true}
-  columns: [symbol, name, price, change24h, change7d, volume24h, volumeChange24h, sparkline7d]
+  columns: [symbol, price, change24h, change7d, volume24h, volumeChange24h, sparkline7d]
 faq:
   - q: What is a breakout on this list?
     a: 'A coin whose price rose 5% or more in 24 hours while its 24-hour volume rose 50% or more, with at least $5M traded in 24 hours. All three conditions must hold. The list is sorted by the 24-hour price change.'

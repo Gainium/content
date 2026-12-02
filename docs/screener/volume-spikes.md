@@ -10,7 +10,7 @@ view:
   filters:
     - {column: volume24h, op: gte, value: 10000000}
   sort: {column: volumeChange24h, desc: true}
-  columns: [symbol, name, price, change24h, change7d, volume24h, volumeChange24h, sparkline7d]
+  columns: [symbol, price, change24h, change7d, volume24h, volumeChange24h, sparkline7d]
 faq:
   - q: What counts as a volume spike here?
     a: 'The list ranks coins by the percentage change in 24-hour trading volume against the previous 24 hours. Only coins with at least $10M traded in 24 hours are included, so a coin going from $5,000 to $50,000 never tops the list.'

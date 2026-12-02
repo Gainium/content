@@ -11,7 +11,7 @@ view:
     - {column: exchanges, op: in, value: [coinbase]}
     - {column: volume24h, op: gte, value: 10000000}
   sort: {column: volatility7d, desc: true}
-  columns: [symbol, name, price, change24h, change7d, volume24h, volatility7d, sparkline7d]
+  columns: [symbol, price, change24h, change7d, volume24h, volatility7d, sparkline7d]
 faq:
   - q: Which coins are on the Coinbase screener?
     a: 'Every coin with a Coinbase spot market and at least $10M traded in 24 hours across all venues, sorted by 7-day volatility, widest swings first. You can change the filters, the sort and the columns in the table.'

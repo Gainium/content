@@ -11,7 +11,7 @@ view:
     - {column: volatility1d, op: gte, value: 3}
     - {column: volume24h, op: gte, value: 20000000}
   sort: {column: volume24h, desc: true}
-  columns: [symbol, name, price, change24h, change7d, volume24h, volatility1d, sparkline7d]
+  columns: [symbol, price, change24h, change7d, volume24h, volatility1d, sparkline7d]
 faq:
   - q: What makes a coin fit for scalping on this list?
     a: 'Two things. It trades at least $20M in 24 hours, so orders fill near the quoted price. Its 1-day volatility is 3% or more, so there is range to take small profits from. Rows are sorted by volume, most liquid first.'

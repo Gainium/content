@@ -11,7 +11,7 @@ view:
     - {column: exchanges, op: in, value: [binanceUsdm, binanceCoinm, bybitLinear, bybitInverse, okxLinear, okxInverse, bitgetUsdm, bitgetCoinm, kucoinLinear, kucoinInverse, krakenUsdm, krakenCoinm, hyperliquidLinear]}
     - {column: volatility7d, op: gte, value: 1}
   sort: {column: volume24h, desc: true}
-  columns: [symbol, name, price, change24h, change7d, volume24h, perpVenues, sparkline7d]
+  columns: [symbol, price, change24h, change7d, volume24h, perpVenues, sparkline7d]
 faq:
   - q: Which coins are on this list?
     a: 'Coins with at least one perpetual or futures market on a venue Gainium trades: Binance, Bybit, OKX, Bitget, KuCoin, Kraken or Hyperliquid. Coins with a 7-day volatility under 1%, mostly stablecoins, are left out. Rows are sorted by 24-hour volume.'

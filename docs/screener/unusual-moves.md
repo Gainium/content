@@ -12,7 +12,7 @@ view:
     - {column: volumeChange24h, op: gte, value: 100}
     - {column: volume24h, op: gte, value: 1000000}
   sort: {column: absChange24h, desc: true}
-  columns: [symbol, name, price, change24h, change7d, volume24h, volumeChange24h, sparkline7d]
+  columns: [symbol, price, change24h, change7d, volume24h, volumeChange24h, sparkline7d]
 faq:
   - q: What is an unusual move here?
     a: 'A 24-hour price change of 10% or more in either direction, with 24-hour volume up 100% or more against the previous 24 hours, and at least $1M traded. The largest move comes first, whichever the direction. The sign of the 24h change column tells you whether the coin rose or fell.'
