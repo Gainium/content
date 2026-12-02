@@ -98,7 +98,7 @@ Open **Filters** above the table to change any threshold. The panel covers every
 - **Raise the 24h volume floor** to $50M or $100M if you trade larger orders.
 - **Add a maximum on market cap rank**, such as 200, to drop small coins and new listings.
 - **Pick exchanges.** The exchanges filter separates spot, perpetual and inverse markets per venue. Keep only the venue your bot trades on.
-- **Add an indicator filter.** RSI, Bollinger %B, the Volume Oscillator and the MA ratio are available on 1h, 4h, 1d and 1w. RSI 4H between 40 and 60, for example, keeps volatile coins that are not stretched to either side, which suits a range grid.
+- **Add an indicator filter.** RSI, Bollinger %B, the Volume Oscillator and the MA ratio are available on the 1h and 4h timeframes. RSI 4H between 40 and 60, for example, keeps volatile coins that are not stretched to either side, which suits a range grid.
 
 The [screener guide](https://gainium.io/help/master-the-screener-for-volatility-volume-and-breakout-trading) covers the rest of the table.
 
