@@ -7,7 +7,7 @@ description: >-
   TradingView placeholders. It opens, adds, reduces, reverses and closes as the
   strategy does, and logs every signal with what it did and why.
 createdAt: '2026-12-02T00:00:00.000Z'
-updatedAt: '2026-12-02T00:00:00.000Z'
+updatedAt: '2026-12-02T16:45:00.000Z'
 publishedAt: '2026-12-02T00:00:00.000Z'
 locale: en
 categories:
@@ -65,19 +65,27 @@ If the strategy goes short and **Allow short** is off, the bot closes any long i
 
 ## Create a Signal Bot
 
-Open **Signal Bots** in the menu and click **+**, or pick **Signal** in the new-bot wizard. The form has four sections.
+**Signal Bots** has its own entry in the menu. Click **+** next to it to create a bot, or **›** to list your Signal Bots (running ones first) and open one. You can also click **New** on the Signal Bots page, or pick **Signal** in the new-bot wizard.
 
-<!-- SCREENSHOT: signal-bot-form — the new Signal Bot form at /signal/new, all four sections (Main, Entry, Exit, Signal behaviour) visible, a futures account selected so Leverage and Margin type show -->
+![The Signal Bots entry in the menu, opened to list the Signal Bots](https://content.gainium.io/images/content/help/signal-bots__signal-sidebar.webp)
 
-### Main
+The form has the sections Basic, Pairs, Entry, Take Profit, Stop Loss and Signal behaviour. The chart next to it shows the pair you click in the form.
 
-- **Name**: shown in the bot list.
+![The new Signal Bot form: Basic with Max open deals and its credit cost, Pairs, Entry, Take Profit, Stop Loss and Signal behaviour](https://content.gainium.io/images/content/help/signal-bots__signal-bot-form.webp)
+
+### Basic
+
+- **Bot Name**: shown in the bot list.
 - **Exchange**: the exchange account the bot trades on. It can't be changed after the bot is created.
-- **Pair filters** (optional): you don't pick pairs. See [Pairs come from the signal](#pairs-come-from-the-signal). The filters limit which pairs a signal may add:
-  - **Quote currency**: one or more quote currencies, for example USDT. A bot trades pairs of one quote currency, because its order size is in that currency.
-  - **Allow list**: only these pairs.
-  - **Block list**: never these pairs.
-- **Max open deals**: how many deals the bot can hold at the same time, long and short counted together. Required, a whole number of 1 or more, default 1. There is no unlimited setting. A signal that would open a deal above the limit is not executed. One deal per pair at a time.
+- **Max open deals**: how many deals the bot can hold at the same time, long and short counted together. Required, a whole number of 1 or more, default 1. There is no unlimited setting. A signal that would open a deal above the limit is not executed. One deal per pair at a time. The credit cost of the bot shows next to the field; see [Credits](#credits).
+
+### Pairs
+
+You don't pick the pairs the bot trades: they come from the signals. See [Pairs come from the signal](#pairs-come-from-the-signal). The three filters, all optional, limit which pairs a signal may add:
+
+- **Quote currency**: one or more quote currencies, for example USDT. A bot trades pairs of one quote currency, because its order size is in that currency.
+- **Allow list**: only these pairs.
+- **Block list**: never these pairs.
 
 ### Pairs come from the signal
 
@@ -96,13 +104,15 @@ If you filter out a pair after the bot opened a deal on it, the bot still takes 
 
 - **Order size** and its unit: quote or base currency, USD, or a percent of your free or total balance. This is the size of each new deal.
 - **Entry order type**: **Market** fills right away. **Limit** places a limit order at the current price, which may not fill if the price moves away. See [Order execution](https://gainium.io/help/order-execution).
-- **Leverage** and **Margin type** (futures only). Margin type **Default** keeps what is set on the exchange.
-- **Profit currency**: quote or base.
+- **Margin type** (futures only). **Default** keeps the margin type and leverage set on the exchange. Pick **Isolated** or **Cross** to set them from the bot; **Leverage** then appears.
+- **Profit currency** (spot only): quote or base.
 
-### Exit
+### Take Profit and Stop Loss
 
-- **Take profit** (optional): the bot closes the deal at this profit, even if the strategy is still in the position.
-- **Stop loss** (optional): the bot closes the deal at this loss, below the entry for a long and above it for a short.
+Turn each on with the switch in its header.
+
+- **Take profit**: the bot closes the deal at this profit, even if the strategy is still in the position.
+- **Stop loss**: the bot closes the deal at this loss, below the entry for a long and above it for a short.
 
 Without them, deals close only on a signal. See [Bot exits and strategy exits](#bot-exits-and-strategy-exits) for what happens when the bot exits first.
 
@@ -116,11 +126,13 @@ Without them, deals close only on a signal. See [Bot exits and strategy exits](#
 | **Size from signal** | Off | Manual actions only. A new deal uses the `size` in the message instead of the order size. |
 | **Max signal age** | 120 seconds | Signals whose timestamp is older than this are refused, so a delayed alert can't trade at an old price. 0 means no limit. |
 
-Click **Create**, then **Start** the bot from its page. A stopped bot refuses every signal and logs it.
+Click **Create Bot**, then start the bot from the list or its details. A stopped bot refuses every signal and logs it.
 
 ## Credits
 
-A Signal Bot costs **10 credits × its Max open deals**, however many pairs it trades. A bot with Max open deals 3 locks 30 credits while it runs.
+A Signal Bot costs **10 credits × its Max open deals**, however many pairs it trades. A bot with Max open deals 3 locks 30 credits while it runs. The form shows the cost next to **Max open deals**; hover it for the breakdown.
+
+![The credit cost next to Max open deals: 3 × 10 per open deal, 30 in total](https://content.gainium.io/images/content/help/signal-bots__signal-bot-credits.webp)
 
 - Long and short deals count together toward Max open deals.
 - Take profit and stop loss are included. There is no charge per deal or per pair.
@@ -131,9 +143,14 @@ See [Bot credit system](https://gainium.io/help/bot-credit-system) for how credi
 
 ## Set up the TradingView alert
 
-The bot page shows an **Alert message** card with the **Webhook URL** and two tabs: **TradingView strategy** and **Manual actions**.
+Click the bot in the Signal Bots list to open its details, then open the **Alert message** tab. It has:
 
-<!-- SCREENSHOT: signal-alert-panel — bot page /signal/<id>, the Alert message card on the "TradingView strategy" tab: webhook URL with copy button, the strategy alert message, "Send test signal" button -->
+- **Webhook URL**, with a copy button, and a badge that says whether the bot trades on **Paper trading** or **Live trading**;
+- **Secret**, with a copy button and **Regenerate secret** (see [The bot's secret](#the-bots-secret));
+- **Test pair**, when the bot holds more than one pair (see [Test before you trade](#test-before-you-trade));
+- two tabs with the messages to paste into TradingView: **TradingView strategy** and **Manual actions**.
+
+![The Alert message tab: webhook URL, secret with Regenerate secret, and the strategy alert message](https://content.gainium.io/images/content/help/signal-bots__signal-alert-panel.webp)
 
 The message on the **TradingView strategy** tab looks like this, with your bot's uuid and secret filled in:
 
@@ -158,15 +175,15 @@ The message on the **TradingView strategy** tab looks like this, with your bot's
 }
 ```
 
-Copy it from the bot page rather than from here. The uuid tells Gainium which bot the alert is for, and the secret proves the alert is yours.
+Copy it from the bot's **Alert message** tab rather than from here. The uuid tells Gainium which bot the alert is for, and the secret proves the alert is yours.
 
 ### The bot's secret
 
-Every Signal Bot has its own secret. It is filled into every message on the **Alert message** card, right after the uuid, and every signal must include it. A signal without it is refused with "Signal secret missing"; a signal with a wrong one is refused with "Signal secret does not match". Both are logged.
+Every Signal Bot has its own secret. It shows on the bot's **Alert message** tab and is filled into every message there, right after the uuid. Every signal must include it. A signal without it is refused with "Signal secret missing"; a signal with a wrong one is refused with "Signal secret does not match". Both are logged.
 
 The secret is never shown in the signal log: the received message shows `[redacted]` in its place.
 
-If the secret may have leaked, click **Regenerate secret** on the **Alert message** card. The old secret stops working at once, so copy the new message into every TradingView alert of this bot, or their signals will be refused.
+If the secret may have leaked, click **Regenerate secret** on the **Alert message** tab and confirm. The old secret stops working at once, so copy the new message into every TradingView alert of this bot, or their signals will be refused.
 
 Webhooks for DCA, Combo and Grid bots don't use a secret; nothing changes for them.
 
@@ -179,17 +196,15 @@ Webhooks for DCA, Combo and Grid bots don't use a secret; nothing changes for th
 5. On the **Notifications** tab, turn on **Webhook URL** and paste the bot's webhook URL: `https://api.gainium.io/trade_signal`.
 6. Name the alert and click **Create**.
 
-<!-- SCREENSHOT: tv-strategy-alert — TradingView "Create alert" dialog on a strategy: condition = the strategy, "Order fills only", message box holding the Signal Bot message (uuid blurred) -->
-
-<!-- SCREENSHOT: tv-alert-webhook — TradingView alert dialog, Notifications tab, "Webhook URL" checked with https://api.gainium.io/trade_signal -->
-
 You need one alert per pair: an alert runs on the chart's symbol. Every alert uses the same message; `{{ticker}}` fills in the pair, and the pair is added to the bot on its first signal.
 
 Sending webhooks needs a paid TradingView plan.
 
 ## Manual actions (for indicators and scripts)
 
-The **Manual actions** tab gives one message per action. Use one alert per action, each with its own message and the same webhook URL. TradingView fills in `{{ticker}}`; from a script, send the pair instead (`"symbol": "BTCUSDT"`).
+The **Manual actions** tab gives one message per action: Enter long, Exit long, Enter short and Exit short, each with a copy button and **Send test signal**. Use one alert per action, each with its own message and the same webhook URL. TradingView fills in `{{ticker}}`; from a script, send the pair instead (`"symbol": "BTCUSDT"`).
+
+![The Manual actions tab: one message per action, with copy buttons and Send test signal](https://content.gainium.io/images/content/help/signal-bots__signal-manual-actions.webp)
 
 ```json
 { "uuid": "<your Signal Bot uuid>", "secret": "<your Signal Bot secret>", "action": "enterLong", "symbol": "{{ticker}}", "signal_id": "{{timenow}}" }
@@ -216,7 +231,7 @@ If the bot sizes deals as a percent of your balance, an enter on an open deal ne
 
 Every signal goes through these checks before anything is traded. A signal that fails one is refused, logged with the reason, and you get a notice.
 
-- **uuid and secret.** The uuid names the bot and the bot's [secret](#the-bots-secret) must match. A missing or wrong secret is refused and logged. The alert never contains exchange keys. The uuids of the bot's internal long and short legs are refused: use the Signal Bot's uuid from its page.
+- **uuid and secret.** The uuid names the bot and the bot's [secret](#the-bots-secret) must match. A missing or wrong secret is refused and logged. The alert never contains exchange keys. The uuids of the bot's internal long and short legs are refused: use the Signal Bot's uuid from its **Alert message** tab.
 - **Duplicates.** `signal_id` is required for strategy alerts. A second signal with the same `signal_id` for the same pair within 24 hours is logged as **Duplicate** and trades nothing, even if the first one failed. TradingView sometimes resends a webhook; this stops it from trading twice.
 - **Max signal age.** If `timestamp` is older than the bot's **Max signal age** when the signal reaches Gainium, it is refused. The reason names the lag and the limit.
 - **Pairs.** The ticker must match a market on the bot's exchange and pass the bot's pair filters. Exchange prefixes (`BINANCE:`) and perpetual suffixes (`.P`, `PERP`) are removed before matching. A pair that passes is added to the bot on its first signal. See [Pairs come from the signal](#pairs-come-from-the-signal).
@@ -241,25 +256,25 @@ Closing a deal by hand works the same way as a bot exit.
 
 ## Test before you trade
 
-**Send test signal** is under each message on the bot page. It sends that message to the real webhook URL with sample values and `"test": true`. Gainium runs every guard and plans what it would do with the bot's current deals, but trades nothing.
+**Send test signal** is under each message on the bot's **Alert message** tab. It sends that message to the real webhook URL with sample values and `"test": true`. Gainium runs every guard and plans what it would do with the bot's current deals, but trades nothing.
 
-- The result shows under the button and in the signal log with the outcome **Test**.
+- The result shows under the button and on the **Signals** tab with the outcome **Test**.
 - A test that would be refused says "Would be refused:" and the reason.
 - A test doesn't use up a `signal_id` and doesn't send notices.
 
-The strategy test pretends the strategy went long from flat. With several pairs, pick the pair in **Test pair**.
+The strategy test pretends the strategy went long from flat. With several pairs, pick the pair in **Test pair**. A new bot holds no pairs until its first signal adds one, so **Send test signal** stays off until then.
 
-To test the whole chain with fills, create the bot on a [paper trading](https://gainium.io/help/paper-trading-forward-testing) account and point a real TradingView alert at it. The **Alert message** card shows whether the bot trades on **Paper trading** or **Live trading**.
+To test the whole chain with fills, create the bot on a [paper trading](https://gainium.io/help/paper-trading-forward-testing) account and point a real TradingView alert at it. The badge next to **Webhook URL** shows whether the bot trades on **Paper trading** or **Live trading**.
 
 You can add `"test": true` to any Signal Bot message yourself, for example from a script.
 
 ## Review signals
 
-The bot page has two tabs: **Deals** and **Signal log**.
+A Signal Bot's details have the same tabs as every bot (Overview, Deals, Stats, Events, Settings) plus **Signals**, its signal log, and **Alert message**.
 
-<!-- SCREENSHOT: signal-log — bot page /signal/<id>, Signal log tab with a mix of outcomes (Executed, No action, Refused, Test), the outcome filter, pair filter and "Problems only" switch visible -->
+![The Signals tab: each signal with its time, action, outcome, pair, reason and lag](https://content.gainium.io/images/content/help/signal-bots__signal-log.webp)
 
-Every signal that reaches a known Signal Bot is in the log, including refusals, duplicates, malformed messages and signals sent while the bot was stopped. Each row shows the time, pair, action, the plan (the steps Gainium planned, in order), the outcome, the lag and the reason. The log keeps 30 days.
+Every signal that reaches a known Signal Bot is on the **Signals** tab, newest first, including refusals, duplicates, malformed messages and signals sent while the bot was stopped. Each row shows the time, the action with its outcome, the pair, the reason and the lag. The log keeps 30 days.
 
 | Outcome | Meaning |
 | --- | --- |
@@ -273,50 +288,52 @@ Every signal that reaches a known Signal Bot is in the log, including refusals, 
 
 An opened deal counts as **Executed** only once it shows up on the bot within 30 seconds. Otherwise the row ends **Failed** or **Partial** with the reason.
 
-Click a row to open its details:
+Click **View Details** on a row to see everything about that signal:
 
-<!-- SCREENSHOT: signal-log-drawer — a Signal log row opened: Received, Signal time, Lag, Signal id, Reason, plan steps, linked deals, and "Received message" with the copy button -->
+![A signal's details: times, lag, signal id, plan, the deal it opened and the received message with the secret redacted](https://content.gainium.io/images/content/help/signal-bots__signal-log-drawer.webp)
 
+- **Received**, **Signal time** and **Lag**: the lag is the time from the signal's own `timestamp` to when Gainium received it. It shows in red when it is over **Max signal age**.
+- **Signal id** and **Reason**.
+- **Plan**: the steps Gainium planned, in order, for example "add pair BTCUSDT to the bot", then "open long".
+- **Deals**: the deals this signal opened, changed or closed. Click one to open it.
 - **Received message**: the message exactly as Gainium received it, with a copy button. Check here whether TradingView filled in every placeholder. The secret shows as `[redacted]`.
-- **Lag**: the time from the signal's own `timestamp` to when Gainium received it. It is highlighted when it is over **Max signal age**.
-- **Deals**: links to the deals this signal opened, changed or closed.
 
-Filters: outcome, pair, and **Problems only** (refused, failed and partly executed signals).
+To narrow the list, search by text, reason or signal id, turn on **Problems only** (refused, failed and partly executed signals), or open **Filters** for a time range (From, To), the outcome and the pair.
 
 ### Status and notifications
 
-- **Last signal** in the bot list and in the bot header shows the newest signal and its outcome, for example "2m ago · Executed".
-- A red count on the **Signal log** tab, and in the list, shows refused, failed and partial signals since you last opened the log. Opening the log clears it.
+- **Last signal** in the bot list (a column in the table, a line on each card) shows the newest signal's pair, when it came and its outcome, for example "ETHUSDT · 6m ago · Executed".
+- A red count next to the bot's name in the list, and on its **Signals** tab, shows refused, failed and partial signals since you last opened the tab. Opening the tab clears it.
 - A refused, failed or partial signal also sends a bot message, and a Telegram or e-mail alert if you have them on. See [Bot notifications and Telegram control](https://gainium.io/help/bot-notifications-and-telegram-control).
 
-<!-- SCREENSHOT: signal-bot-list — /signal list page with the Last signal column and one bot showing an unread-problems badge -->
+![The Signal Bots list as a table: the Last signal column and a red count of unread problems next to a bot's name](https://content.gainium.io/images/content/help/signal-bots__signal-bot-list.webp)
 
 ## Troubleshooting
 
-### The signal log is empty
+### The Signals tab is empty
 
 Gainium never received the alert. Everything that reaches a Signal Bot is logged, so the problem is before Gainium:
 
 1. Open the alert's **Log** in TradingView. If it didn't fire, the strategy hasn't placed an order since the alert was created.
 2. Check that **Webhook URL** is on in the alert's Notifications tab and is exactly `https://api.gainium.io/trade_signal`.
-3. Check the message's `uuid`. It must be the Signal Bot's uuid from its page. A mistyped uuid can't be matched to any bot, so it appears in no log.
+3. Check the message's `uuid`. It must be the Signal Bot's uuid from its **Alert message** tab. A mistyped uuid can't be matched to any bot, so it appears in no log.
 4. Check your TradingView plan allows webhooks.
 
 ### Refused: what the reason means
 
 | Reason starts with | Cause | Fix |
 | --- | --- | --- |
-| `Signal secret missing` / `Signal secret does not match` | The message has no `secret`, or an old one (for example after **Regenerate secret**). | Copy the message again from the bot page into the TradingView alert. |
+| `Signal secret missing` / `Signal secret does not match` | The message has no `secret`, or an old one (for example after **Regenerate secret**). | Copy the message again from the bot's **Alert message** tab into the TradingView alert. |
 | The pair is unknown, filtered or blocked | The ticker matches no market on the bot's exchange, or the bot's quote currency, allow list or block list excludes it. | Move the alert to a supported chart, or change the bot's pair filters. |
 | `Strategy field "market_position" is empty or was not filled` | `{{strategy.…}}` placeholders were sent as text. The alert is on an indicator, not on the strategy. | Recreate the alert from the strategy's own menu. |
-| `Field "symbol" is empty`, `Field "timestamp" was not filled`, `Field "signal_id" … was not filled` | A placeholder was sent as text or the field was edited. | Copy the message again from the bot page. |
+| `Field "symbol" is empty`, `Field "timestamp" was not filled`, `Field "signal_id" … was not filled` | A placeholder was sent as text or the field was edited. | Copy the message again from the bot's **Alert message** tab. |
 | `Strategy signal has no "strategy" block` | The message isn't the Signal Bot strategy message (often a script's alert() message). | Use **Order fills only** and paste the generated message. |
 | `… lag … is over this bot's limit` | The alert reached Gainium later than **Max signal age**. | Check TradingView's alert log for delays. Raise the limit only if a late fill is acceptable for your strategy. |
 | The bot is stopped or restarting | The bot wasn't running. | Start the bot. |
 | `This bot does not trade the short side (Allow short is off)` | A short entry on a bot without shorts. | Turn on **Allow short**, or ignore it on a long-only bot. |
 | `"Reverse on opposite signal" is off` | A manual enter for the other side while a deal is open. | Send the exit first, or turn reversing on. |
 | `Field "size" must be a positive number` | `size` is empty, 0 or text. | Send a number or leave `size` out. |
-| An action on a leg uuid, or `startBot` / `stopBot` | The message isn't using the Signal Bot's uuid or a Signal Bot action. | Copy the message from the bot page. |
+| An action on a leg uuid, or `startBot` / `stopBot` | The message isn't using the Signal Bot's uuid or a Signal Bot action. | Copy the message from the bot's **Alert message** tab. |
 
 ### Failed or Partial
 
@@ -350,7 +367,7 @@ No. It has no entry logic of its own. Backtest the strategy in TradingView, then
 
 ### Coming from 3Commas or Altrady
 
-You don't need to translate your old messages field by field: replace them with the one message from the bot page. If you send signals from your own script, this table maps the common fields.
+You don't need to translate your old messages field by field: replace them with the one message from the bot's **Alert message** tab. If you send signals from your own script, this table maps the common fields.
 
 | 3Commas Signal Bot | Altrady | Gainium Signal Bot |
 | --- | --- | --- |
