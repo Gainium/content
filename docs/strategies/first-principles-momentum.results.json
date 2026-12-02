@@ -1,6 +1,6 @@
 {
  "strategy": "first-principles-momentum",
- "updatedAt": "2026-11-02",
+ "updatedAt": "2026-12-02",
  "method": {
   "source": "Binance spot",
   "pairs": [
@@ -10,7 +10,7 @@
   ],
   "from": "2020-09-01",
   "oosFrom": "2024-01-01",
-  "to": "2026-11-01",
+  "to": "2026-12-01",
   "interval": "1d",
   "fee": 0.001,
   "baseline": "random",
@@ -23,8 +23,8 @@
   "minOosDays": 365,
   "budget": 3000,
   "engine": {
-   "backtester": "c6cc7248",
-   "version": "1.28.0"
+   "backtester": "854f6220",
+   "version": "1.32.5"
   }
  },
  "periods": {
@@ -59,7 +59,7 @@
   },
   "outOfSample": {
    "from": "2024-01-01",
-   "to": "2026-11-01",
+   "to": "2026-12-01",
    "strategy": {
     "return": 2.65,
     "maxDrawdown": 1.88,
@@ -72,23 +72,23 @@
    "random": {
     "draws": 200,
     "band": [
-     -4.59,
+     -3.75,
      3.41
     ],
-    "medianReturn": -0.02,
+    "medianReturn": -0.05,
     "medianMaxDrawdown": 1.33,
     "medianTrades": 2,
     "medianHoldingHours": 72
    },
    "hold": {
-    "return": 19.91,
+    "return": -9.49,
     "maxDrawdown": 62.3
    },
    "state": "few"
   }
  },
  "verdict": "few",
- "excess": 2.67,
+ "excess": 2.7,
  "copy": {
   "type": "dca",
   "interval": "1d",

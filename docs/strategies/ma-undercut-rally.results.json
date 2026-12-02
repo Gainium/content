@@ -1,6 +1,6 @@
 {
  "strategy": "ma-undercut-rally",
- "updatedAt": "2026-11-02",
+ "updatedAt": "2026-12-02",
  "method": {
   "source": "Binance spot",
   "pairs": [
@@ -10,7 +10,7 @@
   ],
   "from": "2020-09-01",
   "oosFrom": "2024-01-01",
-  "to": "2026-11-01",
+  "to": "2026-12-01",
   "interval": "1d",
   "fee": 0.001,
   "baseline": "random",
@@ -23,8 +23,8 @@
   "minOosDays": 365,
   "budget": 3000,
   "engine": {
-   "backtester": "c6cc7248",
-   "version": "1.28.0"
+   "backtester": "854f6220",
+   "version": "1.32.5"
   }
  },
  "periods": {
@@ -59,7 +59,7 @@
   },
   "outOfSample": {
    "from": "2024-01-01",
-   "to": "2026-11-01",
+   "to": "2026-12-01",
    "strategy": {
     "return": 71.36,
     "maxDrawdown": 16.01,
@@ -72,23 +72,23 @@
    "random": {
     "draws": 200,
     "band": [
-     -22.47,
-     45.98
+     -21.29,
+     40.53
     ],
-    "medianReturn": 7.55,
-    "medianMaxDrawdown": 20.26,
+    "medianReturn": 4.96,
+    "medianMaxDrawdown": 20.77,
     "medianTrades": 69,
     "medianHoldingHours": 24
    },
    "hold": {
-    "return": 19.91,
+    "return": -9.49,
     "maxDrawdown": 62.3
    },
    "state": "above"
   }
  },
  "verdict": "beats",
- "excess": 63.81,
+ "excess": 66.4,
  "copy": {
   "type": "dca",
   "interval": "1d",
