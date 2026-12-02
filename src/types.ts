@@ -223,6 +223,22 @@ export const SCREENER_COLUMNS = [
   'categories',
   'perpVenues',
   'sparkline7d',
+  'rsi1h',
+  'rsi4h',
+  'rsi1d',
+  'rsi1w',
+  'bbPercentB1h',
+  'bbPercentB4h',
+  'bbPercentB1d',
+  'bbPercentB1w',
+  'volumeOsc1h',
+  'volumeOsc4h',
+  'volumeOsc1d',
+  'volumeOsc1w',
+  'maRatio1h',
+  'maRatio4h',
+  'maRatio1d',
+  'maRatio1w',
 ] as const
 
 export type ScreenerColumn = (typeof SCREENER_COLUMNS)[number]
