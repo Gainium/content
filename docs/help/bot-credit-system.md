@@ -6,7 +6,7 @@ description: >-
   Learn about Gainium's new credit-based pricing system that offers fairer and
   more transparent pricing based on actual resource usage.
 createdAt: '2025-11-04T00:00:00.000Z'
-updatedAt: '2026-10-12T00:00:00.000Z'
+updatedAt: '2026-12-02T00:00:00.000Z'
 publishedAt: '2025-11-04T00:00:00.000Z'
 locale: en
 categories:
@@ -19,7 +19,7 @@ tldr: >-
   Gainium''s credit-based pricing system charges based on actual resource usage
   instead of a flat per-bot fee. Each bot type has a base credit cost (DCA: 50,
   Combo: 200, Grid: 250) with additional credits for extra pairs, deals, and
-  indicators; credits are locked when a bot runs and released when it stops.
+  indicators; a Signal Bot costs 10 credits per max open deal; credits are locked when a bot runs and released when it stops.
 ---
 
 We've just launched a new pricing system built to be fairer and more transparent.
@@ -74,6 +74,13 @@ A bot can use up to 20 indicators. DCA by indicators counts as one toward that l
 ### Grid Bot
 - **Base cost:** 250 credits (fixed)
 - No additional costs
+
+### Signal Bot
+- **Cost:** 10 credits × Max open deals (long and short deals counted together), however many pairs the bot trades
+- **Includes:** take profit and stop loss
+- Free on exchange connections made through an affiliate link, as for every bot
+- No charge per deal or per pair. Max open deals is required (1 or more, default 1), so the cost is always known
+- Raising Max open deals on a running bot locks the extra credits at once. The change is refused if your balance can't cover it. See [Signal Bots](https://gainium.io/help/signal-bots)
 
 ### Smart Trade
 - **Base cost:** 10 credits
