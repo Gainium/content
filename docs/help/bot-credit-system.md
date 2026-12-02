@@ -79,7 +79,7 @@ A bot can use up to 20 indicators. DCA by indicators counts as one toward that l
 - **Cost:** 10 credits × Max open deals (long and short deals counted together), however many pairs the bot trades
 - **Includes:** take profit and stop loss
 - Free on exchange connections made through an affiliate link, as for every bot
-- No charge per deal or per pair. Max open deals is required (1 or more, default 1), so the cost is always known
+- No charge per deal or per pair. Max open deals is required (1 to 200, default 1), so the cost is always known. The form shows the cost in its footer
 - Raising Max open deals on a running bot locks the extra credits at once. The change is refused if your balance can't cover it. See [Signal Bots](https://gainium.io/help/signal-bots)
 
 ### Smart Trade

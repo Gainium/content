@@ -7,7 +7,7 @@ description: >-
   TradingView placeholders. It opens, adds, reduces, reverses and closes as the
   strategy does, and logs every signal with what it did and why.
 createdAt: '2026-12-02T00:00:00.000Z'
-updatedAt: '2026-12-02T16:45:00.000Z'
+updatedAt: '2026-12-02T21:30:00.000Z'
 publishedAt: '2026-12-02T00:00:00.000Z'
 locale: en
 categories:
@@ -59,7 +59,7 @@ Each alert carries the strategy's position before and after the order: flat, lon
 | long | a short deal | Closes the short, then opens a long. |
 | short … | … | The same, mirrored. |
 
-The strategy's sizes are used only as **ratios**. If the strategy holds 2 contracts and sells 1, the bot reduces its deal by 50%. How big a new deal is always comes from the bot's **Order size**, not from the strategy.
+The strategy's sizes are used only as **ratios**. If the strategy holds 2 contracts and sells 1, the bot reduces its deal by 50%. How big a new deal is always comes from the bot's **Base Order Size**, not from the strategy.
 
 If the strategy goes short and **Allow short** is off, the bot closes any long it holds on that pair and opens nothing.
 
@@ -69,23 +69,25 @@ If the strategy goes short and **Allow short** is off, the bot closes any long i
 
 ![The Signal Bots entry in the menu, opened to list the Signal Bots](https://content.gainium.io/images/content/help/signal-bots__signal-sidebar.webp)
 
-The form has the sections Basic, Pairs, Entry, Take Profit, Stop Loss and Signal behaviour. The chart next to it shows the pair you click in the form.
+The form uses the same fields as the DCA bot form, in the sections Basic, Pairs, Strategy, Signal, Take Profit and Stop Loss. The tabs at the top of the form jump to a section. The chart next to the form shows the pair you click in the form.
 
-![The new Signal Bot form: Basic with Max open deals and its credit cost, Pairs, Entry, Take Profit, Stop Loss and Signal behaviour](https://content.gainium.io/images/content/help/signal-bots__signal-bot-form.webp)
+![The new Signal Bot form: Basic, Pairs, Strategy, Signal with the signal close execution, Take Profit, Stop Loss, and the credit cost in the footer](https://content.gainium.io/images/content/help/signal-bots__signal-bot-form.webp)
 
 ### Basic
 
-- **Bot Name**: shown in the bot list.
+- **Bot Name**: shown in the bot list. Leave it empty to name the bot after its only allowed pair or its quote currency.
 - **Exchange**: the exchange account the bot trades on. It can't be changed after the bot is created.
-- **Max open deals**: how many deals the bot can hold at the same time, long and short counted together. Required, a whole number of 1 or more, default 1. There is no unlimited setting. A signal that would open a deal above the limit is not executed. One deal per pair at a time. The credit cost of the bot shows next to the field; see [Credits](#credits).
+- **Max open deals**: how many deals the bot can hold at the same time, long and short counted together. Required, a whole number from 1 to 200, default 1. There is no unlimited setting. A signal that would open a deal above the limit is not executed. One deal per pair at a time.
 
 ### Pairs
 
-You don't pick the pairs the bot trades: they come from the signals. See [Pairs come from the signal](#pairs-come-from-the-signal). The three filters, all optional, limit which pairs a signal may add:
+You don't pick the pairs the bot trades: they come from the signals. See [Pairs come from the signal](#pairs-come-from-the-signal).
 
-- **Quote currency**: one or more quote currencies, for example USDT. A bot trades pairs of one quote currency, because its order size is in that currency.
-- **Allow list**: only these pairs.
-- **Block list**: never these pairs.
+- **Quote currency** (required): the one currency the bot trades in, for example USDT. It starts as the exchange's main quote currency, usually USDT. The bot takes only pairs quoted in it, and its order size, balance and profit are in it. To trade pairs quoted in another currency, create another Signal Bot.
+- **Allow list** (optional): only these pairs.
+- **Block list** (optional): never these pairs.
+
+The allow and block lists offer only pairs in the chosen quote currency.
 
 ### Pairs come from the signal
 
@@ -94,45 +96,54 @@ The bot takes the pair from the alert's ticker. TradingView suffixes such as `.P
 A signal is refused, and shown in the signal log with the reason, when:
 
 - the ticker matches no market on the bot's exchange;
-- the pair's quote currency isn't one of the bot's quote currencies;
+- the pair isn't quoted in the bot's quote currency;
 - the pair isn't on the allow list (when you set one);
 - the pair is on the block list.
 
 If you filter out a pair after the bot opened a deal on it, the bot still takes the signal that closes that deal, but it never opens a new deal on the pair.
 
-### Entry
+### Strategy
 
-- **Order size** and its unit: quote or base currency, USD, or a percent of your free or total balance. This is the size of each new deal.
-- **Entry order type**: **Market** fills right away. **Limit** places a limit order at the current price, which may not fill if the price moves away. See [Order execution](https://gainium.io/help/order-execution).
-- **Margin type** (futures only). **Default** keeps the margin type and leverage set on the exchange. Pick **Isolated** or **Cross** to set them from the bot; **Leverage** then appears.
-- **Profit currency** (spot only): quote or base.
+- **Margin & Leverage** (futures only): **Margin Type** isolated or cross, and **Leverage** from 1× to 125×. The bot sets them on a pair before it opens a deal there. A paper account offers isolated only.
+- **Profit Currency** (spot only): quote or base.
+- **Base Order Size**: the size of each new deal. Pick the unit next to it: the quote currency, base currency, USD, or a percent of your free or total balance in the quote currency. The field shows your balance in the quote currency, and the 25%, 50% and 75% buttons fill in that share of it. The hint under it shows the exchange's minimum order.
+- **Base order execution**: how the order that opens a deal is placed. **Market** (default) fills right away. **Limit** waits at the price when the signal arrived and may not fill if the price moves away. **Chasing limit** follows the price until it fills. **Split order** places a large order as several smaller ones; it isn't offered on spot when **Allow short** is on. See [Order execution](https://gainium.io/help/order-execution).
 
-### Take Profit and Stop Loss
-
-Turn each on with the switch in its header.
-
-- **Take profit**: the bot closes the deal at this profit, even if the strategy is still in the position.
-- **Stop loss**: the bot closes the deal at this loss, below the entry for a long and above it for a short.
-
-Without them, deals close only on a signal. See [Bot exits and strategy exits](#bot-exits-and-strategy-exits) for what happens when the bot exits first.
-
-### Signal behaviour
+### Signal
 
 | Setting | Default | What it does |
 | --- | --- | --- |
 | **Allow short** | On for futures, off for spot | Lets signals open short deals. Off: the bot never opens a short. |
 | **Reverse on opposite enter** | On | Manual actions only. An enter for the other side closes the open deal, waits until it is closed, then opens the new side. Off: such a signal is refused. Strategy alerts always follow the strategy. |
 | **Open when strategy already in a position** | Off | Strategy alerts only. When an alert shows the strategy already in a position the bot doesn't hold, open a deal to catch up. Off: do nothing and wait for the strategy's next entry. |
-| **Size from signal** | Off | Manual actions only. A new deal uses the `size` in the message instead of the order size. |
+| **Size from signal** | Off | Manual actions only. A new deal uses the `size` in the message instead of the base order size. |
 | **Max signal age** | 120 seconds | Signals whose timestamp is older than this are refused, so a delayed alert can't trade at an old price. 0 means no limit. |
+| **Signal close execution** | Market | How the bot closes a deal when a signal asks it to. See [How a signal closes a deal](#how-a-signal-closes-a-deal). |
+
+### Take Profit and Stop Loss
+
+Turn each on with the switch in its header.
+
+- **Take Profit**: the bot closes the deal at this profit, even if the strategy is still in the position. Type a percent or use the 1%, 5% and 10% buttons. Its execution is Market, Limit or Split order. By default the take profit is a limit order that rests at the target.
+- **Stop Loss**: the bot closes the deal at this loss, below the entry for a long and above it for a short. It shows as a negative percent, as in the DCA form. Its execution is Market (default), Chasing limit or Split order.
+
+Without them, deals close only on a signal. See [Bot exits and strategy exits](#bot-exits-and-strategy-exits) for what happens when the bot exits first.
+
+### Global variables
+
+The link button in **Bot Name**, **Max open deals**, **Base Order Size**, **Take Profit** and **Stop Loss** binds the field to a [global variable](https://gainium.io/help/global-variables). The bot then uses the variable's value, and changing the variable changes every bot bound to it. A bound Max open deals is the limit the bot enforces and the number its credits are counted from.
+
+### Footer
+
+The footer shows the credit cost of the bot (see [Credits](#credits)) and, when you create a bot, the capital it needs: the base order size × Max open deals. The capital isn't shown when the order size is a percent of your balance. The **⋮** menu has **Reset to defaults**. When you edit a bot, the footer also has **Start** or **Stop**.
 
 Click **Create Bot**, then start the bot from the list or its details. A stopped bot refuses every signal and logs it.
 
 ## Credits
 
-A Signal Bot costs **10 credits × its Max open deals**, however many pairs it trades. A bot with Max open deals 3 locks 30 credits while it runs. The form shows the cost next to **Max open deals**; hover it for the breakdown.
+A Signal Bot costs **10 credits × its Max open deals**, however many pairs it trades. A bot with Max open deals 3 locks 30 credits while it runs. The form shows the cost in its footer, when you create a bot and when you edit one; hover it for the breakdown.
 
-![The credit cost next to Max open deals: 3 × 10 per open deal, 30 in total](https://content.gainium.io/images/content/help/signal-bots__signal-bot-credits.webp)
+![The credit cost in the form footer, hovered: 3 × 10 per open deal, 30 in total](https://content.gainium.io/images/content/help/signal-bots__signal-bot-credits.webp)
 
 - Long and short deals count together toward Max open deals.
 - Take profit and stop loss are included. There is no charge per deal or per pair.
@@ -240,9 +251,22 @@ Every signal goes through these checks before anything is traded. A signal that 
 - **Order per pair.** Signals for the same pair run one after another, in the order they arrive. Signals for different pairs run in parallel.
 - **Running bot.** A stopped bot refuses signals. `startBot` and `stopBot` are not accepted by a Signal Bot: start and stop it from the dashboard or the API.
 
+### How a signal closes a deal
+
+A signal closes a deal when the strategy goes flat, in the close half of a reversal, and on an exit action (`exitLong` or `exitShort` without `size`). That close uses the bot's **Signal close execution**:
+
+- **Market** (default) fills right away.
+- **Limit** waits at the price when the signal arrived.
+- **Chasing limit** follows the price until it fills.
+- **Split order** closes a large position in several smaller orders.
+
+An exit with `size` reduces the deal at market, whatever this setting is. Adds also go at market. The bot's own take profit and stop loss use their own executions, set in their sections.
+
 ### Reversals
 
-A reversal closes the old deal, waits up to 60 seconds for the close to be confirmed, then opens the new side. The bot never holds a long and a short on the same pair on a one-way account. Gainium answers TradingView as soon as the close is sent, so TradingView's short webhook timeout is not a problem; the open finishes in the background and lands in the signal log.
+A reversal closes the old deal, waits up to 60 seconds for the close to fill, then opens the new side. The bot never holds a long and a short on the same pair on a one-way account. Gainium answers TradingView as soon as the close is sent, so TradingView's short webhook timeout is not a problem; the open finishes in the background and lands in the signal log.
+
+With a Limit, Chasing limit or Split order close, the close can take longer than 60 seconds. Then the new side is not opened, and the signal ends **Partial** with the reason. The strategy's next alert brings the bot back in line. A chasing limit gives up and closes at market after 35 seconds by default, so it fits inside the 60 seconds.
 
 ### Bot exits and strategy exits
 
@@ -279,7 +303,7 @@ Every signal that reaches a known Signal Bot is on the **Signals** tab, newest f
 | Outcome | Meaning |
 | --- | --- |
 | **Executed** | Done. Every step went through and was confirmed. |
-| **Partial** | Some steps didn't go through. For example, a reversal closed the short but the long was not opened. |
+| **Partial** | Some steps didn't go through. For example, a reversal's close didn't fill within 60 seconds, so the long was not opened. |
 | **No action** | Nothing to do. For example, the strategy went flat and the bot held nothing. |
 | **Duplicate** | This `signal_id` was already handled for this pair. |
 | **Refused** | Not accepted. The reason says which check it failed. |
@@ -339,6 +363,8 @@ Gainium never received the alert. Everything that reaches a Signal Bot is logged
 
 The signal was accepted but an order didn't go through. The reason carries the exchange's message, for example not enough balance, an order below the exchange minimum, or **Max open deals** reached. Fix the cause; the strategy's next alert brings the bot back in line.
 
+A reversal that ends **Partial** with "did not finish in time" means the close didn't fill within 60 seconds, so the new side wasn't opened. It happens with a Limit or Split order **Signal close execution**. Use Market or Chasing limit if your strategy reverses often.
+
 ### No action when you expected a trade
 
 Read the reason. The most common one is "Strategy is already long but the bot holds no long deal on this pair": the bot's own TP or SL, or you, closed the deal while the strategy stayed in. See [Bot exits and strategy exits](#bot-exits-and-strategy-exits).
@@ -352,6 +378,14 @@ Yes. On spot, **Allow short** is off by default, so the bot follows only the lon
 ### Do I need hedge mode on my futures account?
 
 No. A Signal Bot works on one-way and hedge-mode accounts. On a one-way account a reversal closes the old side and waits for the close before it opens the new one, so the two sides never net against each other. Unlike [hedge bots](https://gainium.io/help/hedge-bots), it never holds a long and a short on the same pair at once.
+
+### Can one bot trade USDT and USDC pairs?
+
+No. A Signal Bot has one quote currency, and its order size and profit are in it. A signal for a pair in another quote currency is refused. Create one Signal Bot per quote currency and point each chart's alert at the right one.
+
+### Can the bot close with a limit order instead of market?
+
+Yes. Set **Signal close execution** in the Signal section to Limit, Chasing limit or Split order. It applies when the strategy goes flat, to the close half of a reversal and to a full exit action. A reversal opens the new side only after that close fills, so a close that doesn't fill within 60 seconds leaves the bot flat until the next signal. See [How a signal closes a deal](#how-a-signal-closes-a-deal).
 
 ### Can it use safety orders or a DCA ladder?
 

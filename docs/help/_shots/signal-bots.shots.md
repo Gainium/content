@@ -3,8 +3,9 @@
 Kept in `docs/help/_shots/` on purpose: every `*.md` directly in `docs/help/` is parsed as a help
 article, and a file without front matter is logged as an error on every content reload.
 
-How to shoot: `gainium-docs-screenshots` skill, dark theme, paper mode, dev chrome hidden. Until
-Signal Bots are deployed, shoot on the local stack (`SHOT_BASE=http://localhost:7500`, the
+How to shoot: `gainium-docs-screenshots` skill, dark theme, paper mode, dev chrome hidden. Shots 2–3
+were retaken 2026-12-02 for the round-4 form on the local stack (`SHOT_NO_PREFLIGHT=1`, the 7500 dev
+server reads `.claude/dev-token.json`). Until Signal Bots are deployed, shoot on the local stack (`SHOT_BASE=http://localhost:7500`, the
 Local-Frontends checkout, a demo user with the `SignalBots` role). Files are
 `docs/images/help/signal-bots__<id>.{png,webp}`, embedded as
 `![<alt>](https://content.gainium.io/images/content/help/signal-bots__<id>.webp)`.
@@ -22,8 +23,8 @@ list), SOL flat (No action), ETH close, one test signal. The refused one leaves 
 | # | id | Route / state | What it shows |
 |---|----|---------------|---------------|
 | 1 | `signal-sidebar` | `/signal`, sidebar pinned, Signal Bots › opened | The menu entry with + and the list of Signal Bots. Cropped above test-bot rows. |
-| 2 | `signal-bot-form` | `/signal/new`, futures paper account, name + max open deals 3, margin Isolated, leverage 3 | Form panel: Basic (cost chip ringed), Pairs, Entry, Take Profit, Stop Loss, Signal behaviour. |
-| 3 | `signal-bot-credits` | `/signal/new`, hover the cost chip | "Credits cost: 3 × 10 per open deal = 30". |
+| 2 | `signal-bot-form` | `/signal/new`, futures paper account, viewport 1440x4200, fills: name "SuperTrend 4h", max open deals 3, base order size 100; crop `[data-testid=signal-bot-form]` pad 12 | Whole form (round 4): Basic, Pairs (quote USDT), Strategy (margin & leverage, base order size, base order execution), Signal (signal close execution ringed), Take Profit, Stop Loss, footer credit chip ringed + capital chip. |
+| 3 | `signal-bot-credits` | `/signal/new`, same fills, viewport 1440x1000, `--hover 30`; cropped with `annotate-image --crop 175,1640,1560,335`, chip ringed | Footer credit chip hovered: "Credits cost: 3 × 10 per open deal = 30", capital chip beside it. |
 | 4 | `signal-alert-panel` | bot drawer → Alert message, TradingView strategy tab | Webhook URL + Paper trading badge, Secret (blurred) with Regenerate secret ringed, Test pair, strategy message (uuid/secret blurred), Send test signal. |
 | 5 | `signal-manual-actions` | bot drawer → Alert message → Manual actions | The four action messages with copy and Send test signal. |
 | 6 | `signal-log` | bot drawer → Signals | Test, Executed, No action, Refused, Duplicate rows; search, Problems only, Filters. |
