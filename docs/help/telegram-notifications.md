@@ -6,7 +6,7 @@ description: >-
   Connect your Telegram account to Gainium and choose which bot, deal and
   order alerts are sent to you on Telegram.
 createdAt: '2026-09-30T00:00:00.000Z'
-updatedAt: '2026-09-30T00:00:00.000Z'
+updatedAt: '2026-12-06T00:00:00.000Z'
 publishedAt: '2026-09-30T00:00:00.000Z'
 locale: en
 categories:
@@ -46,6 +46,10 @@ Below the Telegram box is a table with one row per alert type, for example **Dea
 - **Email**: send this alert by email. Some alert types are Telegram-only.
 - **Template**: customise the message (see below).
 - **In-App** and **Sound**: notifications inside the dashboard.
+
+When **Deal Closed with PnL** goes to Telegram, an **Attach the chart** option appears under it: **Never** (default), **On losses** or **Always**. With On losses or Always, the deal's chart and a short summary arrive as a reply to each Deal closed alert. Every Deal closed alert also has a **📈 Chart and details** button, whatever you choose here. More in [Bot notifications and Telegram control](https://gainium.io/help/bot-notifications-and-telegram-control#closed-deals-chart-and-details).
+
+![Attach the chart under Deal Closed with PnL](https://content.gainium.io/images/content/help/telegram-notifications__attach-chart.webp)
 
 Tick the alerts you want and press **Save changes**. Telegram and Email choices are saved to your account and apply on every device. In-App and Sound choices are saved only on the device you're using.
 

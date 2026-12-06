@@ -6,7 +6,7 @@ description: >-
   Choose which alerts each bot sends, connect your own Telegram bot, and check
   or change your bots and deals from Telegram with confirmation buttons.
 createdAt: '2026-10-06T00:00:00.000Z'
-updatedAt: '2026-10-06T00:00:00.000Z'
+updatedAt: '2026-12-06T00:00:00.000Z'
 publishedAt: '2026-10-06T00:00:00.000Z'
 locale: en
 categories:
@@ -53,6 +53,7 @@ DCA and Combo bots:
 - Safety order filled (Telegram only)
 - Deal partially closed
 - Deal closed (take profit, stop loss or closed by hand)
+  - **Attach the chart**: shown under Deal closed when its Telegram box is ticked. **Follow account** uses your account choice; **Never**, **On losses** or **Always** set it for this bot only. See [Closed deals: chart and details](#closed-deals-chart-and-details).
 - 80% of DCA used
 - 100% of DCA used
 - Bot error
@@ -114,7 +115,7 @@ These work in the Gainium bot and in your own Telegram bots. Type `/` in the cha
 |---|---|
 | `/menu` | Your bots as buttons. In a bot's own Telegram bot, it opens that bot directly. |
 | `/bots` | Same as `/menu`. |
-| `/deals` | Your open deals as buttons. |
+| `/deals` | Your open deals as buttons. Tap **Closed** for your recent closed deals. |
 | `/pnl [period]` | Realised P&L and your top 5 bots. Periods: `today`, `7d`, `30d`, `all`, also as buttons under the answer. |
 | `/status [name]` | One bot as a text summary. |
 | `/help` | The command list. |
@@ -131,6 +132,22 @@ The Gainium bot and your account's own Telegram bot answer about your whole acco
 ![Deal chart sent to Telegram, with fill markers](https://content.gainium.io/images/content/help/bot-notifications__deal-chart.webp)
 
 Messages update in place as you tap, so the chat stays short.
+
+### Closed deals: chart and details
+
+Every **Deal closed** alert in Telegram has a **📈 Chart and details** button. Tap it to get the closed deal's chart in the same chat, with markers for the entry, each DCA fill, the breakeven and the exit. For a stop-loss close, the red line is the stop level and the exit marker shows how far the fill was from it, for example *Exit 90,173.92 (−0.15% vs SL)*.
+
+Under the chart, a short summary shows the pair and direction, the average entry and exit price, what closed the deal (with the level and the fill for a stop loss), how many DCA orders filled, the duration, and the net P&L after fees. **Fit deal** frames the whole deal; **15m**, **1h**, **4h** and **1d** redraw it on that timeframe.
+
+![Closed deal chart and summary in Telegram](https://content.gainium.io/images/content/help/bot-notifications__closed-deal-chart.webp)
+
+To get a chart without tapping, set **Attach the chart** to **On losses** or **Always** (in **Settings → Notification Preferences**, or per bot under **Deal closed**). The chart then arrives as a reply to the alert. Automatic charts are limited to 20 an hour and 200 a day per account; when a very active bot reaches that, they pause until the hour or day resets and you get one message saying so. The button keeps working on every alert.
+
+![Attach the chart option for one bot](https://content.gainium.io/images/content/help/bot-notifications__attach-chart-bot.webp)
+
+Older deals, and deals that closed while alerts were off, are under `/deals` → **Closed**: your most recent closed deals, newest first. Tap one for its chart and summary.
+
+![Closed deals in /deals](https://content.gainium.io/images/content/help/bot-notifications__deals-closed.webp)
 
 ## Make changes from Telegram
 
