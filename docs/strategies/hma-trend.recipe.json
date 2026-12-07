@@ -1,6 +1,6 @@
 {
   "strategy": "hma-trend",
-  "name": "HMA 50/200 trend with safety orders",
+  "name": "HMA 50/200 trend with DCA orders",
   "source": {
     "label": "The BTC combo bot tested over four years on the Gainium community forum",
     "url": "https://community.gainium.io/t/4430",
@@ -20,7 +20,7 @@
   ],
   "rules": [
     "Buy when the 50-hour Hull moving average has been above the 200-hour one for 10 hours.",
-    "Add up to 4 safety orders, each a third of the first order, every 5% lower.",
+    "Add up to 4 DCA orders, each a third of the first order, every 5% lower.",
     "Sell the whole position 17% above its average price, or at a 10% loss from it.",
     "Hold one position per coin at a time."
   ],

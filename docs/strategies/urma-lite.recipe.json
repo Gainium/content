@@ -25,7 +25,7 @@
   ],
   "rules": [
     "Open a deal as soon as the coin has none, whatever the price.",
-    "Average down with up to 7 safety orders the same size as the first order, the first 1.87% lower, each 1.5 times further and 1.4 times larger than the one before.",
+    "Average down with up to 7 DCA orders the same size as the first order, the first 1.87% lower, each 1.5 times further and 1.4 times larger than the one before.",
     "Sell the whole position 3% above its average price.",
     "Hold one deal per coin at a time, with no stop loss."
   ],

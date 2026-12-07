@@ -61,7 +61,7 @@ Add the perp venues column. A coin listed on many perp venues usually has deeper
 
 These numbers are hypothetical.
 
-**A short candidate.** Say a row shows 7-day volatility of 30%, a 7d change of -24% and a 24h change of -5%, with $60M in volume. The coin fell through most of its range and is still falling. A short DCA bot on its perp adds to the short as price rises in bounces and takes profit on the next leg down. If the fall ends in a sharp squeeze, the short safety orders fill fast. Space them wider than the coin's daily volatility.
+**A short candidate.** Say a row shows 7-day volatility of 30%, a 7d change of -24% and a 24h change of -5%, with $60M in volume. The coin fell through most of its range and is still falling. A short DCA bot on its perp adds to the short as price rises in bounces and takes profit on the next leg down. If the fall ends in a sharp squeeze, the short DCA orders fill fast. Space them wider than the coin's daily volatility.
 
 **A range for a neutral grid.** Say a row shows 7-day volatility of 16%, a 7d change of +1% and a sparkline with four touches of each edge. A grid across the band fills on both sides. Hyperliquid holds one direction per coin per account. If you want a long grid and a short grid on the same coin, the second needs a sub-account.
 

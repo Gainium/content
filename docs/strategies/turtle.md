@@ -53,7 +53,7 @@ The exit is not a take profit. A trade stays open as long as price keeps making 
 Create a DCA bot on the daily interval:
 
 1. Set the start condition to **Technical indicators** and add a **Donchian Channel**: length 20, interval 1 day, condition **Crossing up**, value **Upper**.
-2. Turn off safety orders.
+2. Turn off DCA orders.
 3. In take profit, choose **Technical indicators** as the close condition and add a Donchian Channel: length 10, interval 1 day, condition **Crossing down**, value **Lower**.
 4. Allow one deal per pair.
 

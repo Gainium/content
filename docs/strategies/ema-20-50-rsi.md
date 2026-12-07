@@ -45,7 +45,7 @@ With the target twice the stop, the rule needs to win only about a third of its 
 Use **Copy to Gainium** on this page, or set it up by hand on a DCA bot:
 
 1. Start condition **Technical indicators**, both required: a **Moving average** (EMA, 50, 1 hour) **crossing down** the EMA 20, and **RSI** (14, 1 hour) **less than** 70.
-2. Turn off safety orders.
+2. Turn off DCA orders.
 3. Take profit 2%; stop loss 1% with **Move stop loss**: trigger 1%, move to 0.5%.
 4. In stop loss, add a **Technical indicators** close: **Moving average** (EMA, 50, 1 hour) **crossing up** the EMA 20.
 5. Set a 4-hour cooldown after a deal closes and allow one deal per pair.

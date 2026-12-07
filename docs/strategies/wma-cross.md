@@ -47,7 +47,7 @@ Like every crossover, it buys after a move has started and sells after it has tu
 Use **Copy to Gainium** on this page, or set it up by hand on a DCA bot on the daily interval:
 
 1. Start condition **Technical indicators**: a **Moving average** (WMA, 25, 1 day) **crossing down** the WMA 7.
-2. Turn off safety orders.
+2. Turn off DCA orders.
 3. In take profit, choose **Technical indicators** and add a **Moving average** (WMA, 25, 1 day) **crossing up** the WMA 7.
 4. Allow one deal per pair.
 

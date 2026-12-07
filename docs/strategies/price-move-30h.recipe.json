@@ -32,7 +32,7 @@
   "rules": [
     "Buy when the price has moved 3% or more up or down within one hour.",
     "Sell 30 hours later, whatever the price.",
-    "Hold up to 10 deals per coin at a time, with no stop loss and no safety orders."
+    "Hold up to 10 deals per coin at a time, with no stop loss and no DCA orders."
   ],
   "notExpressed": [
     "ZEC and HYPE from the original coin list (the test's eight coins have Binance history back to 2020)"

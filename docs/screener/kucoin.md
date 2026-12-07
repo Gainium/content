@@ -34,7 +34,7 @@ KuCoin lists a long tail of small coins, longer than most venues Gainium connect
 It helps three kinds of KuCoin traders:
 
 - Grid traders looking for a coin that moves back and forth inside a range.
-- DCA traders who want a coin with deep enough dips for safety orders to matter.
+- DCA traders who want a coin with deep enough dips for DCA orders to matter.
 - Futures traders who want to run short bots on a coin that has a KuCoin perpetual.
 
 If you trade on several venues, compare it with the [Binance list](https://gainium.io/crypto-screener/binance) or the [OKX list](https://gainium.io/crypto-screener/okx). A coin that shows up here and not there is usually a KuCoin-heavy listing, which is the case that needs the most care.

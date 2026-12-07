@@ -77,7 +77,7 @@ sources:
   - title: Binance BTC/USDT 1h and 4h candles, computed with Gainium's indicator engine
 ---
 
-QFL (Quickfingers Luc) is a dip-buying method: mark a base, a low that price bounced away from, and buy when a panic sell-off cracks below it. Bot traders run it on DCA bots, with the first order at the crack and safety orders further down.
+QFL (Quickfingers Luc) is a dip-buying method: mark a base, a low that price bounced away from, and buy when a panic sell-off cracks below it. Bot traders run it on DCA bots, with the first order at the crack and DCA orders further down.
 
 ## What is QFL
 

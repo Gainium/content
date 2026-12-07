@@ -160,7 +160,7 @@ These also **create or manage** bots and deals — keep the connection on paper 
 
 4. **Build from the screener:**
 
-   > Find the 3 most volatile coins and create a **paper** DCA bot trading them with a 2% take-profit and a 3-order safety ladder.
+   > Find the 3 most volatile coins and create a **paper** DCA bot trading them with a 2% take-profit and a 3-order DCA ladder.
 
 5. **Apply a curated strategy:**
 

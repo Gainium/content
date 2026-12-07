@@ -59,7 +59,7 @@ These numbers are hypothetical.
 
 **A range a long grid can work.** Say a row shows 7-day volatility of 14%, a 7d change of +1% and $250M in 24h volume. The sparkline bounced off the same low three times. A spot grid across that band buys near the floor and sells near the top. If price breaks out above, the grid sells all its coins and stops trading. You keep the gains in quote currency and miss the rest of the climb.
 
-**A fall that looks like volatility.** Say a row shows 7-day volatility of 26%, a 7d change of -21% and a 24h change of -4%. A long grid here would buy all the way down and hold coins worth less than it paid. A DCA bot can work if you want to own the coin, with safety orders spaced for a further drop. On Coinbase there is no short side, so the other choice is to skip the row.
+**A fall that looks like volatility.** Say a row shows 7-day volatility of 26%, a 7d change of -21% and a 24h change of -4%. A long grid here would buy all the way down and hold coins worth less than it paid. A DCA bot can work if you want to own the coin, with DCA orders spaced for a further drop. On Coinbase there is no short side, so the other choice is to skip the row.
 
 **A coin near its high.** Say a row shows 7-day volatility of 19%, a 7d change of +16%, and distance from ATH of -3%. The coin is close to its peak after a strong week. A long grid started here sells its coins quickly if the climb continues. If it reverses, the grid buys every step of the fall. Waiting for the 7d change to cool costs you nothing on a spot venue.
 
@@ -89,7 +89,7 @@ The table state is kept in the URL, so you can bookmark or share a tuned view an
 
 **Bots that fit a spot-only venue:**
 
-- A DCA bot buys more as price drops and sells at a take profit. The [DCA bot walkthrough](https://gainium.io/help/dca-bot-set-up-walkthrough) covers safety orders.
+- A DCA bot buys more as price drops and sells at a take profit. The [DCA bot walkthrough](https://gainium.io/help/dca-bot-set-up-walkthrough) covers DCA orders.
 - A spot grid holds both the coin and the quote currency and trades the band between them. Read [what happens when price leaves the range](https://gainium.io/help/what-happens-when-the-price-is-out-of-range) first.
 - [Price filters](https://gainium.io/help/price-filters) stop a bot from buying above a price you set, useful for a coin near its high.
 - An indicator start condition such as [RSI](https://gainium.io/indicators/rsi) below 30 delays the first buy until a dip.

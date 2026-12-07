@@ -123,7 +123,7 @@ How to read it:
 
 ### Start deals only in a normal-volatility window
 
-ATR works as a filter: it keeps a dip-buying bot out of dead markets, where take profits are slow to fill, and out of crash candles, where safety orders fill in a row.
+ATR works as a filter: it keeps a dip-buying bot out of dead markets, where take profits are slow to fill, and out of crash candles, where DCA orders fill in a row.
 
 - **Entry:** your usual entry signal, plus ATR(14) on 4h **Between** 500 and 1,100. Both conditions must be true.
 - **Exit:** unchanged. The filter only decides when deals may open.

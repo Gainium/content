@@ -62,7 +62,7 @@ The numbers below are hypothetical and only show the method.
 
 **Example 1: a range being left.** Say a row shows +9% in 24h, volume up 210%, $22M traded, and +7% over 7 days. The sparkline is flat for six days, then rises. Most of the week's gain came in one day, on about three times the previous day's volume. This is the shape the list is built to find. Open the chart and check that price closed above the range it left, on your bot's timeframe.
 
-**Example 2: a run extending.** Say a row shows +12% in 24h, volume up 55%, and +48% over 7 days. The sparkline climbs all week. The coin passes the filters, but it is the fifth up day, and volume grew only just enough to qualify. A pullback is more likely to hit soon after entry. A DCA bot with safety orders handles that better than one market buy.
+**Example 2: a run extending.** Say a row shows +12% in 24h, volume up 55%, and +48% over 7 days. The sparkline climbs all week. The coin passes the filters, but it is the fifth up day, and volume grew only just enough to qualify. A pullback is more likely to hit soon after entry. A DCA bot with DCA orders handles that better than one market buy.
 
 **Example 3: a big move on a small coin.** Say a row shows +31% in 24h, volume up 900%, and $6M traded. The coin sits close to the volume floor, and the volume jump is large because the previous day was thin. Show the market cap rank column. If the coin ranks outside the top 500, the move can reverse as fast as it came. Check the coin on the [unusual moves list](https://gainium.io/crypto-screener/unusual-moves), which uses a stricter volume condition.
 

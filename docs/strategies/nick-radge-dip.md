@@ -47,7 +47,7 @@ Most trades last a few days. The exit does not wait for a target, so a trade tha
 Use **Copy to Gainium** on this page, or set it up by hand on a DCA bot:
 
 1. Start condition **Technical indicators**, two conditions that must both hold: a **Moving average** (SMA, 10, 1 day) **greater than** price, and a **Moving average** (SMA, 200, 1 day) **less than** price.
-2. Turn off safety orders.
+2. Turn off DCA orders.
 3. In take profit, choose **Technical indicators** and add a **Moving average** (SMA, 10, 1 day) **less than** price.
 4. Set a 10% stop loss and allow one deal per pair.
 

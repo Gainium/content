@@ -123,7 +123,7 @@ By default `addFunds` and `reduceFunds` fill straight away with a market order. 
 ```
 
 - Leave `price` out and nothing changes: the order is filled at market.
-- The order waits on the order book until it fills. When it fills, the deal's average price, take profit and safety orders are updated as for any other added (or reduced) funds. When the deal closes, an unfilled order is cancelled.
+- The order waits on the order book until it fills. When it fills, the deal's average price, take profit and DCA orders are updated as for any other added (or reduced) funds. When the deal closes, an unfilled order is cancelled.
 - With `asset: "quote"`, the amount of coins is worked out at your `price`, not at the current price.
 - The price is rounded to the pair's price step, so values calculated by your script are fine as they are.
 - A buy price above the current price (or a sell price below it) fills at once, like any limit order on the exchange.
@@ -151,7 +151,7 @@ Many indicators send an entry together with its own stop loss and take profit. A
 
 | Field | What it sets for this deal |
 | --- | --- |
-| `baseOrderSize` | The base order size, in the same unit as the bot's base order (for example USDT on a bot sized in quote). Safety orders keep their size. |
+| `baseOrderSize` | The base order size, in the same unit as the bot's base order (for example USDT on a bot sized in quote). DCA orders keep their size. |
 | `tpPerc` | Take profit, as a percentage. |
 | `tpPrice` | Take profit at this exact price. **DCA bots only.** |
 | `slPerc` | Stop loss, as a percentage. `2` and `-2` both mean a 2% stop. |
@@ -166,7 +166,7 @@ Send only the fields you need; anything you leave out comes from the bot. Values
 How the deal uses them:
 
 - A TP or SL from the signal **replaces the bot's whole TP (or SL) setup for that deal**: one target, closed at that price or percentage, even if the bot normally uses multiple targets or closes by webhook or indicator.
-- A **price** stays fixed while the deal runs, also when safety orders fill. A stop loss given as a price is not trailed and is not moved by *Move SL*. A stop loss given as a percentage keeps the bot's trailing and *[Move SL](https://gainium.io/help/move-stop-loss)* settings.
+- A **price** stays fixed while the deal runs, also when DCA orders fill. A stop loss given as a price is not trailed and is not moved by *Move SL*. A stop loss given as a percentage keeps the bot's trailing and *[Move SL](https://gainium.io/help/move-stop-loss)* settings.
 - You can still edit the deal's TP and SL afterwards, like any other deal.
 - If the bot can't use your `baseOrderSize` (not enough balance for it, below the exchange minimum, a bot sized as a percentage of the balance, or a Risk:Reward bot), the deal opens at the bot's configured size and the bot's log says why.
 

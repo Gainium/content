@@ -173,7 +173,7 @@ If the new stop loss moves over DCA orders, all the orders under it will be canc
 Activating [trailing stop loss](https://gainium.io/help/trailing-stop-loss) will move the stop loss in the direction of your take profit, always spaced the same distance from the best price.
 
 Some considerations:
-- When the trailing stop loss moves over a DCA order, the DCA order will be canceled- Safety orders cannot be placed under the active stop loss value- Trailing stop loss and trailing take profit cannot be active simultaneously. If both activates, trailing stop loss will deactivate and only trailing take profit will be active
+- When the trailing stop loss moves over a DCA order, the DCA order will be canceled- DCA orders cannot be placed under the active stop loss value- Trailing stop loss and trailing take profit cannot be active simultaneously. If both activates, trailing stop loss will deactivate and only trailing take profit will be active
 
 I am not using any Stop Loss for this example as I don't consider this bot setup risky and because backtesting demonstrated that all deals closed in profit without waiting too long. In many DCA bots set up on spot, a Stop Loss is considered a stop profit, as the main idea is to buy while the price is decreasing, not sell when it's low. There are, however, many DCA bots setups on spot market that can still benefit from using a SL.
 

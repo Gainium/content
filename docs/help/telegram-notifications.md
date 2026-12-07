@@ -40,7 +40,7 @@ If the bot answers **"That link looks incomplete"**, the link was cut short or e
 
 ## Choose which alerts go to Telegram
 
-Below the Telegram box is a table with one row per alert type, for example **Deal Started**, **Deal Closed with PnL**, **Buy Order Filled**, **Safety Order Filled**, **Bot Error** and **Daily Profit**. Each row has these columns:
+Below the Telegram box is a table with one row per alert type, for example **Deal Started**, **Deal Closed with PnL**, **Buy Order Filled**, **DCA Order Filled**, **Bot Error** and **Daily Profit**. Each row has these columns:
 
 - **Telegram**: send this alert to your Telegram. These checkboxes can only be used once your account is connected.
 - **Email**: send this alert by email. Some alert types are Telegram-only.

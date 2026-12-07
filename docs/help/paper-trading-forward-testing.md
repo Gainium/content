@@ -96,7 +96,7 @@ Though there are many benefits to paper trading, keep the following limitations 
 Paper mode supports every feature available in live mode:
 
 - **[Grid Bots](https://gainium.io/grid-bot)** — Test grid ranges and spacing across any trading pair
-- **[DCA Bots](https://gainium.io/dca-bot)** — Validate safety order distances and take-profit levels
+- **[DCA Bots](https://gainium.io/dca-bot)** — Validate DCA order distances and take-profit levels
 - **[Combo Bots](https://gainium.io/combo-bot)** — Our most advanced bot type combining grid and DCA strategies
 - **Manual Trading** — Practice entries and exits with real TradingView charts
 - **Futures Trading** — Including leverage and liquidation simulation on Binance, Bybit, KuCoin, and OKX futures

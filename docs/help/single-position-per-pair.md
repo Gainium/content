@@ -20,7 +20,7 @@ tldr: >-
   Turn on "Single position per pair" in a DCA bot's Deal Start settings. The bot
   then keeps one open deal per pair: every new start signal adds an entry to it,
   and the take profit is re-placed for the whole position at the new average.
-  Entries replace safety orders. With ASAP, add a dynamic price filter or a
+  Entries replace DCA orders. With ASAP, add a dynamic price filter or a
   cooldown after deal start to space the entries. Open deals on the same pair
   are merged into one when you switch it on.
 ---
@@ -45,7 +45,7 @@ The setting is available for DCA bots. Combo, Grid and [Hedge bots](https://gain
 
 - When a start condition fires on a pair that already has an open deal, the bot buys one more base order and adds it to that deal. This is an **entry**.
 - After each entry the average price is recalculated and the take profit is re-placed for the whole position.
-- Entries replace safety orders. Your DCA settings are kept but not used while the setting is on.
+- Entries replace DCA orders. Your DCA settings are kept but not used while the setting is on.
 - Stop loss and close by timer work on the position as a whole.
 
 The deal card shows how many entries the position has, out of your limit.
@@ -77,7 +77,7 @@ If the bot already has more than one open deal on a pair, saving asks you to con
 
 ![Confirmation when open deals are merged into one position](https://content.gainium.io/images/content/help/single-position__confirm.webp)
 
-A pair with a single open deal keeps it as its position. Its unfilled safety orders are cancelled. This can't be undone.
+A pair with a single open deal keeps it as its position. Its unfilled DCA orders are cancelled. This can't be undone.
 
 ## Moving a deal into the bot
 
@@ -85,7 +85,7 @@ When you move a terminal deal into a bot that holds a position on the same pair,
 
 ## Turning it off
 
-Turning the setting off doesn't split a position. The open position runs to its close as one deal, without safety orders. New deals follow your normal settings again, including safety orders.
+Turning the setting off doesn't split a position. The open position runs to its close as one deal, without DCA orders. New deals follow your normal settings again, including DCA orders.
 
 ## Statistics
 

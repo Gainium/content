@@ -25,7 +25,7 @@ tldr: >-
   When you start a hedge bot with a spot leg, the Start hedge bot dialog asks
   how each spot leg is funded. Use balance runs the leg on the coin it spends
   (quote for the long leg, base for the short leg). Buy/Sell the difference
-  records the entry without a trade and trades only the shortfall the safety
+  records the entry without a trade and trades only the shortfall the DCA
   orders need; Buy/Sell for all trades for everything they need. Use opposite
   balance runs the leg on the other coin of the pair and spends nothing at
   start. The preview shows what the bot will buy or sell at market, how much of
@@ -53,8 +53,8 @@ The labels use the pair's own coins. For BTC/USDT, "Use USDT balance" on the lon
 | Action | Long leg (buys BTC) | Short leg (sells BTC) |
 |---|---|---|
 | **Use … balance** | Runs on your USDT. The base order is a real buy. | Runs on your BTC. The base order is a real sell. |
-| **Sell the difference** (long) / **Buy the difference** (short) | Records the entry without a trade, backed by BTC you hold. Sells only the BTC needed to cover the USDT the safety orders are missing. | Records the entry without a trade. Buys only the BTC the safety orders are missing, with USDT. |
-| **Sell for all** (long) / **Buy for all** (short) | Same as the difference, but sells for **everything** the safety orders need, whatever you already hold. | Same as the difference, but buys **everything** the safety orders need. |
+| **Sell the difference** (long) / **Buy the difference** (short) | Records the entry without a trade, backed by BTC you hold. Sells only the BTC needed to cover the USDT the DCA orders are missing. | Records the entry without a trade. Buys only the BTC the DCA orders are missing, with USDT. |
+| **Sell for all** (long) / **Buy for all** (short) | Same as the difference, but sells for **everything** the DCA orders need, whatever you already hold. | Same as the difference, but buys **everything** the DCA orders need. |
 | **Use … balance** (opposite coin) | Runs on your BTC instead. | Runs on your USDT instead. |
 
 ### Use balance
@@ -66,17 +66,17 @@ The leg runs on the coin it spends: USDT for the long leg, BTC for the short leg
 These options appear only when the leg uses DCA orders.
 
 - The **base order is recorded at the current price without a trade**. That amount is kept aside for the take profit and can't be used by other bots.
-- The bot then makes sure the **safety orders** are covered:
+- The bot then makes sure the **DCA orders** are covered:
   - The **short leg** needs BTC to sell on the way up. It buys that BTC with USDT.
   - The **long leg** needs USDT to buy on the way down. It gets that USDT by selling BTC.
-- **The difference** uses what you already hold first and trades only the shortfall. If your free balance already covers the safety orders, nothing is traded.
-- **For all** trades for the full amount the safety orders need.
+- **The difference** uses what you already hold first and trades only the shortfall. If your free balance already covers the DCA orders, nothing is traded.
+- **For all** trades for the full amount the DCA orders need.
 
-The trade is a market order, placed when the deal opens and before the safety orders.
+The trade is a market order, placed when the deal opens and before the DCA orders.
 
 ### Use opposite balance
 
-The leg runs on the other coin of the pair. The entry is recorded without a trade and nothing is spent at start. The safety orders are tracked by the bot rather than resting on the exchange as limit orders.
+The leg runs on the other coin of the pair. The entry is recorded without a trade and nothing is spent at start. The DCA orders are tracked by the bot rather than resting on the exchange as limit orders.
 
 ### Which action is selected by default
 
@@ -109,10 +109,10 @@ Both legs trade on the same account, so the estimate covers both of them togethe
 ## FAQ
 
 **Why does the short leg buy coins when it starts?**
-A spot short sells coins it holds. With *Buy the difference* or *Buy for all*, the leg buys in advance the coins its safety orders will sell as the price rises.
+A spot short sells coins it holds. With *Buy the difference* or *Buy for all*, the leg buys in advance the coins its DCA orders will sell as the price rises.
 
 **Why does the long leg sell coins when it starts?**
-With *Sell the difference* or *Sell for all*, the long leg's entry is backed by coins you already hold. It sells part of them to get the quote currency its safety orders will spend as the price falls.
+With *Sell the difference* or *Sell for all*, the long leg's entry is backed by coins you already hold. It sells part of them to get the quote currency its DCA orders will spend as the price falls.
 
 **Why is the Start button disabled?**
 Either the price and the estimate are still loading, or a leg's balance can't cover its deal with the selected action. Its block then says what is missing.

@@ -387,7 +387,7 @@ No. A Signal Bot has one quote currency, and its order size and profit are in it
 
 Yes. Set **Signal close execution** in the Signal section to Limit, Chasing limit or Split order. It applies when the strategy goes flat, to the close half of a reversal and to a full exit action. A reversal opens the new side only after that close fills, so a close that doesn't fill within 60 seconds leaves the bot flat until the next signal. See [How a signal closes a deal](#how-a-signal-closes-a-deal).
 
-### Can it use safety orders or a DCA ladder?
+### Can it use DCA orders or a DCA ladder?
 
 Not in this version. A Signal Bot opens one order per entry and adds only when the strategy adds. For a DCA ladder started by webhook, use a DCA bot with [webhooks](https://gainium.io/help/webhooks). For one position per pair that grows with every signal, see [Single position per pair](https://gainium.io/help/single-position-per-pair).
 

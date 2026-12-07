@@ -50,7 +50,7 @@ If you switch the override off later, your choices are kept and come back when y
 DCA and Combo bots:
 
 - Deal opened
-- Safety order filled (Telegram only)
+- DCA order filled (Telegram only)
 - Deal partially closed
 - Deal closed (take profit, stop loss or closed by hand)
   - **Attach the chart**: shown under Deal closed when its Telegram box is ticked. **Follow account** uses your account choice; **Never**, **On losses** or **Always** set it for this bot only. See [Closed deals: chart and details](#closed-deals-chart-and-details).

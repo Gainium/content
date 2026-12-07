@@ -189,7 +189,7 @@ They can be, in markets that swing back and forth, because each swing lets one o
 No. Quick Setup creates a working hedge bot from an exchange, a pair, an investment and a preset. Manual mode exposes every setting through the same form as DCA and Combo bots, with no code.
 
 **What is the difference between Hedge DCA and Hedge Combo?**
-Hedge DCA legs are DCA bots: each deal averages in with safety orders and closes at a take profit. Hedge Combo legs are Combo bots: each deal also trades a minigrid around its DCA levels, which takes small profits inside the deal. Hedge Combo also lets you base the combined take profit on the DCA used or on the maximum DCA.
+Hedge DCA legs are DCA bots: each deal averages in with DCA orders and closes at a take profit. Hedge Combo legs are Combo bots: each deal also trades a minigrid around its DCA levels, which takes small profits inside the deal. Hedge Combo also lets you base the combined take profit on the DCA used or on the maximum DCA.
 
 **When one leg's deal closes, does the other close too?**
 Only if the close came from the combined Take Profit or Stop Loss, which closes both deals on that pair. A leg's own take profit or stop loss closes only that leg's deal.

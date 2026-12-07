@@ -62,7 +62,7 @@ To have a bot switch direction automatically whenever a TradingView strategy doe
 - **Closing**: each open deal with its pair, size and entry price, and its **estimated P&L** after fees at the current price. It is the same figure the deals table shows. A market order can fill at a slightly different price, so the final result may differ a little. If the deal already booked profit from partial take profits, that shows as **Already realized**.
 - **Starts as Short / Long**: what the bot restarts with:
   - leverage and margin type
-  - base order and safety orders
+  - base order and DCA orders
   - take profit and stop loss
   - how the first deal opens
 

@@ -21,7 +21,7 @@ faq:
   - q: Why does a coin fall 30% with volume down?
     a: Few buyers were there to absorb sellers. A fall on shrinking volume often comes from thin order books rather than a wave of selling.
   - q: How do bots handle a falling coin?
-    a: 'A DCA bot averages down with safety orders at set distances. On a coin that keeps falling it fills every order and ties up the whole budget, so size the safety orders for the drop you see here.'
+    a: 'A DCA bot averages down with DCA orders at set distances. On a coin that keeps falling it fills every order and ties up the whole budget, so size the DCA orders for the drop you see here.'
 ---
 
 This list shows every coin with at least $1M traded in 24 hours, sorted by 24-hour price change with the biggest fall at the top. Traders use it to see where selling is heaviest, to pick coins for averaging-down or short setups, and to check whether a coin they hold is falling alone or with the market.
@@ -96,7 +96,7 @@ For a list that catches large moves in both directions, use [unusual moves](http
 
 **Start a bot from a row.** Click **Start a bot** on any row to open that coin's tested bot setups. Open in the screener to see the coin with every column the app's screener has.
 
-**Buying the dip with a DCA bot.** A DCA bot places a base order and then safety orders at set distances below it. On a coin from this list, the danger is a fall that keeps going and fills every safety order. Size the ladder for the moves you see here: if rows near the top show -20% to -30% in a day, a ladder that ends 15% below entry runs out of orders. Add an [RSI](https://gainium.io/indicators/rsi) start condition so the first order waits for the selling to slow. The [DCA bot walkthrough](https://gainium.io/help/dca-bot-set-up-walkthrough) covers the settings.
+**Buying the dip with a DCA bot.** A DCA bot places a base order and then DCA orders at set distances below it. On a coin from this list, the danger is a fall that keeps going and fills every DCA order. Size the ladder for the moves you see here: if rows near the top show -20% to -30% in a day, a ladder that ends 15% below entry runs out of orders. Add an [RSI](https://gainium.io/indicators/rsi) start condition so the first order waits for the selling to slow. The [DCA bot walkthrough](https://gainium.io/help/dca-bot-set-up-walkthrough) covers the settings.
 
 **Shorting the weakness.** On a futures exchange, a short DCA bot sells into bounces and takes profit lower. Pick coins from this list that also appear on the futures list and still show rising volume.
 

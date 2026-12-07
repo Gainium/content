@@ -45,7 +45,7 @@ The channel's middle line is a 35-hour EMA, and its bands sit three times the 10
 Use **Copy to Gainium** on this page, or set it up by hand on a DCA bot:
 
 1. Start condition **Technical indicators**, both required: **Keltner Channel** (35, 1 hour, EMA, range, range length 10, multiplier 3) **crossing up**, value **Upper**; and a **Moving average** (TEMA, 400, 1 hour) **less than** price.
-2. Turn off safety orders.
+2. Turn off DCA orders.
 3. Take profit 3%; stop loss 1.5% with **Move stop loss**: trigger 2%, move to 1.5%.
 4. Allow one deal per pair.
 

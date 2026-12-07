@@ -20,7 +20,7 @@ tldr: >-
   Global Variables let you define reusable values (text, integer, or float) that
   can be inserted into bot settings by typing "/"; updating a variable once
   automatically reloads all bots using it. They''re ideal for standardizing
-  settings like trade sizes or safety order counts across multiple bots.
+  settings like trade sizes or DCA order counts across multiple bots.
 ---
 
 Global Variables let you define reusable values (**text**, **integer**, or **float**) that can be inserted in your crypto trading bot settings. Instead of updating each bot individually, you can make changes in one place and apply them across multiple bots instantly.
@@ -46,16 +46,16 @@ Global Variables let you define reusable values (**text**, **integer**, or **flo
 - Only **new deals** will reflect the change.
 - Existing deals are **not updated automatically** and must be edited manually if needed.
 
-## Example: Using a Global Variable for Safety Orders
+## Example: Using a Global Variable for DCA Orders
 
-Let’s say you want all your bots to use the same number of safety orders—6, for example. Instead of setting this manually for each bot, create a global variable called `safety_orders` and set its value to `6`.
+Let’s say you want all your bots to use the same number of DCA orders—6, for example. Instead of setting this manually for each bot, create a global variable called `dca_orders` and set its value to `6`.
 ![image.png](https://content.gainium.io/images/content/help/image_c74ffd362d-c590e0.webp)
-Now, when editing any bot, go to the "DCA Orders" field, type `/`, and select `safety_orders` from the list. The field will now use that variable instead of a fixed number.
+Now, when editing any bot, go to the "DCA Orders" field, type `/`, and select `dca_orders` from the list. The field will now use that variable instead of a fixed number.
 ![image.png](https://content.gainium.io/images/content/help/image_45a29f7c1f-e95d39.webp)
 
 ![image.png](https://content.gainium.io/images/content/help/image_8795168e53-b5ca71.webp)
-If later you decide to change the number to 8, just update the `safety_orders` variable. All bots using it will reload and automatically start using 8 safety orders in new deals.
+If later you decide to change the number to 8, just update the `dca_orders` variable. All bots using it will reload and automatically start using 8 DCA orders in new deals.
 
 ## Why Use Global Variables?
 
-Global Variables are especially useful for things like trade sizes, number of safety orders, or custom thresholds. They save time, reduce the chance of making errors, and help keep your strategy consistent across bots.
+Global Variables are especially useful for things like trade sizes, number of DCA orders, or custom thresholds. They save time, reduce the chance of making errors, and help keep your strategy consistent across bots.
