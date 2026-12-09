@@ -6,7 +6,7 @@ description: >-
   Learn how Gainium’s Adaptive Close feature automatically adjusts trades to
   avoid out-of-funds errors, ensuring efficient and smooth deal closures.
 createdAt: '2024-10-05T13:00:39.225Z'
-updatedAt: '2026-02-24T07:44:20.559Z'
+updatedAt: '2026-12-09T17:05:00.000Z'
 publishedAt: '2024-10-05T13:07:27.210Z'
 locale: en
 categories:
@@ -17,7 +17,7 @@ tags: []
 ingested: true
 ingestedAt: '2025-06-29T10:57:29.979Z'
 tldr: >-
-  Adaptive Close is an experimental feature that automatically adjusts position
+  Adaptive Close is an advanced option that automatically adjusts position
   closure based on available exchange funds, preventing "out of funds" errors.
   If the balance is less than needed to fully close a deal, the bot uses
   whatever funds are available, avoiding trade disruptions and manual
@@ -43,7 +43,7 @@ In this article, we’ll explain how the Adaptive Close feature works and why it
 - Log into Gainium and select the bot you want to enable Adaptive Close for.
 
 ### Step 2: Enable Adaptive Close
-- Under the **Experimental Features**, you’ll find an option to enable **Adaptive Close**.
+- In the **Advanced** section of the bot form, you’ll find an option to enable **Adaptive Close**.
 - Toggle the feature on. Once activated, Adaptive Close will monitor your available funds whenever the bot attempts to close a position.
 ![image.png](https://content.gainium.io/images/content/help/image_b56c80c47e-ae856d.webp)
 *Adaptive close settings*

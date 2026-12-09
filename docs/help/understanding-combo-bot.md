@@ -4,7 +4,7 @@ name: Understanding the Combo bot
 slug: understanding-combo-bot
 description: Learn how the combo bot works and how you can use it to maximize your profits.
 createdAt: '2023-07-24T08:45:39.653Z'
-updatedAt: '2026-10-08T00:00:00.000Z'
+updatedAt: '2026-12-09T17:05:00.000Z'
 publishedAt: '2023-07-24T10:49:49.497Z'
 locale: en
 categories:
@@ -217,7 +217,7 @@ The Take Profit and Stop Loss sections operate similarly using Take Profit and S
 
 This section enables extra settings to control automatic bot start and stop. You can learn more in our [Bot controller](https://gainium.io/help/bot-controller) article.
 
-#### Experimental features (Spot)
+#### Advanced (Spot)
 - Fee Order (Reduce Dust): The bot will place an additional order when it starts. Those assets will be used to cover grid order fees. This helps reduce dust, especially on a high number of grid transactions. You can learn more on the [Fee Order](https://gainium.io/help/fee-order-reduce-dust) article.
 
 ## Conclusion
