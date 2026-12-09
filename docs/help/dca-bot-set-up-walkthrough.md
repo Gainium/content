@@ -258,7 +258,7 @@ The Ema Ribbon indicator is often used to determine the trend of Bitcoin. A Movi
 
 ### FEAR AND GREED INDEX
 
-The Fear and Greed index is another popular indicator that can be used to stop your bots. This index gauges when traders are too bullish or too bearish. And in general, when they are too extreme, the price tends to revert the trend.
+The [Fear and Greed index](https://gainium.io/market/fear-and-greed) is another popular indicator that can be used to stop your bots. This index gauges when traders are too bullish or too bearish. And in general, when they are too extreme, the price tends to revert the trend.
 
 As you can see from the picture below (Picture 16), when the Greed Index is very high, the price retraces. So you might want to set up an alert to stop the bots when the value is above 50.
 ![16.png](https://content.gainium.io/images/content/help/16_e6855eda33-e0fb6b.webp)

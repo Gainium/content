@@ -58,7 +58,7 @@ The primary difference between a long grid bot and a reverse grid bot lies in th
 
 ## **When to Use a Reverse Grid Bot**
 
-A reverse grid bot is most effective during bear market conditions or when a trader anticipates a decline in the price of a cryptocurrency. When there's an expectation that the price will fall, the reverse grid bot can capitalize on this downtrend by selling the asset at current prices and repurchasing it at reduced rates.
+A reverse grid bot is most effective during [bear market conditions](https://gainium.io/market/bear-market) or when a trader anticipates a decline in the price of a cryptocurrency. When there's an expectation that the price will fall, the reverse grid bot can capitalize on this downtrend by selling the asset at current prices and repurchasing it at reduced rates.
 
 ## **How to Set Up a Reverse Grid Bot on Gainium**
 
