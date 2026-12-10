@@ -7,7 +7,7 @@ description: >-
   order, which ones each setting offers, what each option does, and how to
   move a large position on a pair with a thin order book.
 createdAt: '2026-11-15T00:00:00.000Z'
-updatedAt: '2026-12-02T00:00:00.000Z'
+updatedAt: '2026-12-10T00:00:00.000Z'
 publishedAt: '2026-11-15T00:00:00.000Z'
 locale: en
 categories:
@@ -105,6 +105,10 @@ Example: a long holds 12,000 XYZ on a pair where about 2,500 XYZ sits near the p
 The bot places the slices itself, so Split order works the same on every exchange, including paper trading.
 
 Split order is slow by design. On a stop loss, **Past the floor** defaults to **Execute the rest at market**, so a falling market can't keep the position open.
+
+## Trailing
+
+The base order, DCA orders, take profit and stop loss also have a **Trailing** switch. With it on, the bot waits for price to turn before it sends the order, then sends it with the mode you chose here. Limit isn't offered while trailing, because there is no price to rest at in advance. Combo bots trail only the take profit, on the deal's net profit. How it works, with examples: [Trailing orders](https://gainium.io/help/trailing-orders).
 
 ## Bots created before this setting
 

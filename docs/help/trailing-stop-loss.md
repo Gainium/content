@@ -4,7 +4,7 @@ name: Trailing Stop Loss
 slug: trailing-stop-loss
 description: Learn more about trailing stop loss and how to use it in Gainium
 createdAt: '2023-03-30T05:14:17.494Z'
-updatedAt: '2026-02-24T07:44:20.584Z'
+updatedAt: '2026-12-10T00:00:00.000Z'
 publishedAt: '2023-03-30T06:30:26.901Z'
 locale: en
 categories:
@@ -21,6 +21,8 @@ tldr: >-
   reached. It lets traders ride trends while protecting gains, but is
   incompatible with multiple stop loss targets and move stop loss.
 ---
+
+> **Where it is now:** Trailing stop loss is the **Trailing** switch in the execution block at the end of the Stop Loss section of the bot form. When it fires, the deal closes with the execution mode you choose there: Market, Chasing limit or Split order. Details and examples: [Trailing orders](https://gainium.io/help/trailing-orders).
 
 ## What is a Trailing Stop Loss
 

@@ -7,7 +7,7 @@ description: >-
   comprehensive guide, including when to use it, when to avoid it, and how to
   enable it in Gainium.
 createdAt: '2023-03-30T07:00:22.555Z'
-updatedAt: '2026-02-24T07:44:20.584Z'
+updatedAt: '2026-12-10T00:00:00.000Z'
 publishedAt: '2023-04-01T07:10:40.895Z'
 locale: en
 categories:
@@ -25,6 +25,8 @@ tldr: >-
   in trending markets; a good rule of thumb is setting deviation at 10-25% of
   the TP target.
 ---
+
+> **Where it is now:** Trailing take profit is the **Trailing** switch in the execution block at the end of the Take Profit section of the bot form. When it fires, the deal closes with the execution mode you choose there: Market, Chasing limit or Split order. Details and examples: [Trailing orders](https://gainium.io/help/trailing-orders).
 
 One essential aspect of a successful trading strategy is knowing when to sell to maximize profits, which as any experienced trading will tell you, it's more of an art than a science. Trailing Take Profit is a popular rule-based technique allowing traders to maximize profits.
 
