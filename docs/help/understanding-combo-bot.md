@@ -4,7 +4,7 @@ name: Understanding the Combo bot
 slug: understanding-combo-bot
 description: Learn how the combo bot works and how you can use it to maximize your profits.
 createdAt: '2023-07-24T08:45:39.653Z'
-updatedAt: '2026-12-09T17:05:00.000Z'
+updatedAt: '2026-12-11T00:00:00.000Z'
 publishedAt: '2023-07-24T10:49:49.497Z'
 locale: en
 categories:
@@ -212,6 +212,16 @@ The Take Profit and Stop Loss sections operate similarly using Take Profit and S
 - **Deal close type**: Market or Limit. A market order ensures the order closes immediately, though higher fees and slippage may result in a different price. A limit order ensures you get the expected price, though it may not fill immediately. To avoid long waiting times, the bot will reposition your limit order every few seconds to ensure it gets filled. You can learn more about [Exchange order types](https://gainium.io/academy/order-types).
 - **Take Profit or Stop Loss**: This is the percentage gain or loss that the deal needs to reach for the bot to close it. As mentioned earlier, we include the profit generated through the minigrid orders in computing the ROI; therefore, we do not know in advance at which price the bot will execute the TP or SL.
 - **Base take profit on**: This setting allows you to change how the bot computes ROI, by basing it on the actual amount of used assets or the total amount of assets the bot could theoretically use. To understand how this works, imagine that we have one bot that uses a $100 base minigrid, and 9 x $100 DCA minigrids, with a 5% TP. If we base the TP on **the used DCA**, when the bot starts a new deal, the target profit will be $5 (100*0.05) since we have used only $100 of the base minigrid. If the bot hits a DCA order, the total funds used would be $200, the needed TP would be $10 (200*0.05), and so on for each new DCA filled. Conversely, if we base the TP on **max DCA**, the TP needed to close the deal will always be the same, $50, which results from the theoretical maximum amount the bot could use, or $1000 in this case.
+- **Minimum take profit**: Before the bot can send the take profit order, it has to cancel the grid, and the price keeps moving while that happens. A target that needs only a tiny price move can turn into a random result, or a loss, by the time the order fills. So a combo take profit must need at least a **0.3% price move**. On futures the take profit is measured on the leveraged position, so the price move it needs is the take profit divided by the leverage, and the minimum you can enter grows with leverage:
+
+| Leverage | Minimum take profit |
+|---|---|
+| Spot or 1x | 0.3% |
+| 3x | 0.9% |
+| 5x | 1.5% |
+| 10x | 3% |
+
+Under the field, the form shows what your take profit is worth in your quote currency and the price move it needs, before fees. Bots saved with a lower value keep running as they are; the minimum applies when you change their take profit or leverage.
 
 #### Bot controller
 
