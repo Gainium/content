@@ -141,7 +141,7 @@ Example, long, average price 100.00, take profit 3%, trailing distance 1%:
 
 You close at about +4.9% instead of +3%. Had price turned right after 103.00, the deal would have closed at 101.97, about +2%.
 
-A trailing take profit never closes below break-even. If price falls back to the average price before the trail fires, the trail resets and the take profit waits to be reached again. Trailing is offered for a take profit with one target and type Percentage. Modes: Market, Chasing limit or Split order. More on the setting: [Trailing take profit](https://gainium.io/help/trailing-take-profit).
+A trailing take profit never closes below break-even. If price falls back to the average price before the trail fires, the trail resets and the take profit waits to be reached again. The same holds after it fires. If a Chasing limit close hasn't filled yet when price falls back below break-even, the bot cancels it instead of sending it at market. If the exchange refuses the close (for example, not enough balance), the trail is cleared. In both cases the deal's orders are placed again and the trailing take profit waits for the take profit price again, also after a restart. A bot message tells you when this happens. Trailing is offered for a take profit with one target and type Percentage. Modes: Market, Chasing limit or Split order. More on the setting: [Trailing take profit](https://gainium.io/help/trailing-take-profit).
 
 ![Take profit execution with Trailing on and a 1% trailing distance](https://content.gainium.io/images/content/help/trailing-orders__take-profit.webp)
 
