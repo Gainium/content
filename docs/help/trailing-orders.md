@@ -167,6 +167,8 @@ A combo bot's take profit is a target on the deal's **net profit %**: realized g
 
 Example: take profit 3%, trailing distance 1%. Net profit reaches 3% and the trail arms. It climbs to 4.5%. When it falls to 3.5%, the deal closes. The distance is in percentage points of net profit, not a percentage of price.
 
+The trailing distance goes from 0.1 to 250 points, and a global variable can set it. Net profit on a leveraged deal moves faster than price: at 20x, a 1% price move is about 20 points of profit. So a 40-point trail on a 20x deal gives price about 2% of room to pull back from the peak.
+
 If net profit falls to 0 or below before the trail fires, the trail resets and the take profit waits to be reached again.
 
 Combo bots trail only the take profit. The base order, DCA orders, stop loss, Add funds and Reduce funds of a combo bot don't trail; the [minigrids](https://gainium.io/help/minigrids-dca) do the averaging.
