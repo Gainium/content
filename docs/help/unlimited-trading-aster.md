@@ -41,9 +41,10 @@ If you haven't connected Aster yet, start with [Connect to Aster](https://gainiu
 | Builder fee on futures | 0.045% of each order your bots place | None |
 | Credits | Your Aster bots use none | Your Aster bots use plan credits |
 | Who can choose it | Every plan, Free included | Paid plans |
-| What your wallet approves | The API wallet and the builder fee for both markets | The API wallet |
+| What your wallet approves | The API wallet and the builder fee for each market you pick | The API wallet |
+| Wallet prompts when connecting | Two (a third only if Aster did not record the spot fee) | One |
 
-One connection covers spot and futures, and the integration you pick applies to both.
+Pick **Aster Spot & Futures** and one connection covers both markets; the integration you pick applies to both. A Free connection to futures only approves only the futures fee, and the spot fee is asked for when you add spot to it.
 
 Aster charges the builder fee when an order your bots placed fills, buys and sells alike, on top of Aster's own trading fee. On a 1,000 USDT order it is 0.70 USDT on spot and 0.45 USDT on futures. Futures positions closed by a liquidation or auto-deleveraging are not charged it.
 
@@ -55,7 +56,7 @@ To move a connection from one integration to the other, remove it and connect ag
 
 ## What your approval allows
 
-When you approve the builder fee, your wallet allows Gainium's builder to charge **at most 0.07%** on your Aster spot orders and **at most 0.045%** on your futures orders. Aster keeps the two approvals separately and enforces each cap on every order. Gainium can't raise the fee without asking your wallet again.
+When you approve the builder fee, your wallet allows Gainium's builder to charge **at most 0.07%** on your Aster spot orders and **at most 0.045%** on your futures orders. Aster keeps the two approvals separately and enforces each cap on every order. The futures fee is approved in its own wallet prompt; the spot fee is approved in the same prompt as the API wallet. Gainium can't raise the fee without asking your wallet again.
 
 The approval doesn't let Gainium move or withdraw anything. It only covers the fee on orders.
 
@@ -68,6 +69,6 @@ Your wallet can remove a builder approval on Aster at any time, or lower its cap
 3. Your bots don't switch to fee-free trading. Gainium keeps trying the refused orders, less and less often.
 4. **After about a day, Gainium gives up on new orders**: base orders, DCA orders and grid levels aren't sent again, a skipped DCA order is listed on its deal, and you get a message. Closing orders (take profit, stop loss) are still tried once every 6 hours, for up to 30 days. After that, close the position yourself from the deal.
 
-To start trading again, click **Approve fee** and sign in your wallet. It approves the fee for both markets again. Orders Gainium was still trying go out again. Orders it had already given up are not sent on their own: you can place a skipped DCA order by hand from its deal.
+To start trading again, click **Approve fee** and sign in your wallet: one prompt for each market the connection trades (two for spot and futures, one for a single market). Orders Gainium was still trying go out again. Orders it had already given up are not sent on their own: you can place a skipped DCA order by hand from its deal.
 
 If you'd rather not pay the builder fee at all, remove the connection and connect again on the **Regular** integration. That needs a paid plan.
