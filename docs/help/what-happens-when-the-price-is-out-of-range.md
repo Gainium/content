@@ -4,7 +4,7 @@ name: What happens when the price is out of range?
 slug: what-happens-when-the-price-is-out-of-range
 description: Learn what you can do when your bot enters 'range' status.
 createdAt: '2022-08-09T06:37:43.073Z'
-updatedAt: '2026-02-24T07:44:20.586Z'
+updatedAt: '2026-12-14T00:00:00.000Z'
 publishedAt: '2022-08-09T06:37:44.746Z'
 locale: en
 categories:
@@ -27,6 +27,8 @@ You have four possible choices:
 - You can cancel the bot and use the funds for something else.
 - You can edit the bot configuration and cover a broader range.
 - You can create another bot that covers an additional price range.
+
+Spot grid bots can also follow the price on their own with **Trailing up** and **Trailing down** (in beta). See [Trailing up and trailing down for grid bots](https://gainium.io/help/grid-trailing-up-down).
 
 To widen the range so it covers the current price, edit the bot and adjust the **Top price** and **Low price** fields in the Range section:
 

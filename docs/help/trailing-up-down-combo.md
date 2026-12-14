@@ -7,7 +7,7 @@ description: >-
   eclipses traditional grid bots with dynamic strategies, including DCA and
   technical indicators. Test risk-free with our paper trading feature!
 createdAt: '2023-11-03T16:15:23.963Z'
-updatedAt: '2026-02-24T07:44:20.584Z'
+updatedAt: '2026-12-14T00:00:00.000Z'
 publishedAt: '2023-11-04T03:42:23.513Z'
 locale: en
 categories:
@@ -31,6 +31,8 @@ Grid bots have emerged as a popular tool for traders looking to capitalize on ma
 However, one common challenge arises when the market price moves outside the bot's predetermined range. This is where trailing up and down features come into play.
 
 Trailing up and down are mechanisms designed to make grid bots more dynamic and adaptable to changing market conditions. Instead of remaining static, a grid with trailing features can adjust its range in response to market movements, maintaining the bot’s relevance and increasing the profit potential.
+
+**Update:** spot grid bots on Gainium now have trailing up and trailing down too, in beta. See [Trailing up and trailing down for grid bots](https://gainium.io/help/grid-trailing-up-down) for how they work. This article compares them with Combo bots.
 
 ## How Trailing Up Works in Grid Bots
 
