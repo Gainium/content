@@ -3,9 +3,9 @@ id: 1065
 name: Trailing up and trailing down for grid bots
 slug: grid-trailing-up-down
 description: >-
-  How trailing up moves a spot grid bot up one step at a time when price breaks
-  above it, and how trailing down adds buy levels below the grid with extra
-  funds, down to a floor you set.
+  How trailing up moves a grid bot up one step at a time when price breaks above
+  it, how trailing down adds buy levels below a spot grid with extra funds, and
+  how futures grids move down instead, with the same size.
 createdAt: '2026-12-14T00:00:00.000Z'
 updatedAt: '2026-12-14T00:00:00.000Z'
 publishedAt: '2026-12-14T00:00:00.000Z'
@@ -24,7 +24,9 @@ tldr: >-
   keeps it trading when price falls below the bottom: the bot adds one buy
   level below the grid, paid with extra funds from your free balance, until it
   reaches the floor price you set. Held coins are never sold to move the grid.
-  Both are in beta.
+  On USDⓈ-M futures grids (Long, Short or Neutral) both directions move the
+  whole grid one step, so the position size never grows, and you set a limit
+  for each direction. Both are in beta.
 faq:
   - title: Does trailing up buy coins at market?
     details: >-
@@ -44,13 +46,17 @@ faq:
       trades the new range as usual, and trailing down (if on) extends it below.
   - title: Does my stop loss move with the grid?
     details: >-
-      A stop loss by price stays at the price you set. A stop loss by value (%)
-      is based on the bot's value, so it already follows the bot wherever the
-      grid is.
+      On spot grids, a stop loss by price stays at the price you set. On futures
+      grids with only one direction on, a stop loss by price moves one step with
+      each move away from it: up with trailing up on Long and Neutral grids,
+      down with trailing down on Short grids. With both directions on it stays.
+      A stop loss by value (%) is based on the bot's value, so it already
+      follows the bot wherever the grid is.
   - title: Which grid bots can use trailing?
     details: >-
       Spot grid bots with the Long strategy whose order size is fixed in the
-      quote currency, with arithmetic or geometric grids. Futures grids are not
+      quote currency, and USDⓈ-M (linear) futures grid bots with any strategy,
+      with arithmetic or geometric grids. COIN-M futures grids are not
       supported.
 ---
 
@@ -67,7 +73,7 @@ trailing works on paper trading bots.
 
 ## Where to find it
 
-Create or edit a spot grid bot in **Manual** mode and open the **Range** section. At the end of it
+Create or edit a grid bot in **Manual** mode and open the **Range** section. At the end of it
 there are two switches: **Trailing up** and **Trailing down**. Turning one on shows its limit
 field. With trailing down on, the form also shows **Extra funds: up to …**, the most quote it can
 add below the grid.
@@ -112,10 +118,27 @@ your free balance is not enough for the next level, trailing down pauses, the bo
 and it tries again later. The bot's budget and P&L include the extra funds once a level is added, so
 an extension never shows up as profit or loss on its own.
 
+## Futures grids
+
+On USDⓈ-M futures grid bots (Long, Short or Neutral) trailing never adds levels or funds:
+
+- **Trailing up** works as on spot: one full step above the top, the grid moves up one step.
+- **Trailing down** mirrors it: one full step below the low, the bot cancels its top order and places
+  an order at the old low, so the grid moves down one step.
+
+Each move changes two orders. The number of levels, the budget and each order's quantity stay the
+same, so the most the position can reach never grows. Both limits are required: the highest price the top may reach, and the lowest price
+the low may reach. They must stay inside your take profit and stop loss by price.
+
+With only one direction on, a stop loss by price moves with the grid when it moves away from it, by
+one grid step: up on Long and Neutral grids with trailing up, down on Short grids with trailing down.
+Take profit never moves. With both directions on, neither moves. **Add funds** is not available
+while a futures grid trails.
+
 ## Seeing what the grid did
 
 - **Grid bots table:** a chip next to the bot status. `↑3` means the grid moved up 3 steps, `↓2`
-  means 2 levels were added below the start. A direction turns amber when it stopped (limit
+  means 2 levels were added below the start (on futures, 2 moves down). A direction turns amber when it stopped (limit
   reached, order size below the exchange minimum, or not enough free balance). Hover the chip for
   the details.
 - **Bot details:** the **Grid Info** section has a **Trailing** card with the same chip, the range
@@ -132,13 +155,13 @@ an extension never shows up as profit or loss on its own.
   A trailing up limit caps how far the grid follows.
 - **A long fall.** Trailing down keeps buying as price falls. Set the trailing down limit to the
   lowest price you are willing to keep buying at, and keep the extra funds estimate in mind.
-- **Take profit and stop loss by price** still apply at the prices you set. With trailing up and a
+- **Take profit and stop loss by price** (spot) still apply at the prices you set. With trailing up and a
   take profit by price, the trailing up limit must be at or below the take profit price. With
   trailing down and a stop loss by price, the trailing down limit must be at or above it.
 
 ## Backtests
 
-Grid backtests simulate trailing the same way the bot does it, and the backtest overview shows how many times the grid moved up and how many levels it added below.
+Grid backtests simulate trailing the same way the bot does it, and the backtest overview shows how many times the grid moved up and how many levels it added below (on futures, how many times it moved down).
 
 ## Prefer indicators?
 
