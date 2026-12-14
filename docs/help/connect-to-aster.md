@@ -27,7 +27,7 @@ tldr: >-
 
 You connect Aster with your Web3 wallet. There are no API keys to copy. Your wallet approves a Gainium **API wallet** that can place and cancel orders on your Aster futures account. It cannot withdraw or transfer your funds.
 
-Gainium supports **Aster perpetuals** (USDⓈ-margined futures). You can run DCA, Grid and Combo bots on them, paper trade them and backtest them.
+Gainium supports **Aster perpetuals** (USDⓈ-margined futures). You can run DCA, Grid and Combo bots on them, paper trade them and backtest them. Aster is available on Gainium cloud only for now: the self-hosted edition does not support it yet.
 
 ## Before you start
 
@@ -67,6 +67,6 @@ The Gainium API wallet is valid for **360 days**. Before it runs out, Gainium te
 
 ## If something goes wrong
 
-- **"Deposit to Aster first"**: the wallet has no Aster futures account yet. Deposit on Aster, then connect again.
+- **"Deposit to your Aster account first, then connect again"**: the wallet has no Aster futures account yet. Deposit on Aster, then connect again.
 - **The wallet you connected is not the one you use on Aster**: switch accounts in your wallet and click **Connect Web3 Wallet** again.
 - **You connected the same wallet twice**: Aster keeps one Gainium API wallet per wallet. Connecting again moves your other Aster connections from that wallet to the new API wallet, so they keep trading.
