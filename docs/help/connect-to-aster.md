@@ -4,8 +4,9 @@ name: Connect to Aster
 slug: connect-to-aster
 description: >-
   Connect your Aster wallet to Gainium to run DCA, Grid and Combo bots on Aster
-  perpetuals. Gainium trades through an API wallet your wallet approves, so it
-  can never withdraw your funds.
+  spot and perpetuals. One connection covers both markets. Gainium trades
+  through an API wallet your wallet approves, so it can never withdraw your
+  funds.
 createdAt: '2026-12-14T00:00:00.000Z'
 updatedAt: '2026-12-14T00:00:00.000Z'
 publishedAt: '2026-12-14T00:00:00.000Z'
@@ -18,21 +19,22 @@ tags:
   - exchange
   - web3
 tldr: >-
-  Open Exchanges, pick Aster, choose Free or Regular and click Connect Web3
-  Wallet. Your wallet signs one approval for a Gainium API wallet. On the Free
-  plan it signs a second one for the 0.045% builder fee, and your bots use no
-  credits. The API wallet can trade but cannot withdraw, and it is valid for
-  360 days. Gainium supports Aster perpetuals and EVM wallets.
+  Open Exchanges, pick Aster Spot & Futures, choose Free or Regular and click
+  Connect Web3 Wallet. Your wallet approves one Gainium API wallet that trades
+  both Aster spot and Aster perpetuals. On the Free integration it also
+  approves the builder fee (0.07% on spot, 0.045% on futures), and your bots use
+  no credits. The API wallet can trade but cannot withdraw, and it is valid for
+  360 days. EVM wallets only.
 ---
 
-You connect Aster with your Web3 wallet. There are no API keys to copy. Your wallet approves a Gainium **API wallet** that can place and cancel orders on your Aster futures account. It cannot withdraw or transfer your funds.
+You connect Aster with your Web3 wallet. There are no API keys to copy. Your wallet approves a Gainium **API wallet** that can place and cancel orders on your Aster spot and futures accounts. It cannot withdraw or transfer your funds.
 
-Gainium supports **Aster perpetuals** (USDⓈ-margined futures). You can run DCA, Grid and Combo bots on them, paper trade them and backtest them. Aster is available on Gainium cloud only for now: the self-hosted edition does not support it yet.
+Gainium supports **Aster spot** and **Aster perpetuals** (USDⓈ-margined futures). You can run DCA, Grid and Combo bots on both, paper trade them and backtest them. One connection covers both markets: you don't connect spot and futures separately. Aster is available on Gainium cloud only for now: the self-hosted edition does not support it yet.
 
 ## Before you start
 
 1. **Create your Aster account** through [our Aster link](https://www.asterdex.com/en/referral/vlaClr) and connect the wallet you will use with Gainium.
-2. **Deposit funds** to your Aster futures account. Gainium can't connect a wallet that has never deposited on Aster.
+2. **Deposit funds** on Aster. Gainium can't connect a wallet that has never deposited on Aster. Spot bots trade from your Aster spot account and futures bots from your futures account; you move funds between the two on Aster.
 3. **Use an EVM wallet** such as MetaMask, Bitget Wallet or OKX Wallet. Solana wallets are not supported yet.
 
 You don't need to switch networks. Your wallet signs on whatever network it is on.
@@ -40,15 +42,15 @@ You don't need to switch networks. Your wallet signs on whatever network it is o
 ## Connect your wallet
 
 1. In Gainium, open **Exchanges** and click **Add Exchange**.
-2. Choose **Aster**.
+2. Choose **Aster Spot & Futures**.
 3. Under **Integration type**, choose one:
-   - **Free (approve builder fees)**: a 0.045% builder fee is added to your Aster orders, and your bots on Aster use no credits. See [Unlimited trading on Aster](https://gainium.io/help/unlimited-trading-aster).
+   - **Free (approve builder fees)**: a builder fee is added to your Aster orders, **0.07% on spot** and **0.045% on futures**, and your bots on Aster use no credits. See [Unlimited trading on Aster](https://gainium.io/help/unlimited-trading-aster).
    - **Regular (for paid users only)**: no builder fee. Bots on Aster use credits from your plan.
 4. Click **Connect Web3 Wallet** and pick your wallet.
 5. Sign the requests in your wallet:
-   - **Approve agent**: creates the Gainium API wallet. Every plan signs this one.
-   - **Approve builder**: allows the 0.045% builder fee. Only the Free integration asks for it.
-6. Wait for the green check. Gainium saves the connection and shows your balance.
+   - **Approve builder**: allows the builder fee on spot (0.07%) and on futures (0.045%). Only the Free integration asks for it.
+   - **Approve agent**: creates the Gainium API wallet, allowed to trade both spot and futures. Every integration signs this one.
+6. Wait for the green check. Gainium checks with Aster that the API wallet, and on the Free integration the builder fee for both markets, were approved, then saves the connection and shows your spot and futures balances.
 
 Signing costs no gas and moves no funds. If you close the wallet window or reject a request, nothing is saved; click **Connect Web3 Wallet** again.
 
@@ -67,6 +69,7 @@ The Gainium API wallet is valid for **360 days**. Before it runs out, Gainium te
 
 ## If something goes wrong
 
-- **"Deposit to your Aster account first, then connect again"**: the wallet has no Aster futures account yet. Deposit on Aster, then connect again.
+- **"Deposit to your Aster account first, then connect again"**: the wallet has never deposited on Aster. Deposit on Aster, then connect again.
+- **Only one market's builder fee went through**: Aster can accept part of an approval. Gainium reads both approvals back after you sign and tells you if one is missing. Click **Connect Web3 Wallet** again and sign every request.
 - **The wallet you connected is not the one you use on Aster**: switch accounts in your wallet and click **Connect Web3 Wallet** again.
 - **You connected the same wallet twice**: Aster keeps one Gainium API wallet per wallet. Connecting again moves your other Aster connections from that wallet to the new API wallet, so they keep trading.
