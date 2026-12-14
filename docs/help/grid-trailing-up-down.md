@@ -7,7 +7,7 @@ description: >-
   it, how trailing down adds buy levels below a spot grid with extra funds, and
   how futures grids move down instead, with the same size.
 createdAt: '2026-12-14T00:00:00.000Z'
-updatedAt: '2026-12-14T00:00:00.000Z'
+updatedAt: '2026-12-14T14:00:00.000Z'
 publishedAt: '2026-12-14T00:00:00.000Z'
 locale: en
 categories:
@@ -78,6 +78,8 @@ there are two switches: **Trailing up** and **Trailing down**. Turning one on sh
 field. With trailing down on, the form also shows **Extra funds: up to …**, the most quote it can
 add below the grid.
 
+![Trailing up and Trailing down switched on in the grid bot form, with their limits and the extra funds trailing down can use](https://content.gainium.io/images/content/help/grid-trailing__form-spot.webp)
+
 ## Trailing up
 
 Turn on **Trailing up** to keep trading when price rallies above your grid.
@@ -135,6 +137,8 @@ one grid step: up on Long and Neutral grids with trailing up, down on Short grid
 Take profit never moves. With both directions on, neither moves. **Add funds** is not available
 while a futures grid trails.
 
+![Bot events of a Short futures grid with trailing down: each move down is followed by the stop loss moving one step down with the grid](https://content.gainium.io/images/content/help/grid-trailing__events.webp)
+
 ## Seeing what the grid did
 
 - **Grid bots table:** a chip next to the bot status. `↑3` means the grid moved up 3 steps, `↓2`
@@ -143,8 +147,14 @@ while a futures grid trails.
   the details.
 - **Bot details:** the **Grid Info** section has a **Trailing** card with the same chip, the range
   the bot started with and the extra funds trailing down has used.
+
+  ![The Trailing card in a grid bot's details: moved up 0 and down 2 times, started at 46,940 – 46,990, with 199.82 USDT of extra funds used](https://content.gainium.io/images/content/help/grid-trailing__drawer-card.webp)
+
 - **Chart:** the bot card chart draws your trailing limits as **TRAIL ↑** and **TRAIL ↓** lines, and
   a vertical marker at each move.
+
+  ![A futures grid bot card: the TRAIL ↑ and TRAIL ↓ limit lines above and below the grid, and a marker at each move](https://content.gainium.io/images/content/help/grid-trailing__card-chart.webp)
+
 - **Bot events:** one line per move, for example "Grid moved up: 45000–46400 → 45276.58–46685.18
   (move 1)" or "Grid extended down: buy level added at 46925.57 …".
 
