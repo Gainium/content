@@ -1,0 +1,54 @@
+---
+id: 1068
+name: Renew your Aster API wallet
+slug: aster-api-wallet-renewal
+description: >-
+  The Gainium API wallet on Aster is valid for 360 days. How Gainium reminds
+  you before it expires, what happens if it does, and how to renew it with one
+  signature.
+createdAt: '2026-12-14T00:00:00.000Z'
+updatedAt: '2026-12-14T00:00:00.000Z'
+publishedAt: '2026-12-14T00:00:00.000Z'
+locale: en
+categories:
+  - exchanges-apis
+difficulty: beginner
+tags:
+  - aster
+  - exchange
+  - web3
+tldr: >-
+  Your Aster connection trades through an API wallet that is valid for 360
+  days. Gainium reminds you 14, 3 and 1 days before it expires and shows an
+  "Expires in N d" button on the connection. Click it, sign once in your
+  wallet, and the new API wallet is valid for another 360 days. Your bots keep
+  running.
+---
+
+Your Aster connection trades through a Gainium **API wallet** that your main wallet approved. Aster lets an API wallet live for about a year, so Gainium approves it for **360 days**. After that, Aster refuses its orders until you renew it.
+
+## How Gainium reminds you
+
+Gainium checks your API wallet with Aster several times a day.
+
+- **In the last two weeks**, the connection shows an **Expires in N d** button on the Exchanges page and next to your bots.
+- You get a message and an alert **14 days, 3 days and 1 day** before the expiry date, and on the day itself.
+- If it expires anyway, the button turns into **Renew wallet**, and you get reminders 3 and 7 days later.
+
+## Renew it
+
+1. Click **Expires in N d** or **Renew wallet** on the connection.
+2. Click **Renew wallet** in the dialog and pick the wallet you connected with.
+3. Sign once.
+
+The new API wallet is valid for another 360 days. Renew before the expiry date and your bots keep running without a break. Renew after it and they resume by themselves.
+
+Renewing costs no gas, moves no funds and doesn't change your integration or your builder fee approval.
+
+## One wallet, several connections
+
+Aster keeps one Gainium API wallet per main wallet. If you have more than one Aster connection on the same wallet, renewing one moves all of them to the new API wallet.
+
+## "Aster no longer recognises your API wallet"
+
+You'll see this when Aster has dropped the API wallet before its expiry date. That happens if you removed it on Aster, or if you approved a new API wallet with the same name somewhere else. Renew it the same way: one signature, and your bots resume.
