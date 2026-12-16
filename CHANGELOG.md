@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.9.0] - 2026-12-16
+
+### Added
+
+- Help: Connect to Aster, Unlimited trading on Aster, and Renew your Aster API wallet
+
+### Changed
+
+- Help: Connect to Aster explains how to join the Aster beta
+- Help: the Aster guides cover spot as well as futures: one connection for both markets, the builder fee per market on the Free integration (0.07% spot, 0.045% futures), and one API wallet renewal for both
+
+### Fixed
+
+- Help: the Aster guides describe what happens to refused orders while the builder fee approval or API wallet is missing, when the builder fee is charged, and that Aster is cloud only for now
+
 ## [1.8.6] - 2026-12-14
 
 ### Changed
