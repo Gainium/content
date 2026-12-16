@@ -8,8 +8,8 @@ description: >-
   through an API wallet your wallet approves, so it can never withdraw your
   funds.
 createdAt: '2026-12-14T00:00:00.000Z'
-updatedAt: '2026-12-14T00:00:00.000Z'
-publishedAt: '2026-12-14T00:00:00.000Z'
+updatedAt: '2026-12-16T00:00:00.000Z'
+publishedAt: '2026-12-16T00:00:00.000Z'
 locale: en
 categories:
   - exchanges-apis
@@ -19,7 +19,7 @@ tags:
   - exchange
   - web3
 tldr: >-
-  Open Exchanges, pick Aster Spot & Futures, choose Free or Regular and click
+  Join the Aster beta in Settings → Beta Programs. Then open Exchanges, pick Aster Spot & Futures, choose Free or Regular and click
   Connect Web3 Wallet. Your wallet approves one Gainium API wallet that trades
   both Aster spot and Aster perpetuals. Regular asks for one wallet prompt. Free
   asks for two and also approves the builder fee (0.07% on spot, 0.045% on
@@ -30,6 +30,8 @@ tldr: >-
 You connect Aster with your Web3 wallet. There are no API keys to copy. Your wallet approves a Gainium **API wallet** that can place and cancel orders on your Aster spot and futures accounts. It cannot withdraw or transfer your funds.
 
 Gainium supports **Aster spot** and **Aster perpetuals** (USDⓈ-margined futures). You can run DCA, Grid and Combo bots on both, paper trade them and backtest them. Pick **Aster Spot & Futures** and one connection covers both markets: you don't connect spot and futures separately. Aster is available on Gainium cloud only for now: the self-hosted edition does not support it yet.
+
+**Beta:** Aster is in beta on Gainium Cloud. Join from [**Settings → Beta Programs**](https://app.gainium.io/settings/beta-programs): open the **Aster** card and click **Join beta**. Aster then shows in the exchange list. Beta testers trade live, not only in paper trading. You can leave the beta from the same page; your connections and bots keep running.
 
 ## Before you start
 

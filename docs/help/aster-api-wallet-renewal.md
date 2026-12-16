@@ -7,8 +7,8 @@ description: >-
   and futures. How Gainium reminds you before it expires, what happens if it
   does, and how to renew it with one signature.
 createdAt: '2026-12-14T00:00:00.000Z'
-updatedAt: '2026-12-14T00:00:00.000Z'
-publishedAt: '2026-12-14T00:00:00.000Z'
+updatedAt: '2026-12-16T00:00:00.000Z'
+publishedAt: '2026-12-16T00:00:00.000Z'
 locale: en
 categories:
   - exchanges-apis

@@ -8,8 +8,8 @@ description: >-
   your bots use no credits. Paid plans can connect without the fee. What happens
   if you remove the approval.
 createdAt: '2026-12-14T00:00:00.000Z'
-updatedAt: '2026-12-14T00:00:00.000Z'
-publishedAt: '2026-12-14T00:00:00.000Z'
+updatedAt: '2026-12-16T00:00:00.000Z'
+publishedAt: '2026-12-16T00:00:00.000Z'
 locale: en
 categories:
   - exchanges-apis
