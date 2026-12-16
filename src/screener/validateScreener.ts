@@ -44,6 +44,8 @@ export const SCREENER_EXCHANGE_CODES = [
   'coinbase',
   'hyperliquid',
   'hyperliquidLinear',
+  'aster',
+  'asterUsdm',
 ] as const
 
 const isNonEmptyString = (value: unknown): value is string =>
