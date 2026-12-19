@@ -7,7 +7,7 @@ description: >-
   Gainium using an API (agent) wallet for trading while keeping your main wallet
   secure.
 createdAt: '2025-09-26T00:00:00.000Z'
-updatedAt: '2026-10-23T00:00:00.000Z'
+updatedAt: '2026-12-19T00:00:00.000Z'
 publishedAt: '2024-04-06T11:33:03.122Z'
 locale: en
 categories:
@@ -47,6 +47,20 @@ The easiest and most secure way to connect Hyperliquid is by using your Web3 wal
 6. Confirm the connection.
 
 That's it! Your Hyperliquid account is now connected and ready to trade.
+
+### What your wallet is asked to sign
+
+During the Web3 connection your wallet shows one or two Hyperliquid signature requests. Neither one is a token approval or a transfer.
+
+- **Builder fee approval** (Free User mode only, shown first): it approves Gainium's builder address to charge a builder fee up to a single maximum of **0.07%**. This one cap covers both fee rates: 0.07% on spot and 0.045% on futures.
+- **Agent approval**: it approves an agent wallet named **GainiumTrading**, valid for about 179 days. The agent can place and cancel trades for your account. It **cannot withdraw** or transfer your funds.
+
+Before you sign, check that:
+
+1. The page in your browser is **app.gainium.io**.
+2. The request matches what is described above.
+
+Wallet security extensions (for example Blockaid in MetaMask) may show a warning on these requests. Gainium cannot see the request in your wallet. If anything in the request differs from this article, or you are not sure, do not sign it and contact Gainium support first.
 
 > **Benefits of Web3 Wallet Connection:**
 > - No need to create or manage API keys
