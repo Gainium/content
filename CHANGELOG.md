@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Max had no rule or output guard against calling wallet signa
+- Help: the Hyperliquid connection guide explains what your wallet is asked to sign
 
 ## [1.10.2] - 2026-12-19
 
