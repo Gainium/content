@@ -6,7 +6,7 @@ description: >-
   Learn how to send webhooks to your trading bots and use them as entry trigger
   signal for trading.
 createdAt: '2022-11-22T13:46:17.530Z'
-updatedAt: '2026-12-02T00:00:00.000Z'
+updatedAt: '2026-12-21T00:00:00.000Z'
 publishedAt: '2022-11-22T13:46:20.790Z'
 locale: en
 categories:
@@ -20,7 +20,9 @@ ingestedAt: '2025-06-29T10:57:30.032Z'
 tldr: >-
   Webhooks let you trigger Gainium bot actions (open deal, close deals, add
   funds, close bot) from external platforms like TradingView by sending a JSON
-  payload to a unique bot URL. Each action only works if the matching option is
+  payload that names the bot by its UUID. The UUID is shown only when you ask
+  for it, can be replaced at any time, and can be paired with a secret that every
+  signal must carry (new bots require one). Each action only works if the matching option is
   enabled in the bot's settings first. A startDeal signal can carry its own base
   order size, take profit and stop loss for that one deal. Multiple actions can
   be concatenated in a single alert by sending an array — which is how you
@@ -82,15 +84,61 @@ You will be presented with the following window. Click on “Webhook URL”.
 
 You may input the webhook URL and the message as shown in your bot info. The alert name can be anything you want. Click on Create, and that's it!
 
+## **Your bot's UUID and secret**
+
+Every bot has its own **UUID**: the `uuid` field in each webhook message tells Gainium which bot the signal is for. The webhook URL is the same for every bot, so **anyone who has your bot's UUID can send it signals**. Treat it like a password.
+
+### **The UUID is shown only when you ask for it**
+
+Open the bot and go to its **Webhook** tab. The UUID is hidden until you click **Show UUID**.
+
+![The bot's Webhook tab with the UUID hidden behind a Show UUID button](https://content.gainium.io/images/content/help/webhooks__uuid-hidden.webp)
+
+Each time the UUID is shown, Gainium records it in the bot's **Events**: who viewed it and from where (the dashboard, or an API key). Bot lists and bot reads through the API no longer include the UUID. An API key needs write access to read it, through `GET /api/v2/bots/{botType}/webhook`.
+
+Once shown, the payload examples under **Available Actions** are filled in with your bot's UUID, ready to copy into your alert.
+
+![The Webhook tab after Show UUID: the UUID with copy and replace buttons, and the Require secret button](https://content.gainium.io/images/content/help/webhooks__uuid-shown.webp)
+
+### **Replacing the UUID**
+
+If you think someone else has your bot's UUID (it was in a shared screenshot, a public script or an old alert), click the **replace** icon (the circular arrows) next to it. The old UUID stops working immediately, so update every alert that uses this bot with the new one.
+
+### **Requiring a secret**
+
+A secret is a second value that every signal must carry in a `"secret"` field. With it, knowing the UUID is no longer enough to control the bot.
+
+- **New bots require a secret from the start.** Copy it from the bot's Webhook tab along with the UUID.
+- **Bots created before December 2026 do not, until you turn it on.** Click **Require secret** on the Webhook tab. This cannot be turned off, so update your alerts as soon as you turn it on. Until you do, a bot without a secret shows a reminder once a day for 7 days when it receives a signal; after that the reminders stop. Whether to turn it on is your choice.
+
+![The Webhook tab of a bot that requires a secret: the UUID and the hidden secret, each with its own buttons](https://content.gainium.io/images/content/help/webhooks__secret-required.webp)
+
+The secret has its own show, copy and replace buttons. Replacing it works like replacing the UUID: the old secret stops working at once.
+
+A signal for a bot that requires a secret looks like this:
+
+```json
+{ "action": "startDeal", "uuid": "f944e169-2398-482b-4987-10a30eeb477b", "secret": "your-bot-secret" }
+```
+
+A signal without the secret, or with the wrong one, is refused with HTTP 400, and the refusal is recorded in the bot's Events:
+
+- `Webhook secret missing. This bot requires "secret" in the signal; copy it from the bot's webhook settings.`
+- `Webhook secret does not match. Copy the current secret from the bot's webhook settings.`
+
+![A bot's Events: UUID views, the secret being turned on, and two refused signals](https://content.gainium.io/images/content/help/webhooks__events.webp)
+
+**Automations** use the same protection: a new automation's webhook requires a secret, and its hook URL refuses a signal without it (HTTP 401). See [Automations](https://gainium.io/help/automations).
+
 ## **Webhook Actions Reference**
 
-Every payload is a JSON object with at least an `action` and a `uuid`:
+Every payload is a JSON object with at least an `action` and a `uuid`, plus a `secret` when the bot requires one:
 
 ```json
 { "action": "startDeal", "uuid": "f944e169-2398-482b-4987-10a30eeb477b" }
 ```
 
-The `uuid` is the **bot's UUID shown in the webhook info box** — not the bot id from the browser address bar. A payload carrying the wrong identifier matches no bot and the signal is dropped.
+The `uuid` is the **bot's UUID from its Webhook tab** (click **Show UUID**), not the bot id from the browser address bar. A payload carrying the wrong identifier matches no bot and the signal is dropped. The examples in this article leave out `secret` for brevity; add it to every action when your bot requires one, including each item of an [array](#concatenating-webhook-actions-on-the-same-alert).
 
 These are all the actions Gainium accepts. **An `action` value that isn't in this list is rejected** — the request comes back with HTTP 400 and a message naming the action you sent and listing the valid ones. Older integrations may have been built when an unrecognised action returned success and did nothing; if one of yours starts erroring, the action name was never working in the first place.
 
@@ -208,7 +256,7 @@ Example to start a deal adding funds right away:
 ]
 ```
 
-Replace the `uuid` with your own bot's UUID, shown in the webhook info box after you create the bot.
+Replace the `uuid` with your own bot's UUID (and add its `secret` if it requires one), from the bot's Webhook tab.
 
 The actions are dispatched **in the order you list them**, and they do not all have to target the same bot — which is what makes the next section possible.
 
@@ -264,7 +312,8 @@ A misspelled action now comes back as an error, but a correctly-named action can
 2. **Is the action spelled exactly as in the reference table?** Names are case-sensitive and there are no aliases. `closeAllDeals`, `openDeal`, `exitLong` and similar invented names are not valid actions and are rejected with HTTP 400. To close every deal on a bot, use `closeDeal` **without** a `symbol`.
 
    `enterLong`, `enterShort`, `exitLong` and `exitShort` deserve a special mention: the app listed them in the webhook info box for futures bots for a while, but DCA, Grid and Combo bots never acted on them, and they are refused there. Direction is a bot setting, so `startDeal` opens in the direction the bot is configured for and `closeDeal` exits it. The four actions are accepted only by a [Signal Bot](https://gainium.io/help/signal-bots), which trades both directions.
-3. **Is the `uuid` the bot's UUID from the webhook info box?** Not the bot id from the address bar.
+3. **Is the `uuid` the bot's current UUID from its Webhook tab?** Not the bot id from the address bar. If the UUID was replaced, alerts with the old one match no bot.
+   **Does the bot require a secret?** Then every signal needs `"secret"` with the current value. A missing or wrong secret is refused with HTTP 400 and shows as *Webhook refused* in the bot's Events.
 4. **Is the bot running?** A stopped bot ignores deal actions. Use `startBot` first, or start it from the dashboard.
 5. **Does the `symbol` belong to the bot?** A `startDeal` for a pair that isn't in the bot's settings — or one that fails the bot's volume filter — is rejected.
 6. **Check the bot's logs.** Every webhook the bot receives is recorded as a *Webhook* event on the bot, which tells you whether the signal arrived at all. If it arrived and nothing happened, you're almost certainly on point 1 or 2.

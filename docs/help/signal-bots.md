@@ -7,7 +7,7 @@ description: >-
   TradingView placeholders. It opens, adds, reduces, reverses and closes as the
   strategy does, and logs every signal with what it did and why.
 createdAt: '2026-12-02T00:00:00.000Z'
-updatedAt: '2026-12-02T21:30:00.000Z'
+updatedAt: '2026-12-21T00:00:00.000Z'
 publishedAt: '2026-12-02T00:00:00.000Z'
 locale: en
 categories:
@@ -154,14 +154,19 @@ See [Bot credit system](https://gainium.io/help/bot-credit-system) for how credi
 
 ## Set up the TradingView alert
 
-Click the bot in the Signal Bots list to open its details, then open the **Alert message** tab. It has:
+Click the bot in the Signal Bots list to open its details, then open the **Alert message** tab. The bot's UUID and secret stay hidden until you click **Show UUID**; each time they are shown, Gainium records it in the bot's events. Then the tab has:
 
+- **UUID**, with a copy button and a replace icon (see [Webhooks](https://gainium.io/help/webhooks#your-bots-uuid-and-secret));
 - **Webhook URL**, with a copy button, and a badge that says whether the bot trades on **Paper trading** or **Live trading**;
-- **Secret**, with a copy button and **Regenerate secret** (see [The bot's secret](#the-bots-secret));
+- **Secret**, with a copy button and a replace icon (see [The bot's secret](#the-bots-secret));
 - **Test pair**, when the bot holds more than one pair (see [Test before you trade](#test-before-you-trade));
 - two tabs with the messages to paste into TradingView: **TradingView strategy** and **Manual actions**.
 
-![The Alert message tab: webhook URL, secret with Regenerate secret, and the strategy alert message](https://content.gainium.io/images/content/help/signal-bots__signal-alert-panel.webp)
+![The Alert message tab after Show UUID: the UUID, webhook URL and secret, each with its copy button, and replace icons for the UUID and the secret](https://content.gainium.io/images/content/help/signal-bots__signal-alert-uuid-secret.webp)
+
+Below them, the messages are filled in with your bot's UUID and secret:
+
+![The Alert message tab: the strategy alert message ready to paste into TradingView](https://content.gainium.io/images/content/help/signal-bots__signal-alert-panel.webp)
 
 The message on the **TradingView strategy** tab looks like this, with your bot's uuid and secret filled in:
 
@@ -194,9 +199,9 @@ Every Signal Bot has its own secret. It shows on the bot's **Alert message** tab
 
 The secret is never shown in the signal log: the received message shows `[redacted]` in its place.
 
-If the secret may have leaked, click **Regenerate secret** on the **Alert message** tab and confirm. The old secret stops working at once, so copy the new message into every TradingView alert of this bot, or their signals will be refused.
+If the secret may have leaked, click the replace icon (the circular arrows) next to it on the **Alert message** tab and confirm. The old secret stops working at once, so copy the new message into every TradingView alert of this bot, or their signals will be refused.
 
-Webhooks for DCA, Combo and Grid bots don't use a secret; nothing changes for them.
+DCA, Combo and Grid bots can require a secret too: new bots require one from the start, and older bots can turn it on. See [Webhooks](https://gainium.io/help/webhooks#your-bots-uuid-and-secret).
 
 ### Create the alert
 
@@ -347,7 +352,7 @@ Gainium never received the alert. Everything that reaches a Signal Bot is logged
 
 | Reason starts with | Cause | Fix |
 | --- | --- | --- |
-| `Signal secret missing` / `Signal secret does not match` | The message has no `secret`, or an old one (for example after **Regenerate secret**). | Copy the message again from the bot's **Alert message** tab into the TradingView alert. |
+| `Signal secret missing` / `Signal secret does not match` | The message has no `secret`, or an old one (for example after the secret was replaced). | Copy the message again from the bot's **Alert message** tab into the TradingView alert. |
 | The pair is unknown, filtered or blocked | The ticker matches no market on the bot's exchange, or the bot's quote currency, allow list or block list excludes it. | Move the alert to a supported chart, or change the bot's pair filters. |
 | `Strategy field "market_position" is empty or was not filled` | `{{strategy.…}}` placeholders were sent as text. The alert is on an indicator, not on the strategy. | Recreate the alert from the strategy's own menu. |
 | `Field "symbol" is empty`, `Field "timestamp" was not filled`, `Field "signal_id" … was not filled` | A placeholder was sent as text or the field was edited. | Copy the message again from the bot's **Alert message** tab. |

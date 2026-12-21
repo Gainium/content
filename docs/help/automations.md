@@ -7,7 +7,7 @@ description: >-
   start or stop bots, open or close deals, set global variables, send
   notifications or webhooks.
 createdAt: '2026-10-11T00:00:00.000Z'
-updatedAt: '2026-11-08T00:00:00.000Z'
+updatedAt: '2026-12-21T00:00:00.000Z'
 publishedAt: '2026-10-11T00:00:00.000Z'
 locale: en
 categories:
@@ -127,7 +127,10 @@ Fire an automation from TradingView or any other tool that can send a web reques
 - After you save, the condition shows your automation's **webhook URL** with a copy button. Before the first save it says *URL appears after saving*.
 - A call to that URL makes the condition true for a **window** you choose: 1 to 1,440 minutes, 15 by default. This lets it combine with slower conditions — for example, "webhook received in the last 15 minutes AND RSI below 30".
 - Optional **event name**: the condition only counts calls whose JSON body has `"event"` set to that name. One automation can have several webhook conditions listening for different events on the same URL.
-- **The URL is the password.** Anyone who has it can trigger your automation, so don't share it or post it publicly. If it leaks, click **Regenerate**: you get a new URL and the old one stops working immediately.
+- **Keep the URL private.** If it leaks, click **Regenerate**: you get a new URL and the old one stops working immediately.
+- **Secret.** A new automation's webhook requires a secret: every call must include it in its JSON body, for example `{"event": "breakout", "secret": "<secret>"}`. A call without it, or with a wrong one, is refused with HTTP 401. The secret has show, copy and replace buttons; replacing it makes the old one stop working at once. Automations created before December 2026 don't require one until you click **Require secret** (this can't be turned off). Without a secret, anyone who has the URL can trigger the condition.
+
+![An incoming webhook condition that requires a secret: the webhook URL and the hidden secret, each with its buttons](https://content.gainium.io/images/content/help/automations__webhook-secret.webp)
 - **Every new call counts.** A repeated alert fires a *Re-arm* automation again — even when it arrives while the window of the previous call is still open, or right as it closes — as long as the rest of the rule is true and it is what makes the rule true. (If another condition in an ANY/OR already kept the rule true, the call changes nothing.)
 - Calls are accepted only while the automation is active. Each URL accepts up to 30 calls a minute.
 - A message that looks like JSON but isn't valid (a missing quote, a trailing comma) is refused with the error *Invalid JSON body* instead of being counted. Plain-text messages are fine: they count as a call without an event name.
@@ -139,7 +142,7 @@ Fire an automation from TradingView or any other tool that can send a web reques
 3. In the alert **Message**, enter:
 
 ```json
-{"event": "breakout"}
+{"event": "breakout", "secret": "<your automation's secret>"}
 ```
 
 4. Activate the automation. When the alert fires, the condition is true for its window.
@@ -378,7 +381,7 @@ No. If the conditions are already true when you activate (or save an edit to) an
 
 ### My webhook call returned an error.
 
-Check the URL is the current one (did you regenerate it?) and that the automation is active — calls to a paused automation are refused. *Invalid JSON body* means the message looks like JSON but doesn't parse — check the quotes and commas. If you set an event name, the message must be JSON with a matching `"event"`; other calls are accepted but don't trigger that condition.
+Check the URL is the current one (did you regenerate it?), that the message carries the current `secret` (a missing or wrong one returns HTTP 401), and that the automation is active — calls to a paused automation are refused. *Invalid JSON body* means the message looks like JSON but doesn't parse — check the quotes and commas. If you set an event name, the message must be JSON with a matching `"event"`; other calls are accepted but don't trigger that condition.
 
 ### Can one bot start another bot?
 
