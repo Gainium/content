@@ -7,7 +7,7 @@ description: >-
   start or stop bots, open or close deals, set global variables, send
   notifications or webhooks.
 createdAt: '2026-10-11T00:00:00.000Z'
-updatedAt: '2026-12-22T00:00:00.000Z'
+updatedAt: '2026-12-23T00:00:00.000Z'
 publishedAt: '2026-10-11T00:00:00.000Z'
 locale: en
 categories:
@@ -21,7 +21,8 @@ tags:
 tldr: >-
   An automation runs actions when its conditions become true. Conditions can
   be price, indicators, your Gainium P&L today, the screener, the Fear & Greed
-  Index, an incoming webhook, an exchange balance or an event of one of your
+  Index, an incoming webhook, your own Telegram command, an exchange balance
+  or an event of one of your
   bots (deal started or closed, bot started or stopped), combined in groups
   with ANY/ALL and AND/OR. Actions start or stop bots, open or close deals,
   panic close the account, send notifications or webhooks, or set global
@@ -151,6 +152,30 @@ If you leave the event name empty, any call to the URL counts, whatever the mess
 
 ![An incoming webhook condition after saving: how long it stays true, the event name, and the webhook URL with Copy and Regenerate](https://content.gainium.io/images/content/help/automations__webhook-condition.webp)
 
+### Telegram command (paid plans)
+
+Create your own command for the Gainium bot in Telegram. For example, `/night` stops your bots, or `/buy` starts a deal, but only while BTC is below 60,000.
+
+- **Command** is what you send to the bot: 1 to 32 letters, digits or underscores, starting with a letter. Names Gainium already uses, such as `/status`, can't be taken, and each name belongs to one automation.
+- **What it does** is the text shown next to the command in the bot's `/` menu.
+- An automation can have one Telegram command.
+
+![A Telegram command condition with the command /night and the text shown in the Telegram menu](https://content.gainium.io/images/content/help/automations__telegram-command.webp)
+
+When you send the command:
+
+1. Gainium checks the other conditions. If one isn't met, nothing runs and the bot tells you which one, with its current value.
+2. The bot lists what is about to happen, with **Confirm** and **Cancel**. The buttons work once, for 60 seconds. A command that only sends notifications runs without asking.
+3. After you confirm, Gainium checks the conditions again, runs the actions and answers with the result of each one.
+
+Good to know:
+
+- A command counts only at the moment you send it. It never waits for the other conditions to come true later.
+- It works in the Gainium bot and in [your own Telegram bot](https://gainium.io/help/bot-notifications-and-telegram-control) for the whole account. It doesn't work in groups or in a Telegram bot connected to a single trading bot.
+- It takes no values: `/buy BTC 100` is refused. Send only `/buy`.
+- **Anyone with access to your Telegram can run it.** The switch *Allow Telegram commands that change this bot* doesn't apply here, because you chose the bot and the action yourself.
+- Commands of paused automations disappear from the menu and answer *switched off*.
+
 ### Exchange balance (paid plans)
 
 Compare a balance on one of your exchange connections to a value: choose the asset (for example USDT), **free** or **total** (free plus locked in orders), and greater than or less than. Choose paper or live.
@@ -207,6 +232,7 @@ Most conditions are states — "price is above 70,000" stays true while it's abo
 | Fear & Greed cross | Until the next daily reading replaces it (about a day) |
 | Incoming webhook | The window you set (1–1,440 minutes) |
 | Bot event | The window you set (1–1,440 minutes) |
+| Telegram command | Only the moment you send it |
 
 A price cross needs Gainium to see the price on both sides of your value. Right after an automation is activated, the first price doesn't count as a cross.
 
@@ -271,6 +297,8 @@ The fire mode decides what happens after an automation fires.
 
 An "unknown" result never counts as false, so it never re-arms a Re-arm automation.
 
+With a [Telegram command](#telegram-command-paid-plans), *Re-arm* runs every time you send it, *Once* runs it one time and then pauses the automation, and *Cooldown* refuses it until the cooldown has passed.
+
 If the conditions are **already true when you activate** an automation, it fires straight away. That's intentional: you turned it on now. Editing an active automation also starts it fresh, so it can fire again right after you save.
 
 ## Check now and history
@@ -305,7 +333,7 @@ Every paid plan has the same automation limits, including trials.
 | Shortest cooldown | 60 minutes | 1 minute |
 | Firings per day (whole account, UTC day) | 20 | 200 |
 | Firings per day (one automation) | 50 | 50 |
-| Conditions | Price, indicator, Gainium P&L, screener, Fear & Greed, bot event | All, plus incoming webhook and exchange balance |
+| Conditions | Price, indicator, Gainium P&L, screener, Fear & Greed, bot event | All, plus incoming webhook, Telegram command and exchange balance |
 | Actions | Notify, start bot, stop bot | All, plus start/close deal, panic close, outgoing webhook and set global variable |
 
 An indicator condition counts as one condition however many coins it watches.
@@ -317,7 +345,7 @@ Like bots, automations lock [credits](https://gainium.io/help/bot-credit-system)
 | | Credits |
 |---|---|
 | Base, per automation | 10 |
-| Price, Gainium P&L, Fear & Greed, incoming webhook or bot event condition | 1 each |
+| Price, Gainium P&L, Fear & Greed, incoming webhook, Telegram command or bot event condition | 1 each |
 | Screener or exchange balance condition | 2 each |
 | Indicator condition | 2 per coin |
 | Notify action | 0 |
@@ -365,7 +393,7 @@ Hover the badge to see the exact reason. You also get a notification when an aut
 
 These protect your account from runaway rules, including automations that trigger each other:
 
-- **Daily caps:** see *Firings per day* in the limits table. A capped firing isn't lost — the automation stays armed and fires when the cap resets at 00:00 UTC, if its conditions are still true.
+- **Daily caps:** see *Firings per day* in the limits table. A capped firing isn't lost — the automation stays armed and fires when the cap resets at 00:00 UTC, if its conditions are still true. A Telegram command is refused instead, and the bot says why.
 - **No bot loops:** an automation can't act on a bot that triggers it through a Bot event condition, directly or through your other active automations (see [Bot event](#bot-event)).
 - **Same target, once a minute:** the same bot, deal, variable or webhook URL is acted on at most once every 60 seconds, even if several automations ask for it. Notify actions are exempt.
 - **60 actions per hour:** your account runs at most 60 actions an hour across all automations (notifications and panic close don't count). If an automation has 3 firings in a row where every action was over this limit, it's paused with *Error*.

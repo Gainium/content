@@ -6,7 +6,7 @@ description: >-
   Choose which alerts each bot sends, connect your own Telegram bot, and check
   or change your bots and deals from Telegram with confirmation buttons.
 createdAt: '2026-10-06T00:00:00.000Z'
-updatedAt: '2026-12-06T00:00:00.000Z'
+updatedAt: '2026-12-23T00:00:00.000Z'
 publishedAt: '2026-10-06T00:00:00.000Z'
 locale: en
 categories:
@@ -121,6 +121,8 @@ These work in the Gainium bot and in your own Telegram bots. Type `/` in the cha
 | `/help` | The command list. |
 
 The Gainium bot and your account's own Telegram bot answer about your whole account, live and paper (paper bots are marked "(paper)"). A bot's own Telegram bot answers about that bot only.
+
+**Your own commands.** On paid plans you can add commands that run actions, such as `/night` to stop your bots. Create an automation with a [Telegram command](https://gainium.io/help/automations#telegram-command-paid-plans) condition. It then appears in the `/` menu and in `/help`.
 
 ### Navigate by tapping
 
