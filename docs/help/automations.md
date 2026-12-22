@@ -7,7 +7,7 @@ description: >-
   start or stop bots, open or close deals, set global variables, send
   notifications or webhooks.
 createdAt: '2026-10-11T00:00:00.000Z'
-updatedAt: '2026-12-21T00:00:00.000Z'
+updatedAt: '2026-12-22T00:00:00.000Z'
 publishedAt: '2026-10-11T00:00:00.000Z'
 locale: en
 categories:
@@ -19,16 +19,16 @@ tags:
   - bot
   - notifications
 tldr: >-
-  An automation runs actions when its conditions become true. Conditions can be
-  price, indicators, your Gainium P&L today, the screener, the Fear & Greed
+  An automation runs actions when its conditions become true. Conditions can
+  be price, indicators, your Gainium P&L today, the screener, the Fear & Greed
   Index, an incoming webhook, an exchange balance or an event of one of your
-  bots (deal started or closed, bot started or stopped), combined in groups with
-  ANY/ALL and AND/OR. Actions start or stop bots, open or close deals, send
-  notifications or webhooks, or set global variables. The fire mode (Re-arm,
-  Once or Cooldown) decides how often it can run. It costs 10 credits plus 1–2
-  per condition and 2 per action (notifications are free), locked only while
-  the automation is active. Automations are available to all Gainium Cloud
-  users, in beta.
+  bots (deal started or closed, bot started or stopped), combined in groups
+  with ANY/ALL and AND/OR. Actions start or stop bots, open or close deals,
+  panic close the account, send notifications or webhooks, or set global
+  variables. The fire mode (Re-arm, Once or Cooldown) decides how often it can
+  run. It costs 10 credits plus 1–2 per condition and 2 per action
+  (notifications are free), locked only while the automation is active.
+  Automations are available to all Gainium Cloud users, in beta.
 ---
 
 > **Beta.** Automations are available to all Gainium Cloud users. Automations are in beta. Don't rely on them yet for critical risk management such as stop-losses. Things may change while we [collect feedback](https://gainium.io/help/feedback-bug-reporting).
@@ -220,6 +220,7 @@ Actions run one after another, in the order you list them. If one fails, the res
 | **Stop bot** | Stops a bot. Choose what happens to its deals: leave them open (DCA and Combo only), cancel, close by limit or close by market |
 | **Start deal** | Opens a deal on a DCA or Combo bot. For a multi-pair bot, choose the pair |
 | **Close deal** | Closes all, the oldest or the newest open deal of a DCA or Combo bot, by limit, by market or by cancelling |
+| **Panic close** (paid plans) | Stops every bot, closes every deal and position, and sells all coins to a stablecoin. See [below](#panic-close) |
 | **Notify** | Sends a Telegram and/or email message, in your own words |
 | **Outgoing webhook** | Sends a request to a URL of your choice |
 | **Set global variable** | Sets one of your [global variables](https://gainium.io/help/global-variables) to a new value. Bots that use it pick up the change |
@@ -231,6 +232,16 @@ Actions run one after another, in the order you list them. If one fails, the res
 Messages go to the channels you choose in the action, as long as they're connected to your account (see [Telegram notifications](https://gainium.io/help/telegram-notifications)). There's no separate "automation fired" setting: a Notify action is how you choose to hear about a firing, and it decides its own channels. The history shows whether each channel delivered: if one couldn't (for example Telegram isn't connected, or the Gainium bot was blocked), the action is marked *Partial* — or *Failed* if none could — with the reason.
 
 **Automation notifications.** Besides Notify actions, Gainium tells you when an automation is paused for you and when an old balance is holding one back. Choose Telegram and/or [email](https://gainium.io/help/not-receiving-emails-from-gainium) for each in **Settings → Notification Preferences**, under **Automations**. Both are on by default.
+
+### Panic close
+
+[Panic close](https://gainium.io/help/panic-close) takes your whole paper or live account to a stablecoin. Choose the stablecoin and the exchanges.
+
+![The Panic close action: the stablecoin, the exchanges and the warning](https://content.gainium.io/images/content/help/panic-close__automation-action.webp)
+
+It doesn't ask you again when it fires, so saving the automation asks you to type **PANIC**. The fire mode is always **Once**. It can't be combined with *Start bot* or *Start deal*, or with a *Bot event* condition.
+
+### Webhooks and variables
 
 **Outgoing webhook.** The URL must use `https` on the standard port (443). The body is optional (up to 4 KB): leave it empty to send a JSON summary (automation name and id, time, paper/live and the condition values), or write your own JSON. Calls to private or internal addresses are refused, and so is a URL that points back at an automation webhook, so automations can't loop through each other.
 
@@ -295,7 +306,7 @@ Every paid plan has the same automation limits, including trials.
 | Firings per day (whole account, UTC day) | 20 | 200 |
 | Firings per day (one automation) | 50 | 50 |
 | Conditions | Price, indicator, Gainium P&L, screener, Fear & Greed, bot event | All, plus incoming webhook and exchange balance |
-| Actions | Notify, start bot, stop bot | All, plus start/close deal, outgoing webhook and set global variable |
+| Actions | Notify, start bot, stop bot | All, plus start/close deal, panic close, outgoing webhook and set global variable |
 
 An indicator condition counts as one condition however many coins it watches.
 
@@ -338,7 +349,7 @@ An automation never deletes itself, and it never resumes on its own. Once you've
 
 | Badge | Why |
 |---|---|
-| **Paused** | You paused it, or a *Once* automation has fired |
+| **Paused** | You paused it, a *Once* automation has fired, or a [panic close](https://gainium.io/help/panic-close) switched it off because it starts bots or deals |
 | **Paused – inactive** | Free account with no login for 30 days |
 | **Paused – plan limit** | Your plan changed and the automation uses paid-only features or exceeds a limit |
 | **Paused – credits** | Its credits couldn't stay locked |
@@ -357,7 +368,7 @@ These protect your account from runaway rules, including automations that trigge
 - **Daily caps:** see *Firings per day* in the limits table. A capped firing isn't lost — the automation stays armed and fires when the cap resets at 00:00 UTC, if its conditions are still true.
 - **No bot loops:** an automation can't act on a bot that triggers it through a Bot event condition, directly or through your other active automations (see [Bot event](#bot-event)).
 - **Same target, once a minute:** the same bot, deal, variable or webhook URL is acted on at most once every 60 seconds, even if several automations ask for it. Notify actions are exempt.
-- **60 actions per hour:** your account runs at most 60 actions an hour across all automations (notifications don't count). If an automation has 3 firings in a row where every action was over this limit, it's paused with *Error*.
+- **60 actions per hour:** your account runs at most 60 actions an hour across all automations (notifications and panic close don't count). If an automation has 3 firings in a row where every action was over this limit, it's paused with *Error*.
 - **Failing actions:** if an automation has 5 firings in a row where every action failed, it's paused with *Error*.
 - **Missing targets:** if a bot is deleted or a variable removed, the automation pauses the first time an action tries to use it. If the exchange connection of a balance condition is removed, that condition becomes unknown instead.
 
@@ -389,7 +400,7 @@ Yes, with a [Bot event](#bot-event) condition: *When bot A closes a deal → sta
 
 ### Can an automation trade on its own?
 
-Only through your bots. Automations start and stop bots and open and close their deals; they don't place orders by themselves.
+Only through your bots. Automations start and stop bots and open and close their deals; they don't place orders by themselves. The one exception is [Panic close](https://gainium.io/help/panic-close), which also closes positions and sells coins your bots didn't buy.
 
 ### Does a paper automation use real credits?
 
