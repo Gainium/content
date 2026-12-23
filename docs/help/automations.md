@@ -265,7 +265,7 @@ Messages go to the channels you choose in the action, as long as they're connect
 
 ![The Panic close action: the stablecoin, the exchanges and the warning](https://content.gainium.io/images/content/help/panic-close__automation-action.webp)
 
-It doesn't ask you again when it fires, so saving the automation asks you to type **PANIC**. The fire mode is always **Once**. It can't be combined with *Start bot* or *Start deal*, or with a *Bot event* condition.
+A warning appears each time you pick the action, and every save asks you to type **PANIC**. It doesn't ask you again when it fires, except from a [Telegram command](#telegram-command-paid-plans), where the bot waits for your **Confirm**. The fire mode is always **Once**. It can't be combined with *Start bot* or *Start deal*, or with a *Bot event* condition.
 
 ### Webhooks and variables
 

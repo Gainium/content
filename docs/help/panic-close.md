@@ -6,7 +6,7 @@ description: >-
   Stop every bot, close every deal and position, and sell all your coins to a
   stablecoin in one step, by hand or from an automation.
 createdAt: '2026-12-22T00:00:00.000Z'
-updatedAt: '2026-12-22T00:00:00.000Z'
+updatedAt: '2026-12-23T00:00:00.000Z'
 publishedAt: '2026-12-22T00:00:00.000Z'
 locale: en
 categories:
@@ -92,16 +92,27 @@ If something is **still open**, it is listed with the exchange's reason. Close i
 
 Add **Panic close** as an action of an [automation](https://gainium.io/help/automations) to run it when a condition is met, for example when the Fear & Greed Index drops below 10 or your USDT balance falls under an amount you choose. It needs a paid plan.
 
+Each time you pick the action, a warning tells you what it does before it is added.
+
+![The warning shown when you pick the Panic close action](https://content.gainium.io/images/content/help/panic-close__automation-add.webp)
+
 ![The Panic close action in an automation: the stablecoin, the exchanges and the warning](https://content.gainium.io/images/content/help/panic-close__automation-action.webp)
 
-It won't ask you again when it fires, so you confirm when you save: type **PANIC** and click **Allow and save**.
+You also confirm every time you save: type **PANIC** and click **Allow and save**.
 
 ![Saving an automation with a Panic close asks you to type PANIC](https://content.gainium.io/images/content/help/panic-close__automation-confirm.webp)
 
+- **It doesn't ask you again when it fires.** The one exception is your own Telegram command, where the bot asks you to confirm.
 - **It fires once** and then switches itself off, so it can't sell again what you buy back later.
 - With all exchanges ticked, it also covers exchanges you connect later.
 - It can't be combined with *Start bot* or *Start deal*, or with a *Bot event* condition.
 - If it could not start, the automation is paused and you get a message that says so.
+
+### Your own Telegram command
+
+The Gainium bot has no panic command of its own. To start a panic close from your phone, create an automation with a [Telegram command](https://gainium.io/help/automations#telegram-command-paid-plans) condition, for example `/panic`, and the **Panic close** action. The bot shows what will be closed and waits for your **Confirm**. Anyone with access to your Telegram can do the same.
+
+After it has run, the automation is switched off. Switch it on again to use the command another time.
 
 > Automations are in beta. Don't rely on an automated panic close as your only protection. Keep stop losses on your bots.
 
@@ -121,4 +132,4 @@ No. They are stopped, with their settings and history. Start them again whenever
 
 ### Is it in the self-hosted edition, the API or on Telegram?
 
-Not at the moment. It is part of the Gainium Cloud dashboard.
+It is part of the Gainium Cloud dashboard, not of the self-hosted edition or the API. On Telegram you can [create your own command](#your-own-telegram-command) for it.
