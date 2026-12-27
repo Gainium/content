@@ -7,7 +7,7 @@ description: >-
   check: what Max can see, what makes a rule clear, and bad and better
   examples for each setting.
 createdAt: '2026-10-02T00:00:00.000Z'
-updatedAt: '2026-10-31T00:00:00.000Z'
+updatedAt: '2026-12-27T00:00:00.000Z'
 publishedAt: '2026-10-31T00:00:00.000Z'
 locale: en
 categories:
@@ -21,11 +21,12 @@ tldr: >-
   Max only does what your rule says, so write it as a check Max can run on
   the data he sees: name what to watch, the condition, the timeframe, what to
   do, and what to do when it's unclear. Replace vague words like "strong" with
-  a measure. Write one rule per setting. The examples here show how to phrase
+  a measure. Adjusting TP % and closing early share one rule, so write both
+  parts in it and say which comes first. The examples here show how to phrase
   a rule; they are not recommendations.
 ---
 
-When Max runs on a bot, he carries out **your** written rules, inside the limits you set. Gainium doesn't write the strategy and Max doesn't choose one for you. Each setting has its own rule field, and Max acts on a setting only by its rule.
+When Max runs on a bot, he carries out **your** written rules, inside the limits you set. Gainium doesn't write the strategy and Max doesn't choose one for you. Max acts on a setting only by its rule. Most settings have a rule field of their own; the take-profit options share one (see [Take profit](#take-profit-range-and-early-close)).
 
 > **The examples on this page show how to phrase a rule. They are not recommendations, and nothing here promises a result. You decide your rules.**
 
@@ -68,6 +69,16 @@ Turn it on in the bot's **Deal Start** section with **Let Max approve new deals 
 
 ## Take profit: range and early close
 
+**Adjust TP %** and **Also allow early close at market** sit in the same box and share one **Your rule** field. When both are on, the one rule covers both, so write a part for each. Turn on only one and the rule is just for that one.
+
+Gainium sets no order between the two parts. If both could apply on the same check, say in the rule which comes first.
+
+| Bad | Better |
+|---|---|
+| Move the TP to resistance and close if it turns. | First check the close: if two 4h candles closed below the last support and the deal is in loss, close it and don't change the TP. Otherwise set TP 0.3% under the nearest 4h resistance inside my range; if there is none, set 2%. |
+
+The rule can be up to **280 characters** while **Adjust TP %** is on, including when early close is on too. With early close alone it can be up to **1,000 characters**.
+
 **Adjust TP %.** Max moves your take profit inside the range you allow, by your rule. This needs a single take-profit target.
 
 | Bad | Better |
@@ -75,7 +86,7 @@ Turn it on in the bot's **Deal Start** section with **Let Max approve new deals 
 | Take more profit when the market is strong. | Set TP 0.3% under the nearest 4h resistance inside my range; if there is none, set 2%. |
 | Aim higher if it's trending. | If the 4h trend is up and the next resistance is more than 3% away, use the top of my range; otherwise the bottom. |
 
-**Early close at market.** On each check, Max closes an open deal at market only when your rule says so.
+**Early close at market.** The option has this name when the bot has no single TP % for Max to adjust, for example with several take-profit targets. On each check, Max closes an open deal at market only when your rule says so.
 
 | Bad | Better |
 |---|---|
@@ -84,7 +95,7 @@ Turn it on in the bot's **Deal Start** section with **Let Max approve new deals 
 
 ## Exit filter (take profit on a signal)
 
-With **Max confirms each exit** on (only with an Indicators or Webhook take profit), Max decides when your take-profit signal fires: he holds the deal open only when your rule says so. Otherwise the deal closes as usual, and it also closes if Max doesn't answer in time. Stop loss and manual closes are never held.
+With **Max confirms each exit** on (only with an Indicators or Webhook take profit), Max decides when your take-profit signal fires: he holds the deal open only when your rule says so. Otherwise the deal closes as usual, and it also closes if Max doesn't answer in time. Stop loss and manual closes are never held. This option uses the same box and the same **Your rule** field as early close, so if both are on, write both parts in it.
 
 | Bad | Better |
 |---|---|
