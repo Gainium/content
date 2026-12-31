@@ -1,0 +1,95 @@
+{
+  "alertConditions": [
+    {
+      "id": "plot_4",
+      "message": "UT Long",
+      "title": "UT Long"
+    },
+    {
+      "id": "plot_5",
+      "message": "UT Short",
+      "title": "UT Short"
+    }
+  ],
+  "chart": {
+    "interval": "240",
+    "symbol": "BINANCE:BTCUSDT"
+  },
+  "indicator": {
+    "author": "QuantNomad",
+    "kind": "community",
+    "openSource": "not exposed",
+    "overlay": true,
+    "scriptId": "PUB;fvKf7ZbacOxo47bpXI9rDSN0npXIk48x",
+    "shortTitle": "UT Bot Alerts",
+    "title": "UT Bot Alerts",
+    "version": "1.0"
+  },
+  "inputs": [
+    {
+      "default": 1,
+      "defaultText": "1",
+      "display": 15,
+      "group": null,
+      "id": "in_0",
+      "kind": "logic",
+      "label": "Key Vaule. 'This changes the sensitivity'",
+      "max": 1000000000000,
+      "min": -1000000000000,
+      "type": "integer"
+    },
+    {
+      "default": 10,
+      "defaultText": "10",
+      "display": 15,
+      "group": null,
+      "id": "in_1",
+      "kind": "logic",
+      "label": "ATR Period",
+      "max": 1000000000000,
+      "min": -1000000000000,
+      "type": "integer"
+    },
+    {
+      "default": false,
+      "defaultText": "Off",
+      "display": 0,
+      "group": null,
+      "id": "in_2",
+      "kind": "logic",
+      "label": "Signals from Heikin Ashi Candles",
+      "type": "bool"
+    }
+  ],
+  "notes": [],
+  "plots": [
+    {
+      "color": "#4CAF50",
+      "id": "plot_0",
+      "plottype": "shape_label_up",
+      "title": "Buy",
+      "type": "shapes",
+      "visible": true
+    },
+    {
+      "color": "#FF5252",
+      "id": "plot_1",
+      "plottype": "shape_label_down",
+      "title": "Sell",
+      "type": "shapes",
+      "visible": true
+    },
+    {
+      "id": "plot_2",
+      "title": "Bar Color",
+      "type": "bar_colorer"
+    },
+    {
+      "id": "plot_3",
+      "title": "Bar Color",
+      "type": "bar_colorer"
+    }
+  ],
+  "schema": "gainium.indicator-settings/1",
+  "source": "tradingview"
+}
