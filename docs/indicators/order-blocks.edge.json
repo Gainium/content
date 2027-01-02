@@ -23,13 +23,13 @@
    "by": "pair close vs its 200-day SMA",
    "sma": 200
   },
-  "to": "2026-12-04",
+  "to": "2027-01-01",
   "engine": {
-   "indicators": "861ee72c",
-   "analysisMath": "ae3ef5c7"
+   "indicators": "511ec449",
+   "analysisMath": "29e208ea"
   }
  },
- "updatedAt": "2026-12-05",
+ "updatedAt": "2027-01-02",
  "settings": [
   {
    "id": "bull-top-cd",
@@ -38,136 +38,136 @@
    "side": "long",
    "featured": true,
    "pooled": {
-    "entries": 3693,
-    "episodes": 1838,
+    "entries": 3731,
+    "episodes": 1858,
     "draws": 100,
     "edge": -0.06,
     "chance": [
-     -0.13,
-     0.14
+     -0.12,
+     0.18
     ],
     "verdict": "none",
     "path": [
      -0.001,
-     0,
-     -0.014,
-     -0.014,
-     -0.037,
-     -0.04,
+     0.001,
+     -0.013,
+     -0.011,
+     -0.032,
+     -0.035,
+     -0.049,
      -0.053,
-     -0.056,
-     -0.07,
-     -0.069,
-     -0.046,
-     -0.053,
-     -0.058,
-     -0.042,
+     -0.068,
+     -0.064,
      -0.041,
-     -0.047,
-     -0.067,
-     -0.09,
-     -0.074,
-     -0.063
+     -0.049,
+     -0.054,
+     -0.039,
+     -0.037,
+     -0.042,
+     -0.061,
+     -0.083,
+     -0.066,
+     -0.056
     ],
     "band": [
      [
-      -0.025,
+      -0.029,
       0.028
      ],
      [
-      -0.036,
-      0.035
+      -0.038,
+      0.045
      ],
      [
-      -0.045,
-      0.044
+      -0.044,
+      0.037
      ],
      [
-      -0.047,
-      0.051
+      -0.051,
+      0.047
      ],
      [
-      -0.055,
-      0.063
+      -0.05,
+      0.057
      ],
      [
-      -0.066,
-      0.059
+      -0.068,
+      0.081
      ],
      [
-      -0.073,
-      0.064
+      -0.068,
+      0.084
      ],
      [
-      -0.065,
-      0.072
+      -0.078,
+      0.087
      ],
      [
-      -0.08,
-      0.078
+      -0.086,
+      0.091
      ],
      [
-      -0.096,
-      0.08
+      -0.079,
+      0.092
+     ],
+     [
+      -0.076,
+      0.104
+     ],
+     [
+      -0.099,
+      0.114
      ],
      [
       -0.097,
-      0.08
+      0.107
      ],
      [
-      -0.101,
-      0.09
+      -0.096,
+      0.129
      ],
      [
-      -0.121,
-      0.101
+      -0.104,
+      0.133
      ],
      [
-      -0.111,
-      0.112
+      -0.105,
+      0.134
      ],
      [
-      -0.116,
-      0.112
+      -0.119,
+      0.15
      ],
      [
-      -0.12,
-      0.131
-     ],
-     [
-      -0.117,
-      0.125
+      -0.115,
+      0.145
      ],
      [
       -0.123,
-      0.139
+      0.155
      ],
      [
-      -0.125,
-      0.127
-     ],
-     [
-      -0.133,
-      0.137
+      -0.116,
+      0.18
      ]
     ]
    },
    "coins": {
     "BTC": {
-     "entries": 1200,
-     "episodes": 602,
-     "draws": 208,
-     "edge": -0.06,
+     "entries": 1213,
+     "episodes": 609,
+     "draws": 206,
+     "edge": -0.04,
      "chance": [
-      -0.15,
-      0.15
+      -0.16,
+      0.16
      ],
      "verdict": "none"
     },
     "ETH": {
-     "entries": 1203,
-     "episodes": 607,
-     "draws": 207,
+     "entries": 1214,
+     "episodes": 613,
+     "draws": 205,
      "edge": 0.09,
      "chance": [
       -0.2,
@@ -176,13 +176,13 @@
      "verdict": "none"
     },
     "SOL": {
-     "entries": 1290,
-     "episodes": 629,
-     "draws": 193,
-     "edge": -0.22,
+     "entries": 1304,
+     "episodes": 636,
+     "draws": 191,
+     "edge": -0.21,
      "chance": [
-      -0.33,
-      0.28
+      -0.27,
+      0.3
      ],
      "verdict": "none"
     }
@@ -208,13 +208,13 @@
      "verdict": "none"
     },
     "down": {
-     "entries": 1561,
-     "episodes": 777,
-     "draws": 160,
-     "edge": -0.03,
+     "entries": 1599,
+     "episodes": 797,
+     "draws": 156,
+     "edge": -0.02,
      "chance": [
-      -0.21,
-      0.2
+      -0.18,
+      0.18
      ],
      "verdict": "none"
     }
@@ -227,151 +227,174 @@
    "side": "long",
    "featured": true,
    "pooled": {
-    "entries": 872,
-    "episodes": 480,
-    "draws": 286,
-    "edge": -0.56,
+    "entries": 891,
+    "episodes": 485,
+    "draws": 280,
+    "edge": -0.62,
     "chance": [
      -0.61,
-     0.57
+     0.54
     ],
-    "verdict": "none",
+    "verdict": "fragile-worse",
+    "robustness": {
+     "fragile": true,
+     "strongest": {
+      "deals": 3,
+      "start": "2022-01-19",
+      "end": "2022-01-20",
+      "without": "chance"
+     },
+     "otherHorizons": [
+      {
+       "horizon": 10,
+       "state": "worse"
+      },
+      {
+       "horizon": 50,
+       "state": "worse"
+      },
+      {
+       "horizon": 100,
+       "state": "worse"
+      }
+     ]
+    },
     "path": [
-     0.067,
-     -0.032,
+     0.078,
+     -0.034,
      -0.186,
-     -0.218,
-     -0.338,
-     -0.267,
-     -0.308,
-     -0.227,
-     -0.275,
-     -0.369,
-     -0.456,
-     -0.571,
-     -0.49,
-     -0.592,
-     -0.537,
+     -0.211,
+     -0.346,
+     -0.258,
+     -0.305,
+     -0.232,
+     -0.282,
+     -0.376,
+     -0.474,
+     -0.59,
      -0.528,
-     -0.543,
-     -0.491,
-     -0.505,
-     -0.563
+     -0.636,
+     -0.598,
+     -0.58,
+     -0.606,
+     -0.553,
+     -0.559,
+     -0.624
     ],
     "band": [
      [
-      -0.111,
-      0.109
+      -0.098,
+      0.11
      ],
      [
-      -0.174,
-      0.151
+      -0.151,
+      0.138
      ],
      [
-      -0.19,
-      0.184
+      -0.171,
+      0.17
      ],
      [
-      -0.213,
-      0.219
+      -0.218,
+      0.188
      ],
      [
-      -0.247,
-      0.238
+      -0.259,
+      0.215
      ],
      [
-      -0.294,
-      0.281
+      -0.289,
+      0.264
      ],
      [
-      -0.288,
-      0.312
+      -0.322,
+      0.316
      ],
      [
-      -0.361,
-      0.327
+      -0.314,
+      0.322
      ],
      [
-      -0.373,
-      0.367
+      -0.331,
+      0.351
      ],
      [
-      -0.391,
-      0.372
+      -0.367,
+      0.388
      ],
      [
-      -0.428,
-      0.434
+      -0.401,
+      0.406
      ],
      [
-      -0.487,
-      0.427
+      -0.408,
+      0.443
      ],
      [
-      -0.514,
-      0.458
+      -0.449,
+      0.453
      ],
      [
-      -0.485,
-      0.481
+      -0.463,
+      0.49
      ],
      [
-      -0.524,
-      0.475
+      -0.474,
+      0.508
      ],
      [
-      -0.559,
-      0.507
+      -0.498,
+      0.518
      ],
      [
-      -0.542,
-      0.519
+      -0.527,
+      0.536
      ],
      [
-      -0.564,
-      0.505
+      -0.595,
+      0.537
      ],
      [
-      -0.585,
-      0.526
+      -0.601,
+      0.554
      ],
      [
-      -0.61,
-      0.569
+      -0.614,
+      0.537
      ]
     ]
    },
    "coins": {
     "BTC": {
-     "entries": 297,
-     "episodes": 171,
+     "entries": 308,
+     "episodes": 174,
      "draws": 500,
-     "edge": 0.18,
+     "edge": 0.05,
      "chance": [
-      -0.61,
-      0.56
+      -0.71,
+      0.58
      ],
      "verdict": "none"
     },
     "ETH": {
-     "entries": 286,
-     "episodes": 162,
+     "entries": 292,
+     "episodes": 164,
      "draws": 500,
-     "edge": -0.25,
+     "edge": -0.21,
      "chance": [
-      -0.84,
-      0.83
+      -0.83,
+      0.87
      ],
      "verdict": "none"
     },
     "SOL": {
-     "entries": 289,
+     "entries": 291,
      "episodes": 147,
      "draws": 500,
-     "edge": -1.63,
+     "edge": -1.73,
      "chance": [
-      -1.19,
-      1.16
+      -1.29,
+      1.22
      ],
      "verdict": "worse",
      "robustness": {
@@ -420,13 +443,13 @@
      "verdict": "none"
     },
     "down": {
-     "entries": 404,
-     "episodes": 222,
+     "entries": 423,
+     "episodes": 227,
      "draws": 500,
-     "edge": -0.21,
+     "edge": -0.34,
      "chance": [
-      -0.69,
-      0.61
+      -0.63,
+      0.72
      ],
      "verdict": "none"
     }
@@ -442,137 +465,114 @@
     "entries": 139,
     "episodes": 67,
     "draws": 500,
-    "edge": -5.23,
+    "edge": -5.05,
     "chance": [
-     -4.67,
-     4.04
+     -5.13,
+     4.25
     ],
-    "verdict": "fragile-worse",
-    "robustness": {
-     "fragile": true,
-     "strongest": {
-      "deals": 5,
-      "start": "2022-04-11",
-      "end": "2022-04-26",
-      "without": "chance"
-     },
-     "otherHorizons": [
-      {
-       "horizon": 10,
-       "state": "worse"
-      },
-      {
-       "horizon": 50,
-       "state": "chance"
-      },
-      {
-       "horizon": 100,
-       "state": "chance"
-      }
-     ]
-    },
+    "verdict": "none",
     "path": [
-     0.016,
-     0.044,
-     -0.274,
-     -0.749,
-     -1.268,
-     -1.57,
-     -2.034,
-     -2.456,
-     -2.351,
-     -3.034,
+     0.029,
+     0.07,
+     -0.233,
+     -0.693,
+     -1.199,
+     -1.492,
+     -1.947,
+     -2.359,
+     -2.243,
+     -2.917,
+     -3.118,
+     -2.957,
+     -3.416,
+     -2.942,
      -3.244,
-     -3.091,
-     -3.557,
-     -3.09,
-     -3.4,
-     -3.285,
-     -4.497,
-     -4.938,
-     -4.539,
-     -5.234
+     -3.121,
+     -4.324,
+     -4.759,
+     -4.354,
+     -5.048
     ],
     "band": [
      [
-      -0.603,
-      0.559
+      -0.636,
+      0.599
      ],
      [
-      -0.908,
-      0.788
+      -0.937,
+      0.93
      ],
      [
-      -1.052,
-      0.946
+      -1.124,
+      1.172
      ],
      [
-      -1.248,
-      1.193
+      -1.395,
+      1.158
      ],
      [
-      -1.458,
-      1.328
+      -1.695,
+      1.297
      ],
      [
-      -1.572,
-      1.479
+      -1.918,
+      1.465
      ],
      [
-      -1.866,
-      1.526
+      -2.165,
+      1.727
      ],
      [
-      -2.031,
-      1.77
+      -2.52,
+      1.976
      ],
      [
-      -2.152,
-      2.011
+      -2.663,
+      2.012
      ],
      [
-      -2.342,
-      2.113
+      -2.904,
+      2.296
      ],
      [
-      -2.68,
-      2.421
+      -3.104,
+      2.572
      ],
      [
-      -2.949,
-      2.737
+      -3.453,
+      2.747
      ],
      [
-      -3.124,
-      2.734
+      -3.623,
+      2.903
      ],
      [
-      -3.333,
-      2.872
+      -3.756,
+      3.128
      ],
      [
-      -3.599,
-      3.081
+      -3.985,
+      3.367
      ],
      [
-      -3.757,
-      3.236
+      -4.248,
+      3.418
      ],
      [
-      -4.02,
-      3.407
+      -4.776,
+      3.653
      ],
      [
-      -4.169,
-      3.758
+      -4.83,
+      3.828
      ],
      [
-      -4.257,
-      3.974
+      -5.026,
+      3.897
      ],
      [
-      -4.672,
-      4.042
+      -5.133,
+      4.247
      ]
     ]
    },
@@ -581,10 +581,10 @@
      "entries": 57,
      "episodes": 23,
      "draws": 500,
-     "edge": -2.42,
+     "edge": -2.21,
      "chance": [
-      -3.8,
-      5.09
+      -3.99,
+      4.9
      ],
      "verdict": "few"
     },
@@ -592,10 +592,10 @@
      "entries": 48,
      "episodes": 26,
      "draws": 500,
-     "edge": -0.6,
+     "edge": -0.48,
      "chance": [
-      -5.36,
-      5.98
+      -5.7,
+      5.63
      ],
      "verdict": "few"
     },
@@ -603,10 +603,10 @@
      "entries": 34,
      "episodes": 18,
      "draws": 500,
-     "edge": -14.79,
+     "edge": -14.56,
      "chance": [
-      -10.74,
-      10.96
+      -12.82,
+      12.88
      ],
      "verdict": "few",
      "robustness": {
@@ -672,7 +672,7 @@
        },
        {
         "horizon": 100,
-        "state": "worse"
+        "state": "chance"
        }
       ]
      }
@@ -681,35 +681,40 @@
      "entries": 59,
      "episodes": 32,
      "draws": 500,
-     "edge": -0.1,
+     "edge": 0.23,
      "chance": [
-      -4.81,
-      5.45
+      -5.32,
+      5.6
      ],
      "verdict": "none"
     }
    }
   }
  ],
- "summary": "Not on these pairs. On 1h and 4h, price after a close dropped into a bullish order block moved the same as after a random candle. The only pooled result outside the luck band is on daily, where it did worse than random. That result rests on signals between Apr 11 and Apr 26, 2022.",
+ "summary": "Not on its own. On BTC, ETH and SOL, going long as the close dropped into a bullish order block did about the same as entering on a random candle on 1h and daily, and worse on 4h. The 4h result is fragile, but on SOL alone the 4h retest did worse than random even without its strongest stretch.",
  "verdicts": [
   {
-   "use": "Retest long on 1h and 4h (close drops into a bullish block)",
+   "use": "Retest long on 1h (close drops into a bullish block)",
    "verdict": "none",
-   "text": "Same as random on 1h and 4h, pooled over BTC, ETH and SOL. This held in uptrends and in downtrends."
+   "text": "Same as random after 20 candles, pooled and on each of BTC, ETH and SOL. Uptrends and downtrends gave the same answer."
   },
   {
-   "use": "Retest long on daily",
+   "use": "Retest long on 4h (close drops into a bullish block)",
    "verdict": "fragile-worse",
-   "text": "Worse than random after 20 days, but only because of signals between Apr 11 and Apr 26, 2022. Without them, it was the same as random."
+   "text": "Worse than random by 0.62%, but the pooled result rests on entries from Jan 19–20, 2022. SOL alone was worse than random without leaning on one stretch."
+  },
+  {
+   "use": "Retest long on daily (close drops into a bullish block)",
+   "verdict": "none",
+   "text": "Same as random when pooled. In uptrends it was worse than random, but that result is fragile."
   }
  ],
  "notes": [
-  "On 1h, closes into a bullish block gave 3,693 entries in 1,838 separate moves. Twenty candles later they were 0.06% behind random entries, inside a luck band of -0.13% to 0.14%. On 4h the setting fires about a quarter as often and lands 0.56% behind random. That is still inside its band of -0.61% to 0.57%.",
-  "On daily, the setting did 5.23% worse than random after 20 days, just past the band's lower edge of -4.67%. Leave out the five entries between Apr 11 and Apr 26, 2022, and the gap falls back to the same as random. It also shows at 10 candles but not at 50 or 100, so read it as fragile.",
-  "Split by trend, 1h and 4h show nothing in either regime. On daily, the whole gap sits in uptrends. Entries while the pair closed above its 200-day SMA did 7.95% worse than random, but that rests on signals between Oct 29 and Nov 5, 2026. In downtrends, daily entries landed 0.1% behind random, inside the band.",
-  "SOL on 4h is the one pair result that held. Closes into a bullish block did 1.63% worse than random after 20 candles, below a band of -1.19% to 1.16%. It holds without its strongest stretch, Aug 15–17, 2022, and shows again at 50 and 100 candles, but not at 10. BTC and ETH on 4h stayed inside their bands.",
-  "For a long DCA bot on BTC or ETH, a close inside a bullish block did no better than a random candle on 1h or 4h. The DCA orders and take profit do the work there, and the block is at most a filter to backtest beside other conditions. On SOL 4h, price did worse than random after these retests out to 100 candles. That argues for leaving the condition out on SOL, or for spacing DCA orders wider if you keep it."
+  "On 1h, the close dropping into a bullish block gave 3,731 entries in 1,858 separate moves. Twenty candles later those entries were 0.06% behind random ones, inside the luck band. The same retest on 4h gave 891 entries, so the 1h chart gives a bot more entries, not better-timed ones.",
+  "On 4h, the same retest ended 0.62% behind random entries, just outside the luck band. It was also worse than random at 10, 50 and 100 candles. Leave out the three entries from Jan 19–20, 2022 and the 20-candle result is the same as random. Split by trend, neither uptrends nor downtrends fell outside their own band.",
+  "SOL is where the 4h retest did worst. Price ended 1.73% behind random entries across 147 separate moves, and the result holds without its strongest stretch, Aug 15–17, 2022. It shows at 20, 50 and 100 candles but not at 10. BTC and ETH on 4h were the same as random.",
+  "On daily candles the two regimes differ. In uptrends, with price above the 200-day SMA, the retest ended 7.95% behind random entries over 35 separate moves. That result is fragile: it needs the entries between Oct 29 and Nov 5, 2026, and it does not show at 10, 50 or 100 candles. In downtrends the retest was the same as random.",
+  "For a long DCA bot, treat a drop into a bullish block as a location filter to test beside another condition, not as the only trigger. The block marks a price zone, while the take profit and DCA orders decide how the deal handles a move through it. On SOL 4h, the data is a reason to leave this retest out or to test it against the same bot without it. Only the long retest was measured here, so these results say nothing about shorts from bearish blocks."
  ],
  "summaryRefs": [
   {
@@ -726,6 +731,11 @@
    "tf": "1d",
    "setting": "bull-top-cd",
    "scope": "pooled"
+  },
+  {
+   "tf": "4h",
+   "setting": "bull-top-cd",
+   "scope": "SOL"
   }
  ],
  "verdictRefs": [
@@ -736,29 +746,41 @@
     "scope": "pooled"
    },
    {
+    "tf": "1h",
+    "setting": "bull-top-cd",
+    "scope": "BTC"
+   },
+   {
+    "tf": "1h",
+    "setting": "bull-top-cd",
+    "scope": "ETH"
+   },
+   {
+    "tf": "1h",
+    "setting": "bull-top-cd",
+    "scope": "SOL"
+   },
+   {
+    "tf": "1h",
+    "setting": "bull-top-cd",
+    "scope": "up"
+   },
+   {
+    "tf": "1h",
+    "setting": "bull-top-cd",
+    "scope": "down"
+   }
+  ],
+  [
+   {
     "tf": "4h",
     "setting": "bull-top-cd",
     "scope": "pooled"
    },
    {
-    "tf": "1h",
-    "setting": "bull-top-cd",
-    "scope": "up"
-   },
-   {
-    "tf": "1h",
-    "setting": "bull-top-cd",
-    "scope": "down"
-   },
-   {
     "tf": "4h",
     "setting": "bull-top-cd",
-    "scope": "up"
-   },
-   {
-    "tf": "4h",
-    "setting": "bull-top-cd",
-    "scope": "down"
+    "scope": "SOL"
    }
   ],
   [
@@ -766,6 +788,11 @@
     "tf": "1d",
     "setting": "bull-top-cd",
     "scope": "pooled"
+   },
+   {
+    "tf": "1d",
+    "setting": "bull-top-cd",
+    "scope": "up"
    }
   ]
  ],
@@ -784,21 +811,9 @@
   ],
   [
    {
-    "tf": "1d",
+    "tf": "4h",
     "setting": "bull-top-cd",
     "scope": "pooled"
-   }
-  ],
-  [
-   {
-    "tf": "1h",
-    "setting": "bull-top-cd",
-    "scope": "up"
-   },
-   {
-    "tf": "1h",
-    "setting": "bull-top-cd",
-    "scope": "down"
    },
    {
     "tf": "4h",
@@ -807,16 +822,6 @@
    },
    {
     "tf": "4h",
-    "setting": "bull-top-cd",
-    "scope": "down"
-   },
-   {
-    "tf": "1d",
-    "setting": "bull-top-cd",
-    "scope": "up"
-   },
-   {
-    "tf": "1d",
     "setting": "bull-top-cd",
     "scope": "down"
    }
@@ -840,25 +845,17 @@
   ],
   [
    {
-    "tf": "1h",
+    "tf": "1d",
     "setting": "bull-top-cd",
-    "scope": "BTC"
+    "scope": "up"
    },
    {
-    "tf": "1h",
+    "tf": "1d",
     "setting": "bull-top-cd",
-    "scope": "ETH"
-   },
-   {
-    "tf": "4h",
-    "setting": "bull-top-cd",
-    "scope": "BTC"
-   },
-   {
-    "tf": "4h",
-    "setting": "bull-top-cd",
-    "scope": "ETH"
-   },
+    "scope": "down"
+   }
+  ],
+  [
    {
     "tf": "4h",
     "setting": "bull-top-cd",

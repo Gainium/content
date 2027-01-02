@@ -23,13 +23,13 @@
    "by": "pair close vs its 200-day SMA",
    "sma": 200
   },
-  "to": "2026-12-04",
+  "to": "2027-01-01",
   "engine": {
-   "indicators": "861ee72c",
-   "analysisMath": "ae3ef5c7"
+   "indicators": "511ec449",
+   "analysisMath": "29e208ea"
   }
  },
- "updatedAt": "2026-12-05",
+ "updatedAt": "2027-01-02",
  "settings": [
   {
    "id": "ha-green-3-start",
@@ -38,12 +38,12 @@
    "side": "long",
    "featured": true,
    "pooled": {
-    "entries": 12187,
-    "episodes": 1910,
+    "entries": 12332,
+    "episodes": 1936,
     "draws": 100,
     "edge": 0.06,
     "chance": [
-     -0.05,
+     -0.04,
      0.04
     ],
     "verdict": "fragile",
@@ -71,114 +71,114 @@
      ]
     },
     "path": [
-     -0.009,
      -0.008,
-     -0.022,
+     -0.009,
+     -0.023,
      -0.029,
-     -0.033,
+     -0.031,
      -0.026,
-     -0.007,
+     -0.008,
      -0.002,
      -0.003,
-     -0.007,
-     0.006,
-     0.006,
-     0.002,
-     0.014,
-     0.011,
-     0.016,
+     -0.008,
+     0.008,
+     0.007,
+     0.001,
+     0.015,
+     0.01,
+     0.015,
      0.004,
-     0.019,
+     0.02,
      0.031,
      0.057
     ],
     "band": [
      [
-      -0.018,
-      0.014
+      -0.015,
+      0.015
      ],
      [
-      -0.025,
+      -0.022,
       0.02
      ],
      [
-      -0.023,
+      -0.021,
       0.027
      ],
      [
-      -0.028,
-      0.033
+      -0.025,
+      0.034
      ],
      [
-      -0.03,
-      0.028
+      -0.023,
+      0.031
      ],
      [
-      -0.034,
-      0.032
+      -0.031,
+      0.034
      ],
      [
-      -0.033,
+      -0.027,
+      0.031
+     ],
+     [
+      -0.027,
+      0.031
+     ],
+     [
+      -0.031,
       0.036
      ],
      [
-      -0.038,
-      0.038
-     ],
-     [
-      -0.031,
-      0.041
-     ],
-     [
-      -0.031,
-      0.043
-     ],
-     [
-      -0.037,
-      0.04
+      -0.035,
+      0.035
      ],
      [
       -0.041,
-      0.04
+      0.035
      ],
      [
-      -0.047,
-      0.039
+      -0.033,
+      0.033
      ],
      [
-      -0.045,
+      -0.036,
       0.046
      ],
      [
-      -0.05,
-      0.044
+      -0.037,
+      0.036
      ],
      [
-      -0.04,
-      0.045
+      -0.035,
+      0.037
+     ],
+     [
+      -0.033,
+      0.038
+     ],
+     [
+      -0.043,
+      0.036
      ],
      [
       -0.039,
-      0.041
+      0.037
      ],
      [
-      -0.041,
-      0.041
+      -0.04,
+      0.036
      ],
      [
-      -0.045,
-      0.039
-     ],
-     [
-      -0.047,
-      0.043
+      -0.04,
+      0.038
      ]
     ]
    },
    "coins": {
     "BTC": {
-     "entries": 4128,
-     "episodes": 622,
+     "entries": 4179,
+     "episodes": 630,
      "draws": 100,
      "edge": 0.03,
      "chance": [
@@ -188,13 +188,13 @@
      "verdict": "none"
     },
     "ETH": {
-     "entries": 4072,
-     "episodes": 630,
+     "entries": 4119,
+     "episodes": 640,
      "draws": 100,
      "edge": 0.07,
      "chance": [
-      -0.05,
-      0.06
+      -0.04,
+      0.05
      ],
      "verdict": "fragile",
      "robustness": {
@@ -222,13 +222,13 @@
      }
     },
     "SOL": {
-     "entries": 3987,
-     "episodes": 658,
+     "entries": 4034,
+     "episodes": 666,
      "draws": 100,
      "edge": 0.07,
      "chance": [
-      -0.1,
-      0.1
+      -0.09,
+      0.09
      ],
      "verdict": "none"
     }
@@ -254,13 +254,13 @@
      "verdict": "none"
     },
     "down": {
-     "entries": 5302,
-     "episodes": 917,
+     "entries": 5447,
+     "episodes": 943,
      "draws": 100,
      "edge": 0.05,
      "chance": [
-      -0.05,
-      0.05
+      -0.04,
+      0.04
      ],
      "verdict": "fragile",
      "robustness": {
@@ -296,13 +296,13 @@
    "side": "short",
    "featured": true,
    "pooled": {
-    "entries": 21111,
-    "episodes": 287,
+    "entries": 21349,
+    "episodes": 295,
     "draws": 100,
-    "edge": 0.06,
+    "edge": 0.05,
     "chance": [
      -0.03,
-     0.03
+     0.04
     ],
     "verdict": "edge",
     "robustness": {
@@ -329,128 +329,128 @@
      ]
     },
     "path": [
-     0.01,
-     -0.003,
-     0.001,
-     0.012,
+     0.011,
+     -0.001,
+     0.003,
+     0.013,
      0.007,
      -0.004,
      -0.001,
      0.008,
-     0.016,
-     0.012,
+     0.015,
+     0.011,
+     0.013,
      0.014,
-     0.016,
-     0.019,
-     0.022,
-     0.03,
-     0.032,
-     0.036,
-     0.035,
-     0.042,
-     0.057
+     0.018,
+     0.02,
+     0.028,
+     0.028,
+     0.031,
+     0.031,
+     0.038,
+     0.053
     ],
     "band": [
      [
-      -0.015,
+      -0.01,
       0.01
      ],
      [
-      -0.017,
-      0.012
+      -0.014,
+      0.017
      ],
      [
       -0.016,
-      0.013
+      0.017
      ],
      [
-      -0.017,
-      0.018
-     ],
-     [
-      -0.018,
-      0.018
-     ],
-     [
-      -0.017,
-      0.026
-     ],
-     [
-      -0.018,
-      0.022
-     ],
-     [
-      -0.019,
-      0.024
-     ],
-     [
-      -0.021,
-      0.028
-     ],
-     [
-      -0.021,
-      0.026
-     ],
-     [
-      -0.021,
-      0.029
-     ],
-     [
-      -0.027,
-      0.028
-     ],
-     [
-      -0.027,
-      0.034
-     ],
-     [
-      -0.03,
-      0.033
-     ],
-     [
-      -0.028,
-      0.03
-     ],
-     [
-      -0.033,
-      0.033
-     ],
-     [
-      -0.027,
-      0.033
+      -0.023,
+      0.02
      ],
      [
       -0.025,
-      0.03
+      0.02
+     ],
+     [
+      -0.021,
+      0.023
+     ],
+     [
+      -0.022,
+      0.023
+     ],
+     [
+      -0.025,
+      0.022
      ],
      [
       -0.026,
+      0.023
+     ],
+     [
+      -0.023,
+      0.024
+     ],
+     [
+      -0.029,
+      0.023
+     ],
+     [
+      -0.027,
+      0.024
+     ],
+     [
+      -0.029,
+      0.029
+     ],
+     [
+      -0.034,
+      0.032
+     ],
+     [
+      -0.03,
       0.032
      ],
      [
       -0.029,
-      0.034
+      0.03
+     ],
+     [
+      -0.029,
+      0.029
+     ],
+     [
+      -0.031,
+      0.035
+     ],
+     [
+      -0.033,
+      0.032
+     ],
+     [
+      -0.033,
+      0.036
      ]
     ]
    },
    "coins": {
     "BTC": {
-     "entries": 7102,
+     "entries": 7180,
      "episodes": 96,
      "draws": 100,
-     "edge": 0.06,
+     "edge": 0.05,
      "chance": [
       -0.03,
       0.03
      ],
-     "verdict": "edge",
+     "verdict": "fragile",
      "robustness": {
-      "fragile": false,
+      "fragile": true,
       "strongest": {
        "deals": 158,
        "start": "2022-04-26",
        "end": "2022-06-12",
-       "without": "edge"
+       "without": "chance"
       },
       "otherHorizons": [
        {
@@ -469,24 +469,24 @@
      }
     },
     "ETH": {
-     "entries": 7160,
-     "episodes": 94,
+     "entries": 7239,
+     "episodes": 100,
      "draws": 100,
      "edge": 0.04,
      "chance": [
-      -0.04,
-      0.04
+      -0.05,
+      0.05
      ],
      "verdict": "none"
     },
     "SOL": {
-     "entries": 6849,
-     "episodes": 97,
+     "entries": 6930,
+     "episodes": 99,
      "draws": 100,
-     "edge": 0.08,
+     "edge": 0.07,
      "chance": [
-      -0.05,
-      0.07
+      -0.07,
+      0.06
      ],
      "verdict": "fragile",
      "robustness": {
@@ -504,7 +504,7 @@
        },
        {
         "horizon": 50,
-        "state": "edge"
+        "state": "chance"
        },
        {
         "horizon": 100,
@@ -558,12 +558,12 @@
      }
     },
     "down": {
-     "entries": 9339,
-     "episodes": 195,
+     "entries": 9577,
+     "episodes": 203,
      "draws": 100,
-     "edge": 0.07,
+     "edge": 0.06,
      "chance": [
-      -0.04,
+      -0.03,
       0.04
      ],
      "verdict": "fragile",
@@ -600,151 +600,151 @@
    "side": "long",
    "featured": true,
    "pooled": {
-    "entries": 2953,
-    "episodes": 488,
+    "entries": 2988,
+    "episodes": 493,
     "draws": 100,
-    "edge": 0.09,
+    "edge": 0.1,
     "chance": [
-     -0.19,
-     0.18
+     -0.2,
+     0.16
     ],
     "verdict": "none",
     "path": [
-     -0.011,
-     0.031,
+     -0.009,
+     0.038,
      0.07,
-     0.068,
-     0.026,
+     0.06,
      0.019,
-     0.04,
-     0.084,
-     0.097,
+     0.009,
+     0.039,
+     0.082,
      0.089,
-     0.117,
-     0.057,
+     0.08,
+     0.115,
+     0.062,
+     0.067,
      0.064,
-     0.058,
-     0.108,
-     0.087,
-     0.055,
-     0.04,
-     0.072,
-     0.09
+     0.107,
+     0.086,
+     0.052,
+     0.039,
+     0.073,
+     0.095
     ],
     "band": [
      [
-      -0.078,
-      0.066
+      -0.062,
+      0.073
      ],
      [
-      -0.093,
-      0.091
+      -0.076,
+      0.099
      ],
      [
-      -0.098,
-      0.106
-     ],
-     [
-      -0.122,
-      0.103
-     ],
-     [
-      -0.119,
-      0.113
-     ],
-     [
-      -0.146,
-      0.126
-     ],
-     [
-      -0.141,
-      0.13
-     ],
-     [
-      -0.148,
-      0.127
-     ],
-     [
-      -0.146,
+      -0.085,
       0.115
      ],
      [
-      -0.142,
-      0.13
+      -0.111,
+      0.137
      ],
      [
-      -0.162,
-      0.133
+      -0.114,
+      0.12
      ],
      [
-      -0.153,
-      0.161
+      -0.11,
+      0.121
      ],
      [
-      -0.171,
+      -0.121,
+      0.12
+     ],
+     [
+      -0.106,
+      0.14
+     ],
+     [
+      -0.108,
+      0.142
+     ],
+     [
+      -0.111,
       0.158
      ],
      [
-      -0.145,
-      0.172
+      -0.124,
+      0.129
      ],
      [
-      -0.165,
-      0.149
+      -0.134,
+      0.157
      ],
      [
-      -0.165,
-      0.133
+      -0.133,
+      0.139
      ],
      [
-      -0.182,
-      0.133
+      -0.141,
+      0.136
      ],
      [
-      -0.176,
+      -0.144,
+      0.156
+     ],
+     [
+      -0.158,
+      0.168
+     ],
+     [
+      -0.16,
+      0.185
+     ],
+     [
+      -0.17,
+      0.183
+     ],
+     [
+      -0.181,
+      0.171
+     ],
+     [
+      -0.199,
       0.164
-     ],
-     [
-      -0.205,
-      0.149
-     ],
-     [
-      -0.191,
-      0.179
      ]
     ]
    },
    "coins": {
     "BTC": {
-     "entries": 989,
-     "episodes": 166,
-     "draws": 252,
-     "edge": 0,
+     "entries": 999,
+     "episodes": 169,
+     "draws": 250,
+     "edge": 0.01,
      "chance": [
-      -0.15,
-      0.19
+      -0.17,
+      0.14
      ],
      "verdict": "none"
     },
     "ETH": {
-     "entries": 1019,
-     "episodes": 147,
-     "draws": 245,
-     "edge": 0.08,
+     "entries": 1032,
+     "episodes": 148,
+     "draws": 242,
+     "edge": 0.09,
      "chance": [
-      -0.23,
-      0.24
+      -0.26,
+      0.27
      ],
      "verdict": "none"
     },
     "SOL": {
-     "entries": 945,
-     "episodes": 175,
-     "draws": 264,
+     "entries": 957,
+     "episodes": 176,
+     "draws": 261,
      "edge": 0.22,
      "chance": [
-      -0.34,
-      0.34
+      -0.31,
+      0.36
      ],
      "verdict": "none"
     }
@@ -770,13 +770,13 @@
      "verdict": "none"
     },
     "down": {
-     "entries": 1299,
-     "episodes": 256,
-     "draws": 192,
-     "edge": 0.17,
+     "entries": 1334,
+     "episodes": 261,
+     "draws": 187,
+     "edge": 0.18,
      "chance": [
-      -0.24,
-      0.26
+      -0.21,
+      0.21
      ],
      "verdict": "none"
     }
@@ -789,174 +789,174 @@
    "side": "short",
    "featured": true,
    "pooled": {
-    "entries": 5049,
-    "episodes": 125,
+    "entries": 5116,
+    "episodes": 126,
     "draws": 100,
-    "edge": 0.14,
+    "edge": 0.15,
     "chance": [
-     -0.14,
-     0.15
+     -0.12,
+     0.12
     ],
-    "verdict": "none",
+    "verdict": "fragile",
+    "robustness": {
+     "fragile": true,
+     "strongest": {
+      "deals": 121,
+      "start": "2022-07-29",
+      "end": "2023-01-01",
+      "without": "chance"
+     },
+     "otherHorizons": [
+      {
+       "horizon": 10,
+       "state": "chance"
+      },
+      {
+       "horizon": 50,
+       "state": "edge"
+      },
+      {
+       "horizon": 100,
+       "state": "chance"
+      }
+     ]
+    },
     "path": [
-     0.012,
+     0.009,
      0.016,
      0.027,
      0.098,
-     0.082,
-     0.032,
-     0.037,
-     0.045,
-     0.058,
-     0.041,
+     0.084,
+     0.027,
+     0.034,
+     0.046,
+     0.062,
+     0.043,
      0.067,
      0.057,
-     0.027,
-     0.056,
-     0.106,
-     0.087,
-     0.153,
-     0.184,
-     0.155,
-     0.141
+     0.034,
+     0.064,
+     0.119,
+     0.097,
+     0.159,
+     0.195,
+     0.16,
+     0.148
     ],
     "band": [
      [
-      -0.06,
-      0.042
-     ],
-     [
-      -0.069,
-      0.057
+      -0.048,
+      0.048
      ],
      [
       -0.082,
-      0.062
+      0.06
      ],
      [
-      -0.091,
-      0.075
+      -0.075,
+      0.073
      ],
      [
-      -0.091,
-      0.087
+      -0.072,
+      0.072
+     ],
+     [
+      -0.071,
+      0.071
      ],
      [
       -0.094,
-      0.09
+      0.082
      ],
      [
-      -0.103,
-      0.099
-     ],
-     [
-      -0.106,
-      0.097
-     ],
-     [
-      -0.112,
-      0.106
-     ],
-     [
-      -0.105,
-      0.115
-     ],
-     [
-      -0.099,
-      0.109
+      -0.116,
+      0.083
      ],
      [
       -0.108,
-      0.114
+      0.097
+     ],
+     [
+      -0.094,
+      0.113
+     ],
+     [
+      -0.096,
+      0.111
      ],
      [
       -0.121,
-      0.119
+      0.112
+     ],
+     [
+      -0.113,
+      0.108
      ],
      [
       -0.119,
-      0.142
+      0.109
      ],
      [
-      -0.131,
-      0.137
+      -0.117,
+      0.114
      ],
      [
-      -0.142,
-      0.135
+      -0.15,
+      0.103
      ],
      [
-      -0.137,
+      -0.141,
+      0.098
+     ],
+     [
+      -0.151,
+      0.101
+     ],
+     [
+      -0.139,
+      0.11
+     ],
+     [
+      -0.114,
+      0.131
+     ],
+     [
+      -0.116,
       0.125
-     ],
-     [
-      -0.138,
-      0.121
-     ],
-     [
-      -0.129,
-      0.136
-     ],
-     [
-      -0.14,
-      0.147
      ]
     ]
    },
    "coins": {
     "BTC": {
-     "entries": 1710,
-     "episodes": 43,
-     "draws": 146,
-     "edge": 0.12,
+     "entries": 1731,
+     "episodes": 44,
+     "draws": 144,
+     "edge": 0.13,
      "chance": [
-      -0.14,
-      0.12
+      -0.13,
+      0.13
      ],
-     "verdict": "fragile",
-     "robustness": {
-      "fragile": true,
-      "strongest": {
-       "deals": 65,
-       "start": "2021-11-09",
-       "end": "2022-02-02",
-       "without": "chance"
-      },
-      "otherHorizons": [
-       {
-        "horizon": 10,
-        "state": "chance"
-       },
-       {
-        "horizon": 50,
-        "state": "chance"
-       },
-       {
-        "horizon": 100,
-        "state": "worse"
-       }
-      ]
-     }
+     "verdict": "none"
     },
     "ETH": {
-     "entries": 1690,
+     "entries": 1711,
      "episodes": 40,
-     "draws": 147,
-     "edge": 0.12,
+     "draws": 146,
+     "edge": 0.13,
      "chance": [
-      -0.15,
-      0.19
+      -0.19,
+      0.17
      ],
      "verdict": "none"
     },
     "SOL": {
-     "entries": 1649,
+     "entries": 1674,
      "episodes": 42,
-     "draws": 151,
-     "edge": 0.16,
+     "draws": 149,
+     "edge": 0.18,
      "chance": [
-      -0.28,
-      0.21
+      -0.27,
+      0.23
      ],
      "verdict": "none"
     }
@@ -1005,12 +1005,12 @@
      }
     },
     "down": {
-     "entries": 2194,
-     "episodes": 105,
-     "draws": 113,
-     "edge": 0.02,
+     "entries": 2261,
+     "episodes": 106,
+     "draws": 110,
+     "edge": 0.03,
      "chance": [
-      -0.19,
+      -0.13,
       0.14
      ],
      "verdict": "none"
@@ -1024,129 +1024,129 @@
    "side": "long",
    "featured": true,
    "pooled": {
-    "entries": 486,
-    "episodes": 72,
+    "entries": 488,
+    "episodes": 74,
     "draws": 500,
-    "edge": 0.53,
+    "edge": 0.65,
     "chance": [
-     -1.42,
-     1.39
+     -1.37,
+     1.11
     ],
     "verdict": "none",
     "path": [
-     0.164,
-     -0.072,
-     -0.245,
-     0.121,
-     -0.083,
-     -0.181,
-     0.077,
-     0.098,
-     0.106,
-     0.183,
-     0.361,
-     0.245,
-     0.839,
-     0.847,
-     1.007,
-     1.097,
-     1.118,
-     0.764,
-     0.833,
-     0.53
+     0.163,
+     -0.055,
+     -0.21,
+     0.162,
+     -0.041,
+     -0.168,
+     0.092,
+     0.138,
+     0.155,
+     0.246,
+     0.436,
+     0.31,
+     0.917,
+     0.927,
+     1.103,
+     1.198,
+     1.221,
+     0.872,
+     0.949,
+     0.649
     ],
     "band": [
      [
-      -0.372,
-      0.407
+      -0.392,
+      0.38
      ],
      [
-      -0.526,
-      0.465
+      -0.48,
+      0.506
      ],
      [
-      -0.558,
-      0.61
+      -0.619,
+      0.597
      ],
      [
-      -0.616,
-      0.641
+      -0.73,
+      0.577
      ],
      [
-      -0.75,
-      0.716
+      -0.735,
+      0.708
      ],
      [
-      -0.787,
-      0.775
+      -0.805,
+      0.732
      ],
      [
-      -0.781,
-      0.776
+      -0.824,
+      0.787
      ],
      [
-      -0.849,
-      0.852
+      -0.808,
+      0.853
      ],
      [
-      -0.853,
-      0.863
+      -0.844,
+      0.833
      ],
      [
-      -0.954,
-      0.869
+      -0.882,
+      0.832
      ],
      [
-      -0.98,
-      0.968
+      -0.966,
+      0.904
      ],
      [
-      -0.994,
-      1.119
+      -0.968,
+      0.955
      ],
      [
-      -1.023,
-      1.034
+      -1.016,
+      0.982
      ],
      [
-      -1.068,
-      1.065
+      -1.105,
+      1.014
      ],
      [
-      -1.093,
-      1.05
+      -1.19,
+      1.105
      ],
      [
-      -1.15,
-      1.061
+      -1.168,
+      1.157
      ],
      [
-      -1.245,
-      1.245
+      -1.301,
+      1.166
      ],
      [
-      -1.354,
-      1.262
+      -1.341,
+      1.238
      ],
      [
-      -1.306,
-      1.229
+      -1.358,
+      1.148
      ],
      [
-      -1.423,
-      1.389
+      -1.366,
+      1.115
      ]
     ]
    },
    "coins": {
     "BTC": {
-     "entries": 160,
-     "episodes": 26,
+     "entries": 161,
+     "episodes": 27,
      "draws": 500,
-     "edge": -0.24,
+     "edge": -0.08,
      "chance": [
-      -1.25,
-      1.18
+      -1.18,
+      1.16
      ],
      "verdict": "few"
     },
@@ -1154,21 +1154,21 @@
      "entries": 163,
      "episodes": 22,
      "draws": 500,
-     "edge": 0.27,
+     "edge": 0.38,
      "chance": [
-      -1.48,
-      1.55
+      -1.6,
+      1.58
      ],
      "verdict": "few"
     },
     "SOL": {
-     "entries": 163,
-     "episodes": 24,
+     "entries": 164,
+     "episodes": 25,
      "draws": 500,
-     "edge": 1.52,
+     "edge": 1.59,
      "chance": [
-      -3.07,
-      2.68
+      -2.95,
+      2.66
      ],
      "verdict": "few"
     }
@@ -1194,13 +1194,13 @@
      "verdict": "none"
     },
     "down": {
-     "entries": 206,
-     "episodes": 47,
+     "entries": 208,
+     "episodes": 49,
      "draws": 500,
-     "edge": 0.22,
+     "edge": 0.43,
      "chance": [
-      -1.48,
-      1.67
+      -1.47,
+      1.75
      ],
      "verdict": "none"
     }
@@ -1213,151 +1213,151 @@
    "side": "short",
    "featured": true,
    "pooled": {
-    "entries": 821,
+    "entries": 836,
     "episodes": 22,
-    "draws": 304,
-    "edge": 0.23,
+    "draws": 299,
+    "edge": 0.28,
     "chance": [
-     -0.96,
-     0.83
+     -0.85,
+     1
     ],
     "verdict": "few",
     "path": [
-     0.016,
-     0.14,
-     0.041,
-     0.168,
-     0.042,
-     0.114,
-     0.28,
+     0.015,
+     0.183,
+     0.104,
+     0.207,
+     0.1,
+     0.18,
+     0.333,
+     0.291,
+     0.422,
+     0.546,
+     0.294,
+     0.075,
+     0.2,
+     0.195,
+     0.339,
      0.213,
-     0.361,
-     0.453,
-     0.203,
-     0.002,
-     0.11,
-     0.119,
-     0.272,
-     0.14,
-     0.243,
-     0.279,
-     0.122,
-     0.23
+     0.302,
+     0.35,
+     0.193,
+     0.283
     ],
     "band": [
      [
-      -0.242,
-      0.252
+      -0.279,
+      0.263
      ],
      [
-      -0.385,
-      0.363
+      -0.354,
+      0.34
      ],
      [
-      -0.448,
-      0.354
+      -0.386,
+      0.364
      ],
      [
-      -0.446,
-      0.391
+      -0.474,
+      0.468
      ],
      [
-      -0.49,
-      0.473
+      -0.54,
+      0.515
      ],
      [
-      -0.506,
-      0.507
+      -0.565,
+      0.5
      ],
      [
-      -0.525,
-      0.525
+      -0.563,
+      0.506
      ],
      [
-      -0.6,
-      0.591
+      -0.617,
+      0.565
      ],
      [
-      -0.626,
-      0.583
+      -0.611,
+      0.604
      ],
      [
-      -0.672,
-      0.647
+      -0.62,
+      0.613
      ],
      [
-      -0.597,
-      0.726
+      -0.677,
+      0.65
      ],
      [
-      -0.621,
-      0.752
+      -0.654,
+      0.724
      ],
      [
-      -0.647,
-      0.773
+      -0.721,
+      0.775
      ],
      [
-      -0.675,
-      0.824
+      -0.689,
+      0.781
      ],
      [
-      -0.727,
-      0.949
+      -0.77,
+      0.78
      ],
      [
-      -0.819,
-      1.026
+      -0.805,
+      0.887
      ],
      [
-      -0.825,
-      1.02
+      -0.77,
+      0.801
      ],
      [
-      -0.901,
-      0.9
+      -0.777,
+      0.924
      ],
      [
-      -0.898,
-      0.929
+      -0.879,
+      0.915
      ],
      [
-      -0.963,
-      0.827
+      -0.855,
+      1.004
      ]
     ]
    },
    "coins": {
     "BTC": {
-     "entries": 271,
+     "entries": 275,
      "episodes": 9,
      "draws": 500,
-     "edge": 0.26,
+     "edge": 0.32,
      "chance": [
-      -0.93,
-      0.95
+      -0.98,
+      0.88
      ],
      "verdict": "few"
     },
     "ETH": {
-     "entries": 281,
+     "entries": 286,
      "episodes": 5,
      "draws": 500,
-     "edge": 0.08,
+     "edge": 0.07,
      "chance": [
-      -1.27,
-      1.02
+      -1.24,
+      1.21
      ],
      "verdict": "few"
     },
     "SOL": {
-     "entries": 269,
+     "entries": 275,
      "episodes": 8,
      "draws": 500,
-     "edge": 0.28,
+     "edge": 0.42,
      "chance": [
-      -1.99,
-      2.14
+      -1.94,
+      2.04
      ],
      "verdict": "few"
     }
@@ -1383,79 +1383,59 @@
      "verdict": "none"
     },
     "down": {
-     "entries": 346,
-     "episodes": 27,
+     "entries": 361,
+     "episodes": 30,
      "draws": 500,
-     "edge": 0.83,
+     "edge": 0.89,
      "chance": [
-      -1.13,
-      1.01
+      -1.32,
+      1.1
      ],
-     "verdict": "few"
+     "verdict": "none"
     }
    }
   }
  ],
- "summary": "Mostly not. On 4h and daily, neither the third green Heikin Ashi candle nor the first red one did better than random entries. The one result that holds up is on 1h: shorting the first red Heikin Ashi candle beat random by 0.06% after 20 candles. It held without its strongest stretch and at 50 and 100 candles. Split by uptrends and downtrends, though, each side rests on a single stretch.",
+ "summary": "Only a little, and only on the short side. On BTC, ETH and SOL, shorts opened on the first red Heikin Ashi candle beat random entries by a small margin on 1h, and that result holds without its strongest stretch. Three green Heikin Ashi candles in a row did the same as random on 4h and daily, and the 1h result is fragile.",
  "verdicts": [
   {
    "use": "Shorting the first red Heikin Ashi candle on 1h",
    "verdict": "edge",
-   "text": "Beat random by 0.06% after 20 candles, and still beat random at 50 and 100 candles. At 10 candles it was the same as random. BTC carries it, ETH was the same as random, and SOL was fragile."
+   "text": "Beat random by 0.05% after 20 candles. It holds without its strongest stretch and at 50 and 100 candles, but at 10 candles it was the same as random."
+  },
+  {
+   "use": "Shorting the first red Heikin Ashi candle on 4h",
+   "verdict": "fragile",
+   "text": "Beat random by 0.15%, but the result rests on one stretch between Jul 29, 2022 and Jan 1, 2023. Without it, the same as random."
   },
   {
    "use": "Going long on the third green Heikin Ashi candle on 1h",
    "verdict": "fragile",
-   "text": "Beat random by 0.06% after 20 candles, but at 10, 50 and 100 candles it was the same as random. In uptrends it was the same as random throughout."
+   "text": "Beat random by 0.06% after 20 candles and at no other horizon. At 10, 50 and 100 candles it was the same as random."
   },
   {
-   "use": "Either colour signal on 4h or daily",
+   "use": "Going long on the third green Heikin Ashi candle on 4h and daily",
    "verdict": "none",
-   "text": "Same as random on 4h and daily for the green streak, and on 4h for the red flip. The daily red flip had too few separate moves to judge."
+   "text": "Same as random on both timeframes, in uptrends and in downtrends."
   }
  ],
  "notes": [
-  "Shorting the first red Heikin Ashi candle on 1h gave 21,111 entries in 287 separate moves. Twenty candles later, those shorts were 0.06% ahead of random entries, and the luck band ran from -0.03 to 0.03. The result held without its strongest stretch, the 242 entries between Apr 27 and Jul 11, 2022. It also held at 50 and 100 candles, but at 10 candles it was the same as random. BTC beat random on its own. ETH was the same as random. SOL's result rested on the run between Apr 26 and Jun 1, 2022.",
-  "The pooled 1h short does not hold up the same way inside either market regime. In uptrends it beat random by 0.05%, but only because of 8 entries between May 20 and May 23, 2021, and only at 20 candles. In downtrends it beat random by 0.07%, but the stretch between Apr 27 and Jul 11, 2022, which includes the Terra collapse, carries it. Without that stretch it was the same as random.",
-  "Going long on the third green Heikin Ashi candle on 1h gave 12,187 entries in 1,910 moves. After 20 candles, those entries were 0.06% ahead of random, just above a band that topped out at 0.04. That gap survives without the stretch between Dec 24, 2020 and Jan 10, 2021. It still counts as fragile, because at 10, 50 and 100 candles it was the same as random. In uptrends it was the same as random. In downtrends it rested on signals between Dec 30, 2022 and Jan 4, 2023.",
-  "On 4h, the green streak landed at 0.09%, inside a band of -0.19 to 0.18. The red-flip short landed at 0.14%, inside -0.14 to 0.15. During uptrends, the 4h short beat random by 0.23%, but it rested on the stretch between Oct 29, 2021 and Jan 19, 2022. On daily, the green streak was the same as random. The red flip had only 22 separate moves, under the minimum of 30, so it was not judged.",
-  "The 1h gap for the red-flip short is 0.06% at 20 candles, which is small next to a typical take profit. If you run a short bot on 1h, a fresh red Heikin Ashi candle can act as a filter beside your other conditions. Your take profit and DCA still do most of the work. On 4h and daily, the same red flip gave a short bot nothing beyond random timing. For a long bot, the green streak added nothing beyond one horizon, so it is a reasonable condition to leave out."
+  "Shorting the first red Heikin Ashi candle on 1h gave 21,349 entries in 295 separate moves. Twenty candles later they were 0.05% ahead of random entries, just above the luck band's upper limit of 0.04%. The result holds without the stretch between Apr 27, 2022 and Jul 11, 2022, its strongest.",
+  "That 1h result is weaker once you split it. In uptrends the short was 0.05% ahead, but without the signals on May 20–23, 2021 it was the same as random. In downtrends it was 0.06% ahead, and that also rests on one stretch, between Apr 27, 2022 and Jul 11, 2022. By coin, BTC and SOL were fragile and ETH was the same as random.",
+  "On 4h the same short beat random by 0.15%, and uptrends carried it. Above the 200-day SMA it was 0.23% ahead, a fragile result that rests on the stretch between Oct 29, 2021 and Jan 19, 2022. Below the SMA it was 0.03% ahead, the same as random. Daily candles gave only 22 separate moves, under the 30 needed to judge the setting.",
+  "Waiting for a third green Heikin Ashi candle added little for longs. On 1h the entries were 0.06% ahead of random after 20 candles, but the gap was gone at 10, 50 and 100. In uptrends, where a trader would expect a green run to continue, the 1h result was the same as random. In downtrends it was fragile.",
+  "In a bot, candle colour fits best as a secondary filter: the first red Heikin Ashi candle on 1h, beside the trend or momentum condition that opens your shorts. The gap showed at 20, 50 and 100 candles but not at 10, so a take profit that usually closes deals within 10 candles exits before it appeared. For a long DCA bot on 4h or daily, three green candles did not improve the entry, which is a reason to leave that condition out and let the DCA orders and take profit do the work."
  ],
  "summaryRefs": [
   {
-   "tf": "4h",
+   "tf": "1h",
+   "setting": "ha-red-1-start-short",
+   "scope": "pooled"
+  },
+  {
+   "tf": "*",
    "setting": "ha-green-3-start",
    "scope": "pooled"
-  },
-  {
-   "tf": "4h",
-   "setting": "ha-red-1-start-short",
-   "scope": "pooled"
-  },
-  {
-   "tf": "1d",
-   "setting": "ha-green-3-start",
-   "scope": "pooled"
-  },
-  {
-   "tf": "1d",
-   "setting": "ha-red-1-start-short",
-   "scope": "pooled"
-  },
-  {
-   "tf": "1h",
-   "setting": "ha-red-1-start-short",
-   "scope": "pooled"
-  },
-  {
-   "tf": "1h",
-   "setting": "ha-red-1-start-short",
-   "scope": "up"
-  },
-  {
-   "tf": "1h",
-   "setting": "ha-red-1-start-short",
-   "scope": "down"
   }
  ],
  "verdictRefs": [
@@ -1464,21 +1444,13 @@
     "tf": "1h",
     "setting": "ha-red-1-start-short",
     "scope": "pooled"
-   },
+   }
+  ],
+  [
    {
-    "tf": "1h",
+    "tf": "4h",
     "setting": "ha-red-1-start-short",
-    "scope": "BTC"
-   },
-   {
-    "tf": "1h",
-    "setting": "ha-red-1-start-short",
-    "scope": "ETH"
-   },
-   {
-    "tf": "1h",
-    "setting": "ha-red-1-start-short",
-    "scope": "SOL"
+    "scope": "pooled"
    }
   ],
   [
@@ -1486,33 +1458,38 @@
     "tf": "1h",
     "setting": "ha-green-3-start",
     "scope": "pooled"
+   }
+  ],
+  [
+   {
+    "tf": "4h",
+    "setting": "ha-green-3-start",
+    "scope": "pooled"
    },
    {
-    "tf": "1h",
+    "tf": "1d",
+    "setting": "ha-green-3-start",
+    "scope": "pooled"
+   },
+   {
+    "tf": "4h",
     "setting": "ha-green-3-start",
     "scope": "up"
-   }
-  ],
-  [
+   },
    {
     "tf": "4h",
     "setting": "ha-green-3-start",
-    "scope": "pooled"
+    "scope": "down"
    },
    {
     "tf": "1d",
     "setting": "ha-green-3-start",
-    "scope": "pooled"
-   },
-   {
-    "tf": "4h",
-    "setting": "ha-red-1-start-short",
-    "scope": "pooled"
+    "scope": "up"
    },
    {
     "tf": "1d",
-    "setting": "ha-red-1-start-short",
-    "scope": "pooled"
+    "setting": "ha-green-3-start",
+    "scope": "down"
    }
   ]
  ],
@@ -1522,6 +1499,18 @@
     "tf": "1h",
     "setting": "ha-red-1-start-short",
     "scope": "pooled"
+   }
+  ],
+  [
+   {
+    "tf": "1h",
+    "setting": "ha-red-1-start-short",
+    "scope": "up"
+   },
+   {
+    "tf": "1h",
+    "setting": "ha-red-1-start-short",
+    "scope": "down"
    },
    {
     "tf": "1h",
@@ -1541,78 +1530,56 @@
   ],
   [
    {
-    "tf": "1h",
+    "tf": "4h",
+    "setting": "ha-red-1-start-short",
+    "scope": "pooled"
+   },
+   {
+    "tf": "4h",
     "setting": "ha-red-1-start-short",
     "scope": "up"
    },
    {
-    "tf": "1h",
+    "tf": "4h",
     "setting": "ha-red-1-start-short",
+    "scope": "down"
+   },
+   {
+    "tf": "1d",
+    "setting": "ha-red-1-start-short",
+    "scope": "pooled"
+   }
+  ],
+  [
+   {
+    "tf": "1h",
+    "setting": "ha-green-3-start",
+    "scope": "pooled"
+   },
+   {
+    "tf": "1h",
+    "setting": "ha-green-3-start",
+    "scope": "up"
+   },
+   {
+    "tf": "1h",
+    "setting": "ha-green-3-start",
     "scope": "down"
    }
   ],
   [
    {
     "tf": "1h",
-    "setting": "ha-green-3-start",
-    "scope": "pooled"
-   },
-   {
-    "tf": "1h",
-    "setting": "ha-green-3-start",
-    "scope": "up"
-   },
-   {
-    "tf": "1h",
-    "setting": "ha-green-3-start",
-    "scope": "down"
-   }
-  ],
-  [
-   {
-    "tf": "4h",
-    "setting": "ha-green-3-start",
-    "scope": "pooled"
-   },
-   {
-    "tf": "4h",
     "setting": "ha-red-1-start-short",
     "scope": "pooled"
    },
    {
     "tf": "4h",
-    "setting": "ha-red-1-start-short",
-    "scope": "up"
-   },
-   {
-    "tf": "1d",
     "setting": "ha-green-3-start",
     "scope": "pooled"
    },
    {
     "tf": "1d",
-    "setting": "ha-red-1-start-short",
-    "scope": "pooled"
-   }
-  ],
-  [
-   {
-    "tf": "1h",
-    "setting": "ha-red-1-start-short",
-    "scope": "pooled"
-   },
-   {
-    "tf": "4h",
-    "setting": "ha-red-1-start-short",
-    "scope": "pooled"
-   },
-   {
-    "tf": "1d",
-    "setting": "ha-red-1-start-short",
-    "scope": "pooled"
-   },
-   {
-    "tf": "1h",
     "setting": "ha-green-3-start",
     "scope": "pooled"
    }
